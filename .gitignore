@@ -128,3 +128,8 @@ external_data/OurLads Historical Depth Charts - Week Before Season 0901/*.mhtml
 
 # Phone exports (ui/export_view.py: HTML + PDF, logo cache, the copy-folder setting) - regenerated from a built board on demand.
 /exports/
+
+# Licensed PFF exports and paid rankings: this repo is public, so never stage either folder (CLAUDE.md).
+# Files already tracked in them stay tracked until the user decides about purging them.
+pff_imports/
+rankings/

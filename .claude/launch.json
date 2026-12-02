@@ -4,8 +4,39 @@
     {
       "name": "gridiron-hub",
       "runtimeExecutable": "streamlit",
-      "runtimeArgs": ["run", "app.py", "--server.headless", "true", "--server.port", "8517"],
+      "runtimeArgs": [
+        "run",
+        "app.py",
+        "--server.headless",
+        "true",
+        "--server.port",
+        "8517"
+      ],
       "port": 8517
+    },
+    {
+      "name": "cfb-scholar",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        ".sweeps\\run_cfb_app.bat"
+      ],
+      "port": 8601
+    },
+    {
+      "name": "nfl-ui-look",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "streamlit",
+        "run",
+        ".sweeps/app_no_ledger.py",
+        "--server.headless",
+        "true",
+        "--server.port",
+        "8519"
+      ],
+      "port": 8519
     }
   ]
 }

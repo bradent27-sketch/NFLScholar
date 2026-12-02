@@ -234,7 +234,7 @@ def _resolve_expiry(history, as_of_week, overrides, out_by_week=None, returning=
                            'roster': pd.DataFrame(columns=['_team', '_key', '_player'])}
     off = wp.resolve_inseason_qb1s(current, 'name', 'team', history, 'name', 'team', as_of_week, 2026, **kw)
     on = wp.resolve_inseason_qb1s(current, 'name', 'team', history, 'name', 'team', as_of_week, 2026,
-                                  override_expiry=True, **kw)
+                                  override_expiry_out_by_week=out_by_week or {}, **kw)
     return off, on
 
 
@@ -291,3 +291,15 @@ def test_expiry_runs_without_the_returning_inputs():
     hist = _history([['Fagnano', 'BAL', 9, 100], ['Brissett', 'BAL', 10, 100]])
     _, on = _resolve_expiry(hist, 11, _override('BAL', 'Fagnano', 9.0), returning=False)
     assert on['by_team']['BAL']['player'] == 'Brissett'
+
+
+def test_an_injured_starters_override_is_kept():
+    # 2026 SEA: Darnold listed out weeks 9-10 while Lock started; back in week 12 (bye in 11). The override holds his job.
+    hist = _history([['Darnold', 'SEA', 8, 100], ['Lock', 'SEA', 9, 100], ['Lock', 'SEA', 10, 100]])
+    out = {9: {key('Darnold')}, 10: {key('Darnold')}}
+    _, on = _resolve_expiry(hist, 12, _override('SEA', 'Darnold'), out_by_week=out)
+    assert on['by_team']['SEA']['status'] == 'manual_override'
+    assert on['by_team']['SEA']['player'] == 'Darnold'
+    # healthy (not listed out) when Lock started the latest game: benched, so the override goes
+    _, on = _resolve_expiry(hist, 12, _override('SEA', 'Darnold'), out_by_week={9: {key('Darnold')}})
+    assert on['by_team']['SEA']['player'] == 'Lock'

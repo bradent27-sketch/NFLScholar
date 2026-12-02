@@ -1889,7 +1889,9 @@ MODEL_FEATURES = (
                              # as "QB1 selection required".
     'v2_qb1_override_yields_to_newer_start',  # CANDIDATE 2026-12-01 (accuracy idea 10). A manual QB1 override is set
                              # aside, with a warning, when a different QB made a full-snap start in the team's latest
-                             # game while the override was in force; the automatic rules then pick the starter.
+                             # game while the override was in force and its QB was not listed out (benched, demoted or
+                             # gone, not hurt); the automatic rules then pick the starter. An injured starter's
+                             # override stays (2026 SEA wk 12: Darnold back after Lock's two starts).
                              # Live 2026: stale overrides held BAL on Fagnano (wks 10-12, Brissett started) and LV on
                              # Cousins after his move to MIN; 10 QB starts at 0 = 28% of the market's START edge.
                              # Live-only (no historical overrides), so the evidence is the 2026 ledger weeks.
@@ -7228,7 +7230,7 @@ def resolve_inseason_qb1s(current_qbs, current_name_col, current_team_col,
                            recent_history, history_name_col, history_team_col,
                            as_of_week, year, overrides=None,
                            unavailable_players=None, returning=None, latest_game_signal=False, fallback=False,
-                           override_expiry=False):
+                           override_expiry_out_by_week=None):
     """Resolve one expected QB1 per team from explicit choices or real snaps.
 
     An in-season board should not turn a backup's one relief appearance into
@@ -7251,12 +7253,15 @@ def resolve_inseason_qb1s(current_qbs, current_name_col, current_team_col,
     'weights' instead of projecting every QB at zero; the team stays in selection_required_teams so the board still asks
     for a confirmed choice. A manual choice, the returning-starter rule and a clear full-snap starter all win first.
 
-    override_expiry ('v2_qb1_override_yields_to_newer_start', candidate 2026-12-01): a manual choice is set aside, with a
-    warning, when a different QB made a full-snap start in the team's latest game and that game was played while the choice
-    was in force (its from_week or later; a blank from_week is the whole season). The automatic rules then decide. Re-saving
-    the choice for the upcoming week keeps it. Why (accuracy idea 10, 2026 live ledger): overrides never expired, so BAL
-    kept Joe Fagnano as QB1 through weeks 10-12 while Jacoby Brissett started, and LV kept Kirk Cousins after his move to
-    MIN, leaving Fernando Mendoza's starts at 0: 10 QB starts at 0 were 28% of the market's edge over the board.
+    override_expiry_out_by_week ('v2_qb1_override_yields_to_newer_start', candidate 2026-12-01): {week: clean keys listed
+    Out/Doubtful/reserve that week} (qb1_returning_inputs' out_by_week); given, a manual choice is set aside, with a warning,
+    when a different QB made a full-snap start in the team's latest game, that game was played while the choice was in force
+    (its from_week or later; a blank from_week is the whole season), and the chosen QB was NOT listed out for it - he was
+    benched, demoted or gone, not hurt. The automatic rules then decide; re-saving the choice for the upcoming week keeps it.
+    A choice whose QB was listed out stays: it holds the job for an injured starter (2026 SEA week 12, Sam Darnold back after
+    Drew Lock's two starts). Why (accuracy idea 10, 2026 live ledger): overrides never expired, so BAL kept Joe Fagnano as
+    QB1 through weeks 10-12 while Jacoby Brissett started, and LV kept Kirk Cousins after he left, leaving Fernando Mendoza's
+    starts at 0: 10 QB starts at 0 were 28% of the market's edge over the board.
     """
     empty = {'selected': {}, 'by_team': {}, 'selection_required_teams': set(), 'warnings': [], 'weights': {}}
     required = {current_name_col, current_team_col}
@@ -7381,12 +7386,13 @@ def resolve_inseason_qb1s(current_qbs, current_name_col, current_team_col,
                     f"{ret['player']} was injured; {ret['player']} is no longer listed out, so he is "
                     'projected as the starter. Re-save the override to keep the fill-in.')
                 manual = manual.iloc[0:0]
-        if override_expiry and len(manual) == 1:
+        if override_expiry_out_by_week is not None and len(manual) == 1:
             _m_player = str(manual.iloc[0]['player']).strip()
             _m_key = clean_name_exact(pd.Series([_m_player])).iloc[0]
             _m_from = float(manual.iloc[0]['from_week']) if pd.notna(manual.iloc[0]['from_week']) else -np.inf
             _played = team_played_weeks.get(team, [])
-            if _played and _played[-1] >= _m_from:
+            if (_played and _played[-1] >= _m_from
+                    and _m_key not in override_expiry_out_by_week.get(int(_played[-1]), set())):
                 _starts = qb_week_snaps[qb_week_snaps['_team'].eq(team) & qb_week_snaps['_week'].eq(_played[-1])
                                         & qb_week_snaps['_snap'].ge(QB1_INSEASON_MIN_SNAP_SHARE)]
                 if not _starts.empty and not _starts['_key'].eq(_m_key).any():
@@ -7394,7 +7400,8 @@ def resolve_inseason_qb1s(current_qbs, current_name_col, current_team_col,
                     _who = ', '.join(str(_names.get(k, k)) for k in _starts['_key'])
                     warnings.append(
                         f"{team}: QB1 override '{_m_player}' was set aside: {_who} started week {int(_played[-1])} "
-                        'while it was in force. Re-save the override for the upcoming week to keep it.')
+                        f"while it was in force and {_m_player} was not listed out. Re-save the override for the "
+                        'upcoming week to keep it.')
                     manual = manual.iloc[0:0]
         if len(manual) > 1:
             warnings.append(f'{team}: multiple QB1 override rows; choose exactly one before projecting QB volume.')
@@ -10090,17 +10097,20 @@ def build_weekly_projections(year, week, scoring_mode='Full PPR', as_of_week=Non
                     _pit_team, _ = _point_in_time_lookup(current_qbs, name_col, point_in_time)
                     current_qbs[team_col] = _pit_team.where(_pit_team.notna(), current_qbs[team_col])
             _use_returning, _returning_warning = qb1_returning_gate(feats, injury_profiles, as_of_week)
+            _expiry = 'v2_qb1_override_yields_to_newer_start' in feats
+            # the override expiry reads only completed weeks' "listed out" sets, so it runs before this week's report too
+            _returning_inputs = (qb1_returning_inputs(year, as_of_week, stats_df, name_col, team_col,
+                                                      player_prior, prior_name_col, prior_team_col, schedule_df,
+                                                      point_in_time=point_in_time)
+                                 if (_use_returning or _expiry) else None)
             qb1_resolution = resolve_inseason_qb1s(
                 current_qbs, name_col, team_col,
                 player_hist, name_col, team_col, as_of_week, year,
                 unavailable_players=unavailable_qbs,
-                returning=(qb1_returning_inputs(year, as_of_week, stats_df, name_col, team_col,
-                                                player_prior, prior_name_col, prior_team_col, schedule_df,
-                                                point_in_time=point_in_time)
-                           if _use_returning else None),
+                returning=_returning_inputs if _use_returning else None,
                 latest_game_signal=('v2_qb1_latest_game_starter' in feats),
                 fallback=('v2_qb1_probable_starter_fallback' in feats),
-                override_expiry=('v2_qb1_override_yields_to_newer_start' in feats),
+                override_expiry_out_by_week=_returning_inputs['out_by_week'] if _expiry else None,
             )
             if _returning_warning:
                 qb1_resolution['warnings'].append(_returning_warning)

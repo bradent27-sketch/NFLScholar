@@ -242,9 +242,9 @@ def _override(team, player, from_week=np.nan):
     return pd.DataFrame([{'year': 2026, 'team': team, 'player': player, 'from_week': from_week}])
 
 
-def test_expiry_flag_is_registered_and_not_shipped():
+def test_expiry_flag_is_registered_and_shipped():
     assert 'v2_qb1_override_yields_to_newer_start' in wp.MODEL_FEATURES
-    assert 'v2_qb1_override_yields_to_newer_start' not in wp.DEFAULT_FEATURES
+    assert 'v2_qb1_override_yields_to_newer_start' in wp.DEFAULT_FEATURES
 
 
 def test_override_gives_way_when_another_qb_started_since_it_took_effect():
@@ -303,3 +303,11 @@ def test_an_injured_starters_override_is_kept():
     # healthy (not listed out) when Lock started the latest game: benched, so the override goes
     _, on = _resolve_expiry(hist, 12, _override('SEA', 'Darnold'), out_by_week={9: {key('Darnold')}})
     assert on['by_team']['SEA']['player'] == 'Lock'
+
+
+def test_a_newly_named_starter_with_no_snaps_keeps_the_override():
+    # 2026 ATL week 3: Penix named over Cooper Rush, who started weeks 1-2; Penix has no snap yet
+    hist = _history([['Rush', 'ATL', 1, 100], ['Rush', 'ATL', 2, 100]])
+    _, on = _resolve_expiry(hist, 3, _override('ATL', 'Penix'))
+    assert on['by_team']['ATL']['status'] == 'manual_override'
+    assert on['by_team']['ATL']['player'] == 'Penix'

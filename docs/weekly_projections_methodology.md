@@ -8501,3 +8501,26 @@ User: "I like idea 9. Go ahead with that." It retries audit C1b (closed 2026-10-
 - Why: the man-minus-zone split does not persist (year-to-year r +0.07 WR, 355 pairs; -0.05 TE, 78 pairs), while defenses'
   man rates do differ (0.14-0.70, r 0.37). CLOSED; nothing built. The shipped PFF TE scheme matchup is unchanged (C1b: weaker
   settings were worse on 2024-2025).
+
+### 2026-12-01 - Accuracy idea 10 (where the market disagrees) and SHIPPED: `v2_qb1_override_yields_to_newer_start` (DEFAULT_FEATURES = 90)
+User: "Go with number 10...identify where the market disagrees with us and explain the results". Write-up and scripts in
+`.sweeps/market_gap/` (`findings.md`). The market is a benchmark only.
+- 2026 weeks 3-12, last pre-kickoff ledger board, START pool, 1,369 rows: market RMSE 7.03 against ours 7.34.
+  - Where we differed, the result landed 0.93 [0.75, 1.08] of the way to the market.
+  - 14 rows where the board had a playing player at 0 were 45% of the market's edge: 10 QB starts and 4 Out or zeroed WRs.
+  - Without them the market still leads, 7.04 against 7.21. It is right on the within-team receiving split, on volume
+    stats, on large gaps, on players with 0-1 games and on Questionable WRs.
+  - It is no better on TDs, rushing yards, snap-drop cuts, rookies or returning players.
+- The QB starts came from stale manual overrides, which always beat the latest-start rule:
+  - BAL kept Fagnano while Brissett started.
+  - LV kept Cousins after he left, with no LV QB volume at all.
+  - CLE kept Sanders while Watson started.
+- `v2_qb1_override_yields_to_newer_start`: an override is set aside, with a warning, when a different QB made a full-snap start
+  in the team's latest game while it was in force and its QB was not listed out (`qb1_returning_inputs`' out_by_week, read even
+  before this week's report). An injured starter's override stays. The first version without that condition moved SEA week 12
+  to Lock while Darnold came back and started. The depth-chart control does not apply it (no injury history there).
+- Evidence (live-only, no historical overrides): weeks 10-13 rebuilt with and without the flag, back to back.
+  - BAL weeks 11-12 -> Brissett, LV 11-12 -> Mendoza, CLE 12 -> Watson, each the actual starter. These zeroed rows were 20%
+    of the market's START edge.
+  - Week 13: CLE -> Watson, MIN -> Cousins.
+  - SHIPPED 2026-12-01 (user: "add the QB1 rule").

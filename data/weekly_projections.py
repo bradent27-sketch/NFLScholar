@@ -1887,7 +1887,7 @@ MODEL_FEATURES = (
                              # starter before v2_qb1_latest_game_starter, 2.4% after it
                              # (most with a single available QB). The team stays listed
                              # as "QB1 selection required".
-    'v2_qb1_override_yields_to_newer_start',  # CANDIDATE 2026-12-01 (accuracy idea 10). A manual QB1 override is set
+    'v2_qb1_override_yields_to_newer_start',  # SHIPPED 2026-12-01 (accuracy idea 10; DEFAULT_FEATURES = 90). A manual QB1 override is set
                              # aside, with a warning, when a different QB made a full-snap start in the team's latest
                              # game while the override was in force and its QB was not listed out (benched, demoted or
                              # gone, not hurt); the automatic rules then pick the starter. An injured starter's
@@ -2776,6 +2776,12 @@ DEFAULT_FEATURES = frozenset({
     # moved played rows -0.013 (every position, both directions; the weight is in-sample there); 2026 weeks 3-10 START-ALL
     # -0.003. QB rows unmoved.
     'v2_receiving_yards_coherence',
+    # SHIPPED 2026-12-01 (user: "add the QB1 rule"): DEFAULT_FEATURES = 90. v2_qb1_override_yields_to_newer_start (accuracy
+    # idea 10, .sweeps/market_gap/findings.md): a manual QB1 override expires when another QB started the team's latest game
+    # while it was in force and its QB was not listed out. Live-only (no historical overrides, so the harness cannot read it).
+    # 2026 live rebuild: BAL weeks 11-12 -> Brissett, LV 11-12 -> Mendoza, CLE 12 -> Watson, each the actual starter (those
+    # zeroed rows were 20% of the market's START edge); injured starters' overrides kept (SEA week 12 Darnold).
+    'v2_qb1_override_yields_to_newer_start',
 })
 
 
@@ -7253,11 +7259,11 @@ def resolve_inseason_qb1s(current_qbs, current_name_col, current_team_col,
     'weights' instead of projecting every QB at zero; the team stays in selection_required_teams so the board still asks
     for a confirmed choice. A manual choice, the returning-starter rule and a clear full-snap starter all win first.
 
-    override_expiry_out_by_week ('v2_qb1_override_yields_to_newer_start', candidate 2026-12-01): {week: clean keys listed
+    override_expiry_out_by_week ('v2_qb1_override_yields_to_newer_start', SHIPPED 2026-12-01): {week: clean keys listed
     Out/Doubtful/reserve that week} (qb1_returning_inputs' out_by_week); given, a manual choice is set aside, with a warning,
     when a different QB made a full-snap start in the team's latest game, that game was played while the choice was in force
-    (its from_week or later; a blank from_week is the whole season), and the chosen QB was NOT listed out for it - he was
-    benched, demoted or gone, not hurt. The automatic rules then decide; re-saving the choice for the upcoming week keeps it.
+    (its from_week or later; a blank from_week is the whole season), and the chosen QB, who has played this season, was NOT
+    listed out for it - he was benched, demoted or gone, not hurt. A QB with no snap yet is a newly named starter and keeps it. The automatic rules then decide; re-saving the choice for the upcoming week keeps it.
     A choice whose QB was listed out stays: it holds the job for an injured starter (2026 SEA week 12, Sam Darnold back after
     Drew Lock's two starts). Why (accuracy idea 10, 2026 live ledger): overrides never expired, so BAL kept Joe Fagnano as
     QB1 through weeks 10-12 while Jacoby Brissett started, and LV kept Kirk Cousins after he left, leaving Fernando Mendoza's
@@ -7391,8 +7397,11 @@ def resolve_inseason_qb1s(current_qbs, current_name_col, current_team_col,
             _m_key = clean_name_exact(pd.Series([_m_player])).iloc[0]
             _m_from = float(manual.iloc[0]['from_week']) if pd.notna(manual.iloc[0]['from_week']) else -np.inf
             _played = team_played_weeks.get(team, [])
+            # a QB with no snap this season yet is a newly named starter, the case an override exists for (2026 ATL week 3,
+            # Penix over Cooper Rush's starts): kept
             if (_played and _played[-1] >= _m_from
-                    and _m_key not in override_expiry_out_by_week.get(int(_played[-1]), set())):
+                    and _m_key not in override_expiry_out_by_week.get(int(_played[-1]), set())
+                    and qb_week_snaps['_key'].eq(_m_key).any()):
                 _starts = qb_week_snaps[qb_week_snaps['_team'].eq(team) & qb_week_snaps['_week'].eq(_played[-1])
                                         & qb_week_snaps['_snap'].ge(QB1_INSEASON_MIN_SNAP_SHARE)]
                 if not _starts.empty and not _starts['_key'].eq(_m_key).any():

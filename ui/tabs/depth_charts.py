@@ -177,6 +177,7 @@ def projection_qb1_resolution(year, current_stats, team_col, name_col):
             int(latest_observed) + 1, year,
             latest_game_signal='v2_qb1_latest_game_starter' in DEFAULT_FEATURES,
             fallback='v2_qb1_probable_starter_fallback' in DEFAULT_FEATURES,
+            override_expiry='v2_qb1_override_yields_to_newer_start' in DEFAULT_FEATURES,
         )
     else:
         try:

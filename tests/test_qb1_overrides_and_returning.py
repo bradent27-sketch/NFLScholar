@@ -222,3 +222,72 @@ def test_a_single_full_starter_resolves_the_same_either_way():
     hist = _history([['Starter', 'BUF', 1, 100], ['Starter', 'BUF', 2, 100], ['Backup', 'BUF', 2, 5]])
     shipped, latest = _resolve_latest(hist, 3, {})
     assert shipped['by_team']['BUF'] == latest['by_team']['BUF']
+
+
+# --- v2_qb1_override_yields_to_newer_start (candidate 2026-12-01) ------------------------------------------------------
+
+def _resolve_expiry(history, as_of_week, overrides, out_by_week=None, returning=True):
+    current = history.sort_values('week').drop_duplicates('name', keep='last')[['name', 'team']]
+    kw = dict(overrides=overrides, unavailable_players=set(), latest_game_signal=True)   # shipped
+    if returning:
+        kw['returning'] = {'out_by_week': out_by_week or {}, 'prior_share': {},
+                           'roster': pd.DataFrame(columns=['_team', '_key', '_player'])}
+    off = wp.resolve_inseason_qb1s(current, 'name', 'team', history, 'name', 'team', as_of_week, 2026, **kw)
+    on = wp.resolve_inseason_qb1s(current, 'name', 'team', history, 'name', 'team', as_of_week, 2026,
+                                  override_expiry=True, **kw)
+    return off, on
+
+
+def _override(team, player, from_week=np.nan):
+    return pd.DataFrame([{'year': 2026, 'team': team, 'player': player, 'from_week': from_week}])
+
+
+def test_expiry_flag_is_registered_and_not_shipped():
+    assert 'v2_qb1_override_yields_to_newer_start' in wp.MODEL_FEATURES
+    assert 'v2_qb1_override_yields_to_newer_start' not in wp.DEFAULT_FEATURES
+
+
+def test_override_gives_way_when_another_qb_started_since_it_took_effect():
+    # 2026 BAL: Fagnano chosen from week 9; Brissett started weeks 10 and 11 and the board kept Fagnano
+    hist = _history([['Fagnano', 'BAL', 9, 100], ['Brissett', 'BAL', 10, 100], ['Brissett', 'BAL', 11, 100]])
+    off, on = _resolve_expiry(hist, 12, _override('BAL', 'Fagnano', 9.0))
+    assert off['by_team']['BAL']['status'] == 'manual_override'
+    assert on['by_team']['BAL']['player'] == 'Brissett'
+    assert on['by_team']['BAL']['status'] == 'observed_current_starter'
+    assert any("'Fagnano' was set aside: Brissett started week 11" in w for w in on['warnings'])
+
+
+def test_whole_season_override_gives_way_too():
+    # 2026 LV: Cousins chosen for the season, then moved to MIN; Mendoza's starts were projected 0
+    hist = _history([['Cousins', 'LV', 8, 100], ['Mendoza', 'LV', 10, 100]])
+    off, on = _resolve_expiry(hist, 11, _override('LV', 'Cousins'))
+    assert off['by_team']['LV']['player'] == 'Cousins'
+    assert on['by_team']['LV']['player'] == 'Mendoza'
+
+
+def test_override_saved_for_the_upcoming_week_is_kept():
+    # the user re-saves (or newly names) a starter after the latest game: that game was not under the choice
+    hist = _history([['Old', 'NYG', 10, 100], ['Old', 'NYG', 11, 100]])
+    _, on = _resolve_expiry(hist, 12, _override('NYG', 'New', 12.0))
+    assert on['by_team']['NYG']['status'] == 'manual_override'
+    assert on['by_team']['NYG']['player'] == 'New'
+    assert not any('set aside' in w for w in on['warnings'])
+
+
+def test_override_kept_when_its_qb_started_the_latest_game():
+    hist = _history([['Chosen', 'SF', 10, 100], ['Backup', 'SF', 10, 4], ['Chosen', 'SF', 11, 100]])
+    _, on = _resolve_expiry(hist, 12, _override('SF', 'Chosen'))
+    assert on['by_team']['SF']['status'] == 'manual_override'
+
+
+def test_a_relief_appearance_does_not_expire_the_override():
+    hist = _history([['Chosen', 'KC', 10, 100], ['Chosen', 'KC', 11, 60], ['Backup', 'KC', 11, 40]])
+    _, on = _resolve_expiry(hist, 12, _override('KC', 'Chosen'))
+    assert on['by_team']['KC']['status'] == 'manual_override'
+
+
+def test_expiry_runs_without_the_returning_inputs():
+    # the depth-chart control calls the resolver without them
+    hist = _history([['Fagnano', 'BAL', 9, 100], ['Brissett', 'BAL', 10, 100]])
+    _, on = _resolve_expiry(hist, 11, _override('BAL', 'Fagnano', 9.0), returning=False)
+    assert on['by_team']['BAL']['player'] == 'Brissett'

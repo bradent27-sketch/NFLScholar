@@ -16,10 +16,10 @@ INFO = {('Q Wideout', 'WR', 'X'): {'factor': 0.83, 'before': 14.0, 'after': 11.6
         ('Q Back', 'RB', 'Y'): {'factor': 0.9}}
 
 
-def test_flag_ships_after_the_flags_it_needs():
-    assert 'v2_questionable_stat_cut' in wp.MODEL_FEATURES and 'v2_questionable_stat_cut' in wp.DEFAULT_FEATURES
-    assert {'v2_questionable_workload', 'v2_points_from_stat_line'} <= wp.DEFAULT_FEATURES
-    assert 'v2_questionable_stat_cut' in wp.POST_CALIBRATION_FEATURES
+def test_flag_is_off_with_the_cut_it_needs():
+    # off since 2026-12-02 together with v2_questionable_workload (the user chose to assume health)
+    assert 'v2_questionable_stat_cut' in wp.MODEL_FEATURES
+    assert not ({'v2_questionable_stat_cut', 'v2_questionable_workload'} & wp.DEFAULT_FEATURES)
 
 
 def test_only_the_listed_wr_rows_are_cut_and_each_stat_by_its_own_factor():

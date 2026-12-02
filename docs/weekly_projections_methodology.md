@@ -8524,3 +8524,18 @@ User: "Go with number 10...identify where the market disagrees with us and expla
     of the market's START edge.
   - Week 13: CLE -> Watson, MIN -> Cousins.
   - SHIPPED 2026-12-01 (user: "add the QB1 rule").
+
+### 2026-12-02 - OFF: the Questionable WR cut (`v2_questionable_workload`, `v2_questionable_stat_cut`; DEFAULT_FEATURES = 88)
+User: "i think we should remove the cut and add a reinjury note". A Questionable WR is now projected as healthy; the board
+shows his re-injury risk instead (`ui/games_view.py` `QUESTIONABLE_EARLY_EXIT`: Questionable WRs leave the game early 10.4%
+of the time against 7.5% for an untagged WR; RBs 7.9% against 3.9%). Display only, no projection moves.
+- Why: the cut's held-out gain came from the games where he was hurt again (those who left early produced 0.24 of their
+  projection). In clean games the 0.83 cut was no better than no cut, and 2026 Questionable WRs produced 0.99 of the
+  uncut projection (`.sweeps/market_gap/findings.md`, follow-ups 1 and 3).
+- Cost, harness v2 removal (bar set beforehand, `.sweeps/questionable_wr_removal_bar.md`):
+  - 2022-2025 weeks 3-17: START-ALL +0.009 and START-WR +0.022, both over the cap (+0.005 / +0.015). The user removed it
+    anyway, on the rule that a Questionable player is assumed healthy.
+  - 2026 weeks 3-10: START-ALL +0.000.
+- What moves: each Questionable WR's points rise about x1.21 (the 0.83 cut undone). His teammates fall 0.1 point, because
+  `v2_receiving_yards_coherence` keeps the team's receiving yards near what its QB1's passing line implies. Nothing else.
+- `v2_questionable_rb` stays: an RB's Questionable shortfall is lost carries, not injury risk.

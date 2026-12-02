@@ -39,9 +39,10 @@ def _profiles(**overrides):
     return base
 
 
-def test_flag_is_registered_and_shipped():
+def test_flag_is_registered_and_off_since_2026_12_02():
+    # the user chose to assume health; the board shows the re-injury risk instead
     assert 'v2_questionable_workload' in MODEL_FEATURES
-    assert 'v2_questionable_workload' in DEFAULT_FEATURES
+    assert 'v2_questionable_workload' not in DEFAULT_FEATURES
 
 
 def test_only_a_questionable_wr_who_is_playing_is_scaled():

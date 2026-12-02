@@ -52,10 +52,9 @@ def test_post_calibration_steps_are_not_inputs_of_the_calibration_lines():
     # a calibration dump (CALIBRATION_INPUT_FEATURES) must record the totals BEFORE these acted
     from data.weekly_projections import CALIBRATION_INPUT_FEATURES, POST_CALIBRATION_FEATURES
     assert POST_CALIBRATION_FEATURES == {'v2_opening_week_stat_calibration',
-                                         'v2_questionable_workload',
                                          'v2_stat_recal_own_history', 'v2_stat_recal_own_history_edges',
                                          'v2_stat_recal_game_script', 'v2_stat_recal_gate_ramp', 'v2_points_from_stat_line',
-                                         'v2_points_from_stat_line_edges', 'v2_questionable_stat_cut',
+                                         'v2_points_from_stat_line_edges',
                                          'v2_questionable_rb', 'v2_recal_pass_snap_trend',
                                          'v2_receiving_yards_coherence'}
     # the anchor and luck flags were retired 2026-11-02 (v2_points_from_stat_line) and left this set 2026-11-03

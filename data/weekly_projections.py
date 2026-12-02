@@ -1805,7 +1805,11 @@ MODEL_FEATURES = (
                              # offline on the harness base-arm board
                              # (scripts/eval_opening_week_calibration.py).
                              # Needs 'calibration' on; never touches week 3+.
-    'v2_questionable_workload',  # SHIPPED 2026-10-08 (was a candidate). A WR the injury feed
+    'v2_questionable_workload',  # OFF since 2026-12-02 (user: "remove the cut and add a reinjury note"; the projection
+                             # assumes a Questionable WR is healthy, the board shows his early-exit risk instead,
+                             # ui/games_view.py QUESTIONABLE_EARLY_EXIT; removal cost 2022-2025 START-ALL +0.009,
+                             # 2026 weeks 3-10 +0.000, .sweeps/questionable_wr_removal_bar.md). Was: SHIPPED
+                             # 2026-10-08 (was a candidate). A WR the injury feed
                              # lists as Questionable and who plays produces
                              # ~17% less than projected (2021-2025, final
                              # Friday designations: actual/projection 0.83 vs
@@ -1817,7 +1821,7 @@ MODEL_FEATURES = (
                              # tags that change availability. Held out by
                              # season: START-ALL RMSE -0.009; harness
                              # v2: START-ALL -0.011, START-WR -0.027.
-    'v2_questionable_stat_cut',  # SHIPPED 2026-11-02 (user: "if the questionable thing helps prop accuracy I think we should
+    'v2_questionable_stat_cut',  # OFF since 2026-12-02 with v2_questionable_workload, which it needs. Was: SHIPPED 2026-11-02 (user: "if the questionable thing helps prop accuracy I think we should
                              # include it"; it does: anytime-TD Brier -6.0%, 4 of 5 seasons; yards / receptions calibration
                              # error 8-10 points -> 1-2, Brier -0.8% / -0.4%; DEFAULT_FEATURES = 82). With points from the stat line
                              # a Questionable WR's points carry the 0.83 cut but his
@@ -2556,12 +2560,7 @@ DEFAULT_FEATURES = frozenset({
     # week 2 -0.058 (5/5). It cannot touch a board from week 3 on. Undo: remove
     # this flag.
     'v2_opening_week_stat_calibration',
-    # v2_questionable_workload: a Questionable WR who is projected to play has
-    # his point total x0.83 (last step). Harness v2 2022-2025 wk3-17:
-    # START-ALL RMSE 7.629 -> 7.618 (CI -0.019..-0.003), START-WR -0.027,
-    # bias growth +0.066, QB/RB/TE exactly unchanged; verdict SHIP-ELIGIBLE.
-    # Undo: remove this flag.
-    'v2_questionable_workload',
+    # v2_questionable_workload (a Questionable WR's points x0.83) shipped here 2026-10-08; it left 2026-12-02 (see the end).
     # SHIPPED 2026-10-13 (user: "Yes, add in top-end yardage"), after the pre-set bar was met in full: see MODEL_FEATURES
     # and TOP_END_YARDAGE. From week 3, receiving yards (WR/TE/RB) and RB rushing yards above 60 count in part; QBs are
     # untouched. Harness v2 2022-2025 wk3-17: START-ALL RMSE 7.630 -> 7.624 (-0.006, CI [-0.012, -0.000]), START-WR -0.014
@@ -2726,12 +2725,7 @@ DEFAULT_FEATURES = frozenset({
     # 0.028). Both move stat volumes before the points line (not re-fit: inputs to pfs). Undo: remove the flag(s).
     'v2_wr1_capacity_relief',
     'v2_xtd_missing_prior_overall',
-    # SHIPPED 2026-11-02 (user: "if the questionable thing helps prop accuracy I think we should include it"): DEFAULT_FEATURES = 82.
-    # v2_questionable_stat_cut: a Questionable WR's stat columns are cut per stat (QUESTIONABLE_STAT_FACTORS) and the line is scored,
-    # so his points and his displayed stats agree. Points-neutral (held-out RMSE 6.84 vs 6.81 for the uniform 0.83 cut); the props
-    # gain: on the 278 Questionable-tagged START rows (2021-2025, factors fit on the other seasons) P(over) ran 8-10 points too
-    # high at every yardage line, now 1-2, and the anytime-TD Brier falls 0.1803 -> 0.1694 (4 of 5 seasons). Undo: remove the flag.
-    'v2_questionable_stat_cut',
+    # v2_questionable_stat_cut (the same cut on the stat line) shipped here 2026-11-02; it left 2026-12-02 (see the end).
     # SHIPPED 2026-11-03 (user: "yep 0.6 for backs and 0.75 for TE"): DEFAULT_FEATURES = 84. Weeks 3+, the pass-capacity pass takes
     # only part of its move from backs (RB_CAPACITY_ELASTICITY 0.6) and tight ends (TE_CAPACITY_ELASTICITY 0.75); nothing is
     # reassigned. Harness v2 2022-2025 weeks 3-17, screened at backs 0.4-0.8 and tight ends 0.5-0.9: points INCONCLUSIVE at
@@ -2782,6 +2776,12 @@ DEFAULT_FEATURES = frozenset({
     # 2026 live rebuild: BAL weeks 11-12 -> Brissett, LV 11-12 -> Mendoza, CLE 12 -> Watson, each the actual starter (those
     # zeroed rows were 20% of the market's START edge); injured starters' overrides kept (SEA week 12 Darnold).
     'v2_qb1_override_yields_to_newer_start',
+    # 2026-12-02 (user: "i think we should remove the cut and add a reinjury note"): DEFAULT_FEATURES = 88. The Questionable WR
+    # cut (v2_questionable_workload and v2_questionable_stat_cut) is off: the projection assumes he is healthy and the board
+    # shows his early-exit risk (ui/games_view.py QUESTIONABLE_EARLY_EXIT). Its gain came from the games where he was hurt
+    # again; in clean games the cut was no better than none. Harness v2 removal (.sweeps/questionable_wr_removal_bar.md):
+    # 2022-2025 weeks 3-17 START-ALL +0.009, START-WR +0.022 (over the cap set beforehand; the user removed it anyway);
+    # 2026 weeks 3-10 START-ALL +0.000. v2_questionable_rb (an RB's lost carries, not injury risk) stays. Undo: add both back.
 })
 
 
@@ -2814,10 +2814,9 @@ def resolve_model_features(features=None):
 # (2026-11-02), which replace the total after the recal. The season anchor, the luck step and their refits were listed here until
 # 2026-11-03, when they were removed from the code (data/retired_points_steps.py keeps them for the calibration scripts).
 POST_CALIBRATION_FEATURES = frozenset({'v2_opening_week_stat_calibration',
-                                       'v2_questionable_workload',
                                        'v2_stat_recal_own_history', 'v2_stat_recal_own_history_edges',
                                        'v2_stat_recal_game_script', 'v2_stat_recal_gate_ramp', 'v2_points_from_stat_line',
-                                       'v2_points_from_stat_line_edges', 'v2_questionable_stat_cut',
+                                       'v2_points_from_stat_line_edges',
                                        'v2_questionable_rb', 'v2_recal_pass_snap_trend',
                                        'v2_receiving_yards_coherence'})
 CALIBRATION_INPUT_FEATURES = frozenset(DEFAULT_FEATURES - {'calibration'} - POST_CALIBRATION_FEATURES)

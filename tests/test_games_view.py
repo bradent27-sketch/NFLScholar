@@ -39,6 +39,14 @@ class PlayerHealthTest(unittest.TestCase):
         self.assertIn('14.0 -> 12.6', health['flags'][0]['detail'])
         self.assertFalse(gv.is_out(health))
 
+    def test_questionable_shows_the_reinjury_risk_where_measured(self):
+        wr = gv.player_health(_row(**{'Injury Status': 'Questionable'}))
+        self.assertIn('leave the game early 10.4% of the time, 1.4x a healthy WR (7.5%)', wr['flags'][0]['detail'])
+        rb = gv.player_health(_row(Pos='RB', **{'Injury Status': 'Questionable'}))
+        self.assertIn('2.0x a healthy RB (3.9%)', rb['flags'][0]['detail'])
+        te = gv.player_health(_row(Pos='TE', **{'Injury Status': 'Questionable'}))
+        self.assertNotIn('re-injury', te['flags'][0]['detail'])
+
     def test_limited_workload_and_the_qb1_choice(self):
         limited = gv.player_health(_row(**{'Workload If Active': 0.5}))
         self.assertEqual((limited['label'], limited['tone']), ('50%', 'half'))

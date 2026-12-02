@@ -74,6 +74,11 @@ ROLE_BARS = {'QB': ('passing_attempts', 3.0), 'RB': ('rushing_attempts', 2.0), '
 BOX_MIN_SNAP_SHARE = 0.15
 _VOLUME_UNIT = {'passing_attempts': 'attempts', 'rushing_attempts': 'carries', 'targets': 'targets'}
 _STATUS_LABELS = {'ir': 'IR', 'pup': 'PUP', 'nfi': 'NFI', 'gtd': 'Game-time decision', 'dnp': 'DNP'}
+# Re-injury risk, shown and not priced: the projection assumes a Questionable player is healthy (user 2026-12-01). The share of
+# Questionable players who played whose game ended early (offence snaps under half of expected) against untagged players at
+# the position, 2022-2025 weeks 3-17 harness boards: WR .sweeps/market_gap/q_wr_cut.py, RB scripts/study_questionable_wr_rb.py.
+# QB and TE are not measured (too few rows).
+QUESTIONABLE_EARLY_EXIT = {'WR': (0.104, 0.075), 'RB': (0.079, 0.039)}
 
 # the headline of a player's flags: the first of these that applies
 FLAG_PRIORITY = ('ruled_out', 'report_out', 'partial', 'questionable', 'qb1_choice', 'probable', 'full_role')
@@ -146,6 +151,11 @@ def player_health(row, detail=None):
         text = 'still projected to play'
         if np.isfinite(before) and np.isfinite(after) and abs(before - after) > 0.05:
             text += f'; points {before:.1f} -> {after:.1f} for the Questionable workload step'
+        pos = str(row.get('Pos'))
+        if pos in QUESTIONABLE_EARLY_EXIT:
+            q, healthy = QUESTIONABLE_EARLY_EXIT[pos]
+            text += (f'; re-injury risk: Questionable {pos}s leave the game early {q:.1%} of the time, '
+                     f'{q / healthy:.1f}x a healthy {pos} ({healthy:.1%})')
         add('questionable', status or 'Questionable', 'warn', origin, text + note_text)
     elif word.lower() == 'probable':
         add('probable', 'Probable', 'note', origin, 'projected at a full role')

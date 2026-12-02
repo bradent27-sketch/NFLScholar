@@ -1,0 +1,12 @@
+@echo off
+rem WR1 capacity relief + xTD missing prior share, 2026-11-02. Bars: .sweeps\wr1_capacity_relief_bar.md, .sweeps\xtd_missing_prior_share_bar.md
+cd /d E:\NFLScholar
+python scripts\run_guarded_harness.py --variant "wr1=+v2_wr1_capacity_relief;wr1_te_pfs=+v2_wr1_capacity_relief,+v2_te_capacity_relief,+v2_points_from_stat_line;xtdp=+v2_xtd_missing_prior_share;xtdp_pfs=+v2_xtd_missing_prior_share,+v2_points_from_stat_line;xtdp2=+v2_xtd_missing_prior_overall" --add-features v2_historical_injury_replay,v2_historical_reserve_replay --years 2022,2023,2024,2025 --weeks 3-17 --weekly-csv .sweeps\harness_weekly\wr1_capacity_2022-2025_wk3-17.csv --boards-out .sweeps\harness_boards\wr1_capacity_2022-2025_wk3-17.parquet --variant-boards > .sweeps\harness_wr1_capacity_2022-2025_wk3-17.log 2>&1
+python scripts\eval_changed_rows.py --boards .sweeps\harness_boards\wr1_capacity_2022-2025_wk3-17.parquet --variant wr1 --out .sweeps\eval_changed_rows_wr1_capacity.txt >> .sweeps\harness_wr1_capacity_2022-2025_wk3-17.log 2>&1
+python scripts\eval_changed_rows.py --boards .sweeps\harness_boards\wr1_capacity_2022-2025_wk3-17.parquet --variant xtdp --out .sweeps\eval_changed_rows_xtdp.txt >> .sweeps\harness_wr1_capacity_2022-2025_wk3-17.log 2>&1
+python scripts\eval_changed_rows.py --boards .sweeps\harness_boards\wr1_capacity_2022-2025_wk3-17.parquet --variant xtdp2 --out .sweeps\eval_changed_rows_xtdp2.txt >> .sweeps\harness_wr1_capacity_2022-2025_wk3-17.log 2>&1
+echo done > .sweeps\harness_wr1_capacity.done
+python scripts\run_guarded_harness.py --variant "xtdp=+v2_xtd_missing_prior_share;xtdp2=+v2_xtd_missing_prior_overall" --add-features v2_historical_injury_replay,v2_historical_reserve_replay --years 2022,2023,2024,2025 --weeks 1-2 --weekly-csv .sweeps\harness_weekly\xtdp_2022-2025_wk1-2.csv --boards-out .sweeps\harness_boards\xtdp_2022-2025_wk1-2.parquet --variant-boards > .sweeps\harness_xtdp_2022-2025_wk1-2.log 2>&1
+echo done > .sweeps\harness_xtdp_wk12.done
+python scripts\run_guarded_harness.py --variant "ho=+v2_historical_ourlads" --add-features v2_historical_injury_replay,v2_historical_reserve_replay --years 2022,2023,2024,2025 --weeks 1-2 --weekly-csv .sweeps\harness_weekly\hist_ourlads_2022-2025_wk1-2.csv --boards-out .sweeps\harness_boards\hist_ourlads_2022-2025_wk1-2.parquet --variant-boards > .sweeps\harness_hist_ourlads_2022-2025_wk1-2.log 2>&1
+echo done > .sweeps\harness_hist_ourlads.done

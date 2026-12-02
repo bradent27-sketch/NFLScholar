@@ -1,0 +1,65 @@
+.sweeps\harness_boards\point_in_time_roster_2022-2025_wk3-17.parquet [variant:pit]: 8,403 player-weeks the variant moved by more than 0.05 pts (738 players)
+
+every: n = 8,379
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+8379.000 7.093 7.138   6.988      6.042     6.002 -0.040 -0.074 -0.010
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+QB  lowered     16.000 13.798  7.803  10.426      8.538     9.524  0.986 -2.848  4.566
+    raised      32.000  3.110 13.875  10.056     11.761     8.938 -2.823 -5.593  0.285
+RB  lowered   1051.000  8.127  7.547   7.772      6.236     6.136 -0.100 -0.172 -0.031
+    raised    1287.000  7.810  8.317   7.819      6.530     6.584  0.054  0.010  0.101
+TE  lowered    963.000  5.414  5.040   5.128      4.866     4.838 -0.028 -0.073  0.017
+    raised    1010.000  5.182  5.535   5.610      5.174     5.137 -0.037 -0.086  0.011
+WR  lowered   1864.000  7.694  7.296   7.098      6.169     6.105 -0.063 -0.100 -0.029
+    raised    2156.000  7.297  7.681   7.422      6.234     6.236  0.001 -0.029  0.031
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered   1051.000         8.127        7.589           7.533      0.594     0.056
+raised    1287.000         7.619        8.090           7.633     -0.015     0.456
+
+played: n = 7,547
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+7547.000 7.560 7.604   7.759      6.206     6.159 -0.048 -0.080 -0.018
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+QB  lowered     14.000 13.921  8.918  11.916      7.703    10.181  2.478 -1.236  6.079
+    raised      25.000  3.048 14.241  12.872     12.890     7.596 -5.295 -8.146 -2.333
+RB  lowered    897.000  9.012  8.421   9.106      6.497     6.441 -0.056 -0.133  0.016
+    raised    1144.000  8.433  8.928   8.796      6.747     6.760  0.012 -0.031  0.058
+TE  lowered    893.000  5.639  5.261   5.530      4.949     4.941 -0.008 -0.059  0.039
+    raised     931.000  5.431  5.789   6.086      5.291     5.238 -0.053 -0.106 -0.004
+WR  lowered   1684.000  8.214  7.810   7.856      6.345     6.303 -0.042 -0.080 -0.003
+    raised    1959.000  7.721  8.116   8.169      6.392     6.376 -0.015 -0.045  0.014
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered    897.000         8.971        8.451           8.826      0.145    -0.375
+raised    1144.000         8.248        8.708           8.587     -0.339     0.120
+
+largest moves:
+ year  week           player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2023     5     Joshua Dobbs  QB  ARI  0.00 15.80    8.74    True      0.00     5.14        3.00
+ 2024    10     Daniel Jones  QB  NYG  0.00 15.73   12.20    True      0.00     6.50        7.00
+ 2024     7     Daniel Jones  QB  NYG  0.00 15.71    5.96    True      0.00     6.61        5.00
+ 2023    11 Matthew Stafford  QB   LA 15.62  0.00    9.70    True      1.74     0.00        2.00
+ 2024     9     Daniel Jones  QB  NYG  0.00 15.09   24.36    True      0.00     6.12        7.00
+ 2024     4     Daniel Jones  QB  NYG  0.00 15.01    9.54    True      0.00     6.52        4.00
+ 2024     5    Davante Adams  WR   LV 15.00  0.00    0.00   False       NaN      NaN        0.00
+ 2022     4   Baker Mayfield  QB  CAR  0.00 14.88    5.88    True      0.00     3.32        2.00
+ 2023     6     Joshua Dobbs  QB  ARI  0.00 14.72   10.10    True      0.00     4.92        7.00
+ 2024     5     Daniel Jones  QB  NYG  0.00 14.70   22.08    True      0.00     5.99       11.00
+ 2024    12     Daniel Jones  QB  NYG  0.00 14.69    0.00   False      0.00     6.32        0.00
+ 2023     7     Joshua Dobbs  QB  ARI  0.00 14.62   16.14    True      0.00     5.28        7.00
+ 2022     3   Baker Mayfield  QB  CAR  0.00 14.48   10.70    True      0.00     3.75        1.00
+ 2023     8     Joshua Dobbs  QB  ARI  0.00 14.06   22.92    True      0.00     5.12        6.00
+ 2024     8     Daniel Jones  QB  NYG  0.00 14.04    6.66    True      0.00     6.39        3.00
+ 2024     8  Diontae Johnson  WR  CAR 14.00  0.00    0.00   False       NaN      NaN        0.00
+ 2022     8   Baker Mayfield  QB  CAR  0.00 13.66    0.00   False      0.00     2.78        0.00
+ 2024     6    Davante Adams  WR   LV 13.58  0.00    0.00   False       NaN      NaN        0.00
+ 2025     4       Joe Flacco  QB  CLE  0.00 13.55    1.26    True      0.00     1.40        3.00
+ 2023    13      Zach Wilson  QB  NYJ 13.54  0.00    0.00   False      3.27     0.00        0.00
+ 2025     3       Joe Flacco  QB  CLE  0.00 13.50    3.68    True      0.00     1.58        0.00
+ 2023    14      Zach Wilson  QB  NYJ 13.11  0.00   19.24    True      3.28     0.00        3.00
+ 2024     3     Daniel Jones  QB  NYG  0.00 13.00   19.44    True      0.00     6.07        8.00
+ 2022     5   Baker Mayfield  QB  CAR  0.00 12.96    6.60    True      0.00     3.08        0.00
+ 2025     4   Dillon Gabriel  QB  CLE 12.91  0.00    0.00    True      3.55     0.00        0.00

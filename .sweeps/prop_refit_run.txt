@@ -1,0 +1,29 @@
+passing_yards: 2,154 rows, shipped column moved on 97%
+passing_tds: 2,122 rows, shipped column moved on 97%
+passing_interceptions: 2,132 rows, shipped column moved on 97%
+rushing_attempts: 4,822 rows, shipped column moved on 97%
+rushing_yards: 5,725 rows, shipped column moved on 99%
+targets: 12,591 rows, shipped column moved on 97%
+receptions: 12,029 rows, shipped column moved on 98%
+receiving_yards: 13,181 rows, shipped column moved on 95%
+
+forward-chained CRPS (2023-2026), change vs E0 in %, seasons better of 4; mean RMSE
+  passing_yards          E0 42.3350 | E1 -0.77% (3/4), Brier -0.0013 | E2 -1.23% (4/4), Brier -0.0007 | RMSE E0 74.646 E1 73.698 E2 73.366 -> E2
+  passing_tds            E0 0.6124 | E1 -0.56% (2/4), Brier +0.0055 | E2 -0.91% (2/4), Brier +0.0059 | RMSE E0 1.111 E1 1.102 E2 1.095 -> E0
+  passing_interceptions  E0 0.4256 | E1 +0.78% (1/4), Brier +0.0054 | E2 -0.09% (1/4), Brier +0.0029 | RMSE E0 0.847 E1 0.833 E2 0.829 -> E0
+  rushing_attempts       E0 2.5902 | E1 -0.02% (2/4), Brier -0.0001 | E2 +0.05% (2/4), Brier -0.0039 | RMSE E0 4.701 E1 4.707 E2 4.692 -> E0
+  rushing_yards          E0 14.7425 | E1 -0.01% (2/4), Brier -0.0022 | E2 -0.31% (4/4), Brier -0.0039 | RMSE E0 28.008 E1 28.018 E2 27.941 -> E2
+  targets                E0 1.4638 | E1 -0.26% (3/4), Brier +nan | E2 -0.43% (4/4), Brier +nan | RMSE E0 2.700 E1 2.694 E2 2.688 -> E2
+  receptions             E0 1.1464 | E1 -0.17% (4/4), Brier -0.0021 | E2 -0.40% (4/4), Brier -0.0019 | RMSE E0 2.130 E1 2.124 E2 2.119 -> E2
+  receiving_yards        E0 15.1414 | E1 -0.23% (4/4), Brier -0.0015 | E2 -0.45% (4/4), Brier -0.0010 | RMSE E0 29.062 E1 29.024 E2 28.974 -> E2
+
+2026 posted lines: Brier (book de-vigged / E0 / E1 / E2) and the side record at a 5%+ gap to the book
+  passing_yards          n 141 | book 0.2509 | E0 0.2661 side 0.381 (63) | E1 0.2647 side 0.408 (76) | E2 0.2654 side 0.415 (82)
+  passing_tds            n 137 | book 0.2349 | E0 0.2339 side 0.519 (54) | E1 0.2393 side 0.493 (67) | E2 0.2397 side 0.500 (60)
+  passing_interceptions  n 135 | book 0.2462 | E0 0.2465 side 0.477 (44) | E1 0.2519 side 0.438 (48) | E2 0.2493 side 0.453 (53)
+  rushing_attempts       n 211 | book 0.2484 | E0 0.2515 side 0.550 (129) | E1 0.2514 side 0.533 (137) | E2 0.2475 side 0.551 (136)
+  rushing_yards          n 302 | book 0.2502 | E0 0.2603 side 0.508 (181) | E1 0.2581 side 0.491 (167) | E2 0.2563 side 0.506 (164)
+  receptions             n 661 | book 0.2472 | E0 0.2500 side 0.542 (419) | E1 0.2479 side 0.540 (430) | E2 0.2480 side 0.539 (412)
+  receiving_yards        n 682 | book 0.2501 | E0 0.2539 side 0.516 (401) | E1 0.2524 side 0.538 (407) | E2 0.2529 side 0.523 (409)
+
+verdicts: {'passing_yards': 'E2', 'passing_tds': 'E0', 'passing_interceptions': 'E0', 'rushing_attempts': 'E0', 'rushing_yards': 'E2', 'targets': 'E2', 'receptions': 'E2', 'receiving_yards': 'E2'}

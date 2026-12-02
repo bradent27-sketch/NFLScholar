@@ -1,0 +1,61 @@
+.sweeps/harness_boards/debut_starter_2022-2025_wk3-17.parquet [variant:ds]: 146 player-weeks the variant moved by more than 0.05 pts (113 players)
+
+every: n = 146
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+146.000 6.482 6.675   5.959      5.376     5.482  0.106 -0.118 0.320
+                   n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                       
+RB  lowered   20.000  9.485  9.280   6.515      6.228     6.087 -0.141 -0.370  0.044
+    raised     1.000 13.700 19.900  16.700      3.000     3.200  0.200  0.200  0.200
+TE  lowered   29.000  5.462  5.310   2.697      4.586     4.485 -0.101 -0.131 -0.061
+    raised     1.000  8.600 12.800   6.800      1.800     6.000  4.200  4.200  4.200
+WR  lowered   77.000  6.299  5.845   6.903      5.542     5.652  0.110 -0.035  0.236
+    raised    18.000  5.056  8.456   5.917      5.036     5.565  0.529 -0.895  1.868
+               n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                       
+lowered   20.000         9.256        9.143           7.300      1.956     1.843
+raised     1.000         7.867       11.058          13.000     -5.133    -1.942
+
+played: n = 125
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+125.000 6.964 7.178   6.960      5.468     5.557  0.089 -0.126 0.320
+                   n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                       
+RB  lowered   17.000 10.082  9.859   7.665      5.919     5.763 -0.156 -0.436  0.055
+    raised     1.000 13.700 19.900  16.700      3.000     3.200  0.200  0.200  0.200
+TE  lowered   26.000  5.523  5.373   3.008      4.319     4.224 -0.094 -0.129 -0.050
+    raised     1.000  8.600 12.800   6.800      1.800     6.000  4.200  4.200  4.200
+WR  lowered   65.000  6.952  6.480   8.177      5.863     6.019  0.156 -0.013  0.302
+    raised    15.000  5.420  9.073   7.100      5.231     5.356  0.126 -1.606  1.612
+               n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                       
+lowered   17.000         9.963        9.833           8.588      1.375     1.244
+raised     1.000         7.867       11.058          13.000     -5.133    -1.942
+
+largest moves:
+ year  week              player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2023     5         Cooper Kupp  WR   LA 11.10 17.80   19.80    True       NaN      NaN        0.00
+ 2025    15      Jalen McMillan  WR   TB  0.20  6.50    5.80    True       NaN      NaN        0.00
+ 2024    10 Christian McCaffrey  RB   SF 13.70 19.90   16.70    True      7.87    11.06       13.00
+ 2023     6     Tyquan Thornton  WR   NE  0.80  6.00    1.60    True       NaN      NaN        0.00
+ 2023     3   Wan'Dale Robinson  WR  NYG  3.90  9.00    6.10    True       NaN      NaN        0.00
+ 2024     3         Tee Higgins  WR  CIN  8.70 13.20    6.90    True       NaN      NaN        0.00
+ 2022     3       George Kittle  TE   SF  8.60 12.80    6.80    True       NaN      NaN        0.00
+ 2023     4    Christian Watson  WR   GB  5.50  9.50   10.50    True       NaN      NaN        0.00
+ 2023     3    Christian Watson  WR   GB  5.00  8.50    0.00   False       NaN      NaN        0.00
+ 2025     3    Kevin Austin Jr.  WR   NO  0.30  3.70    0.00    True       NaN      NaN        0.00
+ 2022     8       Van Jefferson  WR   LA  5.80  9.20    0.00    True       NaN      NaN        0.00
+ 2024     3          Josh Downs  WR  IND  6.00  9.30    5.20    True       NaN      NaN        0.00
+ 2022     4      Michael Gallup  WR  DAL  5.70  8.80   10.40    True       NaN      NaN        0.00
+ 2025     4    Chris Godwin Jr.  WR   TB 11.10 13.90    5.60    True       NaN      NaN        0.00
+ 2022     3      Michael Gallup  WR  DAL  4.60  7.40    0.00   False       NaN      NaN        0.00
+ 2025     7         Jalen Coker  WR  CAR  3.60  6.30    0.00    True       NaN      NaN        0.00
+ 2022     3      Tre'Quan Smith  WR   NO  3.80  6.10   14.50    True       NaN      NaN        0.00
+ 2025     3         Chris Olave  WR   NO 10.80  9.10   15.70    True       NaN      NaN        0.00
+ 2025     3        Mason Tipton  WR   NO  1.90  3.60    0.00    True       NaN      NaN        0.00
+ 2023     6      DeVante Parker  WR   NE  8.80  7.30    1.70    True       NaN      NaN        0.00
+ 2023     5          Puka Nacua  WR   LA 21.60 20.20   20.10    True       NaN      NaN        0.00
+ 2024    10        Jordan Mason  RB   SF  9.80  8.40    0.50    True     10.28     8.71        1.00
+ 2024     3       Ja'Marr Chase  WR  CIN 15.20 13.80   29.80    True       NaN      NaN        0.00
+ 2023     3      Isaiah Hodgins  WR  NYG  9.70  8.50    0.00    True       NaN      NaN        0.00
+ 2023     6      Kayshon Boutte  WR   NE  4.00  2.90    0.00   False       NaN      NaN        0.00

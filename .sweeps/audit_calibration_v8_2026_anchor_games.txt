@@ -1,0 +1,10 @@
+.sweeps/calibration_lab_v8.csv: 47,654 rows, seasons [np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025), np.int64(2026)], played 33,558
+replay of the shipped constants, weeks 3-17: max |final - replay| 0.015, rows off by > 0.05: 0 of 40838
+
+Forward-chained, test seasons [2026], weeks 3-17. Reference: the shipped structure re-fit on the same seasons (QB/RB one line, WR/TE weeks 1-4 / 5+, WR/TE season weights 0.5, k 0.5, lines on every played live row).
+  reference vs today's constants (in sample): START-ALL +0.0023[-0.0076,+0.0108]  ALL +0.0184[+0.0099,+0.0245]  EVERY-ALL +0.0094[+0.0010,+0.0158]
+dRMSE idea - reference (negative = idea better) [95% CI over weeks]; START-ALL by season; verdict on the pre-set bar
+  anchor s by games in the mean (RB/WR/TE)                   START-ALL -0.0241[-0.0476,-0.0041]  START-QB +0.0000[+0.0000,+0.0000]  START-RB -0.0366[-0.0754,+0.0006]  START-WR -0.0131[-0.0648,+0.0211]  START-TE -0.0546[-0.2537,+0.1114]  ALL +0.0074[-0.0090,+0.0204]  EVERY-ALL +0.0117[-0.0020,+0.0222]  EVERY-QB +0.0000[+0.0000,+0.0000]  | 2026 -0.0241  -> fail
+  anchor s by games in the mean (QB/RB/WR/TE)                START-ALL -0.0306[-0.0478,-0.0153]  START-QB -0.0423[-0.0896,+0.0016]  START-RB -0.0366[-0.0754,+0.0006]  START-WR -0.0131[-0.0648,+0.0211]  START-TE -0.0546[-0.2537,+0.1114]  ALL +0.0039[-0.0143,+0.0202]  EVERY-ALL +0.0097[-0.0062,+0.0241]  EVERY-QB -0.0181[-0.0716,+0.0353]  | 2026 -0.0306  -> fail
+
+Week 18 alone (n START-ALL rows small; reference as above):

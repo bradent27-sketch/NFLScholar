@@ -1,0 +1,23 @@
+A2/A3: residual (actual minus the base harness projection, played rows) against the missing share of a unit's season-to-date snaps, 2022-2025 wk3-17 (18,934 player-weeks). Slope = residual per 100% of the unit missing. Build bar: same sign in 4 of 4 seasons and 0.5%+ of the stat's MSE removed held out by season.
+
+lead Pos            stat         share  mean share  rows  slope 2022  slope 2023  slope 2024  slope 2025  same sign  held-out MSE removed  passes build bar
+  A2  QB   passing_yards opp_secondary      0.1820  1876     -3.1119     -4.5638     27.0630     -2.4632          1               -0.0003             False
+  A2  QB     passing_tds opp_secondary      0.1820  1876     -0.0819      0.0106      0.9668      0.3525          3               -0.0001             False
+  A2  WR receiving_yards opp_secondary      0.1798  8000     -4.8592     -5.1633      4.8534     -0.1897          3               -0.0002             False
+  A2  TE receiving_yards opp_secondary      0.1814  4041      1.9981      6.3395      3.0213      6.2414          4                0.0009             False
+  A2  RB   rushing_yards       opp_box      0.1488  5017      7.4477     16.8849     -1.0609      1.1682          3               -0.0001             False
+  A2  QB   passing_yards     opp_front      0.1515  1876     -4.1183     -2.0000     -7.0195    -35.7903          4                0.0000             False
+  A3  QB   passing_yards     own_oline      0.1475  1876     63.7682     46.5231     -4.4882     25.1878          3                0.0009             False
+  A3  QB     passing_tds     own_oline      0.1475  1876      0.1520      0.1536     -0.4464      0.1477          3               -0.0012             False
+  A3  RB   rushing_yards     own_oline      0.1441  5017     -4.4285     -6.4304     -3.5279     -3.5524          4                0.0005             False
+
+Missing share per team-week (own units):
+       own_front  own_linebackers  own_oline  own_secondary
+count   1790.000         1790.000   1790.000       1790.000
+mean       0.148            0.148      0.147          0.180
+std        0.141            0.160      0.143          0.143
+min        0.000            0.000      0.000          0.000
+25%        0.019            0.002      0.003          0.056
+50%        0.117            0.103      0.134          0.165
+75%        0.235            0.239      0.223          0.271
+max        0.864            0.976      0.703          0.748

@@ -1,0 +1,46 @@
+DEFAULT 81 old 79
+rows 520 520 | non-finite 0 negatives 0
+untagged rows where points != stat line scored (> 0.06): 0 of 520
+QB: top-24 mean old 16.92 new 16.93 (mean change +0.012); rows moved > 0.05: 1, > 1 pt: 0
+RB: top-24 mean old 14.88 new 14.88 (mean change +0.000); rows moved > 0.05: 14, > 1 pt: 0
+TE: top-24 mean old 10.16 new 10.16 (mean change +0.000); rows moved > 0.05: 13, > 1 pt: 0
+WR: top-24 mean old 14.32 new 14.58 (mean change +0.258); rows moved > 0.05: 55, > 1 pt: 1
+
+Largest moves:
+          Player Pos Team  Model Proj Pts_old  Model Proj Pts_new   d  targets_old  targets_new  rushing_tds_old  rushing_tds_new  receiving_tds_old  receiving_tds_new
+   Ted Hurst III  WR   TB                 2.8                 4.4 1.6         1.86         2.94              NaN              NaN               0.12               0.18
+      Puka Nacua  WR   LA                19.7                20.7 1.0         9.78        10.41              NaN              NaN               0.57               0.57
+  Garrett Wilson  WR  NYJ                10.6                11.5 0.9         6.39         6.95              NaN              NaN               0.30               0.30
+     Zay Flowers  WR  BAL                12.0                12.9 0.9         6.65         7.22              NaN              NaN               0.24               0.24
+Laquon Treadwell  WR  IND                 2.9                 3.8 0.9         1.87         2.22              NaN              NaN               0.14               0.22
+Malik Washington  WR  MIA                 8.0                 8.8 0.8         4.91         5.37              NaN              NaN               0.22               0.22
+    Kaelon Black  RB   SF                 6.7                 7.5 0.8         1.23         1.23             0.21             0.33               0.01               0.02
+      A.J. Brown  WR   NE                10.8                11.6 0.8         6.74         7.33              NaN              NaN               0.34               0.34
+      Mike Evans  WR   SF                11.1                11.8 0.7         5.86         6.18              NaN              NaN               0.36               0.36
+    Emeka Egbuka  WR   TB                 9.9                10.6 0.7         7.01         7.54              NaN              NaN               0.39               0.39
+   Denzel Boston  WR  CLE                 9.2                 9.8 0.6         6.68         6.88              NaN              NaN               0.25               0.31
+Justin Jefferson  WR  MIN                12.4                13.0 0.6         7.12         7.46              NaN              NaN               0.40               0.40
+   KC Concepcion  WR  CLE                 9.5                10.1 0.6         6.23         6.23              NaN              NaN               0.13               0.23
+    Malik Nabers  WR  NYG                15.0                15.6 0.6         9.04         9.50              NaN              NaN               0.37               0.37
+  Emmett Johnson  RB   KC                 6.8                 7.3 0.5         2.32         2.32             0.03             0.07               0.04               0.07
+  Jeremiyah Love  RB  ARI                 6.2                 6.7 0.5         2.06         2.06             0.07             0.14               0.04               0.05
+   Ja'Marr Chase  WR  CIN                17.8                18.3 0.5         9.53         9.93              NaN              NaN               0.65               0.65
+     Rashee Rice  WR   KC                13.4                13.9 0.5         7.10         7.43              NaN              NaN               0.40               0.40
+    Stefon Diggs  WR  WAS                10.2                10.6 0.4         5.98         6.28              NaN              NaN               0.31               0.31
+    Keenan Allen  WR  IND                10.6                11.0 0.4         6.17         6.44              NaN              NaN               0.38               0.38
+
+WRs whose targets moved: 30; mean targets 6.90 -> 7.21, points 11.78 -> 12.25
+RBs whose rushing TDs moved: 13; rush TDs 0.85 -> 1.43 in total
+             Player Pos Team  Model Proj Pts_old  Model Proj Pts_new   d  targets_old  targets_new  rushing_tds_old  rushing_tds_new  receiving_tds_old  receiving_tds_new
+       Kaelon Black  RB   SF                 6.7                 7.5 0.8        1.225        1.225             0.21             0.33               0.01               0.02
+     MarShawn Lloyd  RB   GB                 5.5                 5.9 0.4        1.966        1.966             0.18             0.25               0.04               0.05
+      Jonah Coleman  RB  DEN                 8.5                 8.8 0.3        2.553        2.553             0.12             0.15               0.00               0.02
+     Jeremiyah Love  RB  ARI                 6.2                 6.7 0.5        2.058        2.058             0.07             0.14               0.04               0.05
+       Seth McGowan  RB  IND                 4.7                 5.1 0.4        0.958        0.958             0.06             0.13               0.00               0.01
+Mike Washington Jr.  RB   LV                 5.7                 6.0 0.3        1.170        1.170             0.06             0.09               0.00               0.01
+      Pierre Strong  RB   GB                 4.3                 4.6 0.3        2.423        2.423             0.04             0.08               0.00               0.01
+     Emmett Johnson  RB   KC                 6.8                 7.3 0.5        2.323        2.323             0.03             0.07               0.04               0.07
+       CJ Donaldson  RB   NO                 1.6                 1.8 0.2        0.578        0.578             0.03             0.06               0.00               0.01
+     Jadarian Price  RB  SEA                 1.8                 2.0 0.2        0.670        0.670             0.02             0.05               0.00               0.01
+    Jonathon Brooks  RB  CAR                 3.4                 3.6 0.2        1.320        1.320             0.01             0.03               0.01               0.01
+      Kaytron Allen  RB  MIA                 0.4                 0.5 0.1        0.033        0.033             0.02             0.03               0.00               0.00

@@ -1,0 +1,43 @@
+.sweeps\harness_boards\lone_lead_keep_no_prior_2022-2025_wk3-17.parquet [variant:keep_no_prior]: 42 player-weeks on the variant's board and not the base's (17 players)
+
+played: n = 15
+        n  proj  actual  bias  rmse  rmse_if_0
+pos                                           
+RB   2.00  4.69    9.15 -4.46  4.47       9.58
+TE   1.00  0.78    0.00  0.78  0.78       0.00
+WR  12.00  3.98    5.31 -1.32  6.37       8.09
+
+every: n = 42
+        n  proj  actual  bias  rmse  rmse_if_0
+pos                                           
+RB   2.00  4.69    9.15 -4.46  4.47       9.58
+TE   2.00  1.06    0.00  1.06  1.10       0.00
+WR  38.00  2.77    1.68  1.09  4.27       4.55
+
+largest projections:
+ year  week             player pos team  avail  proj  played  actual
+ 2022     3     Garrett Wilson  WR  NYJ   1.00 13.29    True   12.00
+ 2024     3      Xavier Worthy  WR   KC   1.00  7.53    True    5.00
+ 2025    16      Jawhar Jordan  RB  HOU   1.00  7.20    True   12.00
+ 2024     8        Ryan Miller  WR   TB   1.00  6.55    True    4.90
+ 2025     5       Russell Gage  WR   SF   1.00  6.44   False    0.00
+ 2022    11       Jalen Virgil  WR  DEN   1.00  5.18    True    0.00
+ 2024    13      Xavier Weaver  WR  ARI   1.00  4.53   False    0.00
+ 2023     3        Jalin Hyatt  WR  NYG   1.00  4.39    True    0.00
+ 2024    15      Xavier Weaver  WR  ARI   1.00  4.29   False    0.00
+ 2024    16      Xavier Weaver  WR  ARI   1.00  4.17   False    0.00
+ 2024    17      Xavier Weaver  WR  ARI   1.00  4.17   False    0.00
+ 2024     8      Xavier Weaver  WR  ARI   1.00  3.81   False    0.00
+ 2024     7      Xavier Weaver  WR  ARI   1.00  3.69   False    0.00
+ 2024     9      Xavier Weaver  WR  ARI   1.00  3.57   False    0.00
+ 2024    12      Xavier Weaver  WR  ARI   1.00  3.45   False    0.00
+ 2024    14      Xavier Weaver  WR  ARI   1.00  3.33   False    0.00
+ 2024    10      Xavier Weaver  WR  ARI   1.00  3.09   False    0.00
+ 2025     3     Matthew Golden  WR   GB   1.00  2.90    True   10.10
+ 2024     7        Ryan Miller  WR   TB   1.00  2.80   False    0.00
+ 2022     6    Tyquan Thornton  WR   NE   1.00  2.36    True   21.30
+ 2023     4        Jalin Hyatt  WR  NYG   1.00  2.25    True    3.00
+ 2022     3 Kenneth Walker III  RB  SEA   1.00  2.18    True    6.30
+ 2022    17  Scotty Washington  TE   NE   1.00  1.35   False    0.00
+ 2025     3       Russell Gage  WR   SF   1.00  1.31   False    0.00
+ 2025     4       Russell Gage  WR   SF   1.00  1.19   False    0.00

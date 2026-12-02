@@ -1,0 +1,69 @@
+.sweeps/calibration_lab_silent.csv: 45,019 rows, years [np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025)]; played 31,579 (silent 3,746); scored on weeks 3-17, held out by season
+reproduction of the shipped pipeline: max |diff| 0.0000
+
+k=0.5, low end fit on every games, anchor s kept: held-out dRMSE vs today's pipeline (negative = better)   [95% CI over weeks]   bias   weeks better-worse
+   START-QB   +0.0225 [+0.0011,+0.0444]   bias +0.35 -> +0.31   30-45
+   START-RB   +0.0039 [-0.0012,+0.0091]   bias -0.12 -> -0.13   37-38
+   START-WR   +0.0018 [-0.0104,+0.0133]   bias +0.16 -> -0.15   39-36
+   START-TE   +0.0213 [+0.0094,+0.0330]   bias -0.33 -> -0.50   28-47
+   START-ALL  +0.0084 [+0.0016,+0.0152]   bias +0.04 -> -0.12   26-49
+   ALL        +0.0043 [-0.0004,+0.0086]   bias -0.27 -> -0.37   34-41
+   EVERY-ALL  -0.0079 [-0.0117,-0.0041]   bias +0.10 -> +0.02   52-23
+   fit on every season: lines {QB/all: (0.847, 2.175), RB/all: (0.945, 0.542), WR/cold: (0.913, 0.804), WR/rest: (0.973, 0.376), TE/cold: (0.880, 0.440), TE/rest: (1.010, 0.267)}
+   low end {'RB': (8.0, 1.1), 'WR': (6.0, 1.0), 'TE': (4.0, 1.0)}   anchor s {'RB': 0.75, 'WR': 0.69, 'TE': 0.84}
+
+k=0.5, low end fit on played games, anchor s kept: held-out dRMSE vs today's pipeline (negative = better)   [95% CI over weeks]   bias   weeks better-worse
+   START-QB   +0.0225 [+0.0011,+0.0444]   bias +0.35 -> +0.31   30-45
+   START-RB   +0.0047 [-0.0001,+0.0095]   bias -0.11 -> -0.11   30-45
+   START-WR   +0.0023 [-0.0099,+0.0137]   bias +0.16 -> -0.15   39-36
+   START-TE   +0.0213 [+0.0094,+0.0330]   bias -0.33 -> -0.50   28-47
+   START-ALL  +0.0089 [+0.0022,+0.0153]   bias +0.04 -> -0.11   27-48
+   ALL        -0.0064 [-0.0123,-0.0009]   bias -0.27 -> -0.17   49-26
+   EVERY-ALL  +0.0071 [+0.0019,+0.0122]   bias +0.10 -> +0.28   26-49
+   fit on every season: lines {QB/all: (0.847, 2.175), RB/all: (0.945, 0.542), WR/cold: (0.913, 0.804), WR/rest: (0.973, 0.376), TE/cold: (0.880, 0.440), TE/rest: (1.010, 0.267)}
+   low end {'RB': (8.0, 0.9), 'WR': (8.0, 0.9), 'TE': (4.0, 0.9)}   anchor s {'RB': 0.75, 'WR': 0.69, 'TE': 0.84}
+
+k=0.5, low end fit on every games, anchor s re-fit: held-out dRMSE vs today's pipeline (negative = better)   [95% CI over weeks]   bias   weeks better-worse
+   START-QB   +0.0225 [+0.0011,+0.0444]   bias +0.35 -> +0.31   30-45
+   START-RB   +0.0119 [+0.0024,+0.0221]   bias -0.12 -> -0.15   37-38
+   START-WR   +0.0091 [-0.0082,+0.0262]   bias +0.17 -> -0.21   34-41
+   START-TE   +0.0220 [+0.0027,+0.0416]   bias -0.32 -> -0.52   33-42
+   START-ALL  +0.0139 [+0.0043,+0.0231]   bias +0.04 -> -0.15   29-46
+   ALL        +0.0085 [+0.0027,+0.0143]   bias -0.27 -> -0.38   29-46
+   EVERY-ALL  -0.0038 [-0.0085,+0.0008]   bias +0.10 -> +0.02   47-28
+   fit on every season: lines {QB/all: (0.847, 2.175), RB/all: (0.945, 0.542), WR/cold: (0.913, 0.804), WR/rest: (0.973, 0.376), TE/cold: (0.880, 0.440), TE/rest: (1.010, 0.267)}
+   low end {'RB': (8.0, 1.1), 'WR': (6.0, 1.0), 'TE': (4.0, 1.0)}   anchor s {'RB': 0.7798835459801429, 'WR': 0.7848298611158661, 'TE': 1.0}
+
+k=1, low end fit on every games, anchor s kept: held-out dRMSE vs today's pipeline (negative = better)   [95% CI over weeks]   bias   weeks better-worse
+   START-QB   +0.0025 [-0.0252,+0.0298]   bias +0.35 -> -0.21   36-39
+   START-RB   +0.0029 [-0.0021,+0.0079]   bias -0.12 -> -0.26   37-38
+   START-WR   +0.0031 [-0.0090,+0.0152]   bias +0.16 -> -0.15   40-35
+   START-TE   +0.0156 [+0.0043,+0.0290]   bias -0.33 -> -0.32   33-42
+   START-ALL  +0.0046 [-0.0044,+0.0136]   bias +0.04 -> -0.21   37-38
+   ALL        +0.0029 [-0.0020,+0.0078]   bias -0.27 -> -0.39   34-41
+   EVERY-ALL  -0.0079 [-0.0124,-0.0035]   bias +0.10 -> -0.01   48-27
+   fit on every season: lines {QB/all: (0.695, 4.351), RB/all: (0.890, 1.085), WR/cold: (0.826, 1.608), WR/rest: (0.947, 0.752), TE/cold: (0.760, 0.880), TE/rest: (1.020, 0.534)}
+   low end {'RB': (8.0, 1.1), 'WR': (6.0, 1.1), 'TE': (4.0, 1.1)}   anchor s {'RB': 0.75, 'WR': 0.69, 'TE': 0.84}
+
+k=1, low end fit on played games, anchor s kept: held-out dRMSE vs today's pipeline (negative = better)   [95% CI over weeks]   bias   weeks better-worse
+   START-QB   +0.0025 [-0.0252,+0.0298]   bias +0.35 -> -0.21   36-39
+   START-RB   +0.0040 [-0.0003,+0.0082]   bias -0.11 -> -0.23   34-41
+   START-WR   +0.0031 [-0.0091,+0.0152]   bias +0.17 -> -0.14   40-35
+   START-TE   +0.0156 [+0.0043,+0.0290]   bias -0.33 -> -0.32   33-42
+   START-ALL  +0.0049 [-0.0040,+0.0138]   bias +0.05 -> -0.20   37-38
+   ALL        -0.0093 [-0.0150,-0.0033]   bias -0.27 -> -0.17   47-28
+   EVERY-ALL  +0.0075 [+0.0022,+0.0130]   bias +0.10 -> +0.28   30-45
+   fit on every season: lines {QB/all: (0.695, 4.351), RB/all: (0.890, 1.085), WR/cold: (0.826, 1.608), WR/rest: (0.947, 0.752), TE/cold: (0.760, 0.880), TE/rest: (1.020, 0.534)}
+   low end {'RB': (4.0, 1.0), 'WR': (6.0, 0.9), 'TE': (4.0, 1.0)}   anchor s {'RB': 0.75, 'WR': 0.69, 'TE': 0.84}
+
+k=1, low end fit on every games, anchor s re-fit: held-out dRMSE vs today's pipeline (negative = better)   [95% CI over weeks]   bias   weeks better-worse
+   START-QB   +0.0025 [-0.0252,+0.0298]   bias +0.35 -> -0.21   36-39
+   START-RB   +0.0103 [+0.0001,+0.0218]   bias -0.12 -> -0.28   38-37
+   START-WR   +0.0109 [-0.0069,+0.0296]   bias +0.16 -> -0.21   34-41
+   START-TE   +0.0166 [-0.0010,+0.0353]   bias -0.32 -> -0.30   32-43
+   START-ALL  +0.0101 [-0.0016,+0.0218]   bias +0.04 -> -0.24   32-43
+   ALL        +0.0080 [+0.0014,+0.0143]   bias -0.27 -> -0.41   28-47
+   EVERY-ALL  -0.0037 [-0.0095,+0.0018]   bias +0.10 -> -0.02   39-36
+   fit on every season: lines {QB/all: (0.695, 4.351), RB/all: (0.890, 1.085), WR/cold: (0.826, 1.608), WR/rest: (0.947, 0.752), TE/cold: (0.760, 0.880), TE/rest: (1.020, 0.534)}
+   low end {'RB': (8.0, 1.1), 'WR': (8.0, 1.0), 'TE': (4.0, 1.1)}   anchor s {'RB': 0.7793540776605687, 'WR': 0.7804077870144169, 'TE': 0.9842941057124576}
+

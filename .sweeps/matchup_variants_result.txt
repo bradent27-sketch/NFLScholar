@@ -1,0 +1,59 @@
+2026-10-21 02:37:11.930 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.931 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.931 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.931 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.934 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.934 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.935 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.935 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.936 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.936 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.936 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.937 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.937 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.937 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.938 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.938 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.938 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.938 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.939 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.939 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.939 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.940 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.940 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.940 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.941 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.941 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.942 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.942 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.942 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.943 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.944 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.944 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.946 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.965 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.966 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.966 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.966 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.967 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.967 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.968 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.968 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.969 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.973 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 02:37:11.976 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+trace rows 191,222; rows whose matchup is the recorded multiplier: 167,741 (by position: {'QB': 28424, 'RB': 68950, 'TE': 25093, 'WR': 45274})
+                 variant  rows moved  START-ALL                ci yrs better      QB      RB      WR      TE                               by season
+           C6 role K 2.5      129634     0.0033 [+0.0001,+0.0063]        2/5  0.0018  0.0040  0.0050 -0.0014 +0.0067 +0.0106 -0.0016 -0.0013 +0.0027
+             C6 role K 5      129620     0.0013 [-0.0002,+0.0026]        2/5  0.0007  0.0014  0.0022 -0.0009 +0.0031 +0.0045 -0.0012 -0.0005 +0.0008
+            C6 role K 20      130810    -0.0006 [-0.0016,+0.0004]        3/5 -0.0003 -0.0005 -0.0013  0.0010 -0.0020 -0.0027 +0.0012 +0.0005 -0.0002
+            C6 role K 40      131422    -0.0008 [-0.0024,+0.0009]        3/5 -0.0004 -0.0005 -0.0021  0.0019 -0.0030 -0.0041 +0.0020 +0.0009 -0.0002
+     C6 role overlay off      132011    -0.0010 [-0.0033,+0.0015]        3/5 -0.0006 -0.0003 -0.0028  0.0025 -0.0043 -0.0058 +0.0032 +0.0014 -0.0000
+C7 blowout games dropped      109708     0.0008 [-0.0002,+0.0018]        1/5  0.0011  0.0014  0.0000  0.0017 +0.0013 +0.0005 +0.0012 -0.0002 +0.0013
+        C7 discount 0.25      109230     0.0004 [-0.0001,+0.0009]        1/5  0.0005  0.0006  0.0000  0.0008 +0.0005 +0.0002 +0.0005 -0.0001 +0.0006
+        C7 discount 0.75      109147    -0.0002 [-0.0007,+0.0002]        4/5 -0.0003 -0.0004  0.0000 -0.0007 -0.0004 -0.0001 -0.0004 +0.0001 -0.0004
+  C7 no blowout discount      109431    -0.0004 [-0.0013,+0.0005]        4/5 -0.0002 -0.0008  0.0000 -0.0012 -0.0008 -0.0002 -0.0007 +0.0003 -0.0006
+            C7 margin 21      109776     0.0006 [-0.0005,+0.0017]        2/5  0.0040 -0.0005  0.0000  0.0004 +0.0001 -0.0006 +0.0013 -0.0005 +0.0027
+            C7 margin 35      109306    -0.0005 [-0.0012,+0.0001]        4/5 -0.0021 -0.0004  0.0000 -0.0007 -0.0006 -0.0004 +0.0001 -0.0012 -0.0007
+   C7 RB offense prior 3       60829    -0.0002 [-0.0003,-0.0000]        4/5  0.0000 -0.0005  0.0000  0.0000 -0.0003 -0.0001 +0.0001 -0.0003 -0.0002
+  C7 RB offense prior 12       60794     0.0002 [-0.0000,+0.0004]        1/5  0.0000  0.0006  0.0000  0.0000 +0.0004 +0.0001 -0.0001 +0.0003 +0.0002

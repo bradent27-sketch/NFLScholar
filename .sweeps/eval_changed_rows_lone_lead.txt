@@ -1,0 +1,53 @@
+.sweeps\harness_boards\lone_lead_keep_no_prior_2022-2025_wk3-17.parquet [variant:lone_lead]: 31 player-weeks the variant moved by more than 0.05 pts (25 players)
+
+every: n = 31
+  all:      n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+31.000 7.370 7.809   9.535      7.590     7.990  0.400 -0.638 1.464
+                   n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                      
+RB  lowered   13.000 16.715 13.880  18.077      8.847     9.798  0.951 -0.654 2.049
+    raised    18.000  0.622  3.424   3.367      6.535     6.373 -0.162 -0.964 1.441
+               n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                       
+lowered   13.000        19.840       15.302          14.769      5.071     0.533
+raised    18.000         0.475        3.472           2.556     -2.080     0.916
+
+played: n = 28
+  all:      n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+28.000 8.052 8.246  10.557      7.976     8.292  0.315 -0.827 1.407
+                   n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                      
+RB  lowered   13.000 16.715 13.880  18.077      8.847     9.798  0.951 -0.735 2.064
+    raised    15.000  0.544  3.363   4.040      7.137     6.718 -0.419 -1.282 1.374
+               n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                       
+lowered   13.000        19.840       15.302          14.769      5.071     0.533
+raised    15.000         0.464        3.487           3.067     -2.603     0.421
+
+largest moves:
+ year  week              player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2022    12       Devine Ozigbo  RB  DEN  0.09  7.20    1.30    True      0.35     5.97        0.00
+ 2024    16        Jahmyr Gibbs  RB  DET 25.83 19.85   25.40    True     23.29    16.36       23.00
+ 2023     7        Travis Homer  RB  CHI  0.15  6.09    0.00    True      0.04     6.25        0.00
+ 2022     3       Tevin Coleman  RB   SF  1.96  6.36    0.00   False      0.81     5.74        0.00
+ 2023    14       Tyler Goodson  RB  IND  1.30  5.37    0.80    True      0.34     4.52        0.00
+ 2023     7      D'Onta Foreman  RB  CHI 13.30  9.29   33.00    True     20.93    14.72       16.00
+ 2023    14           Zack Moss  RB  IND 15.72 11.91    9.60    True     19.37    12.89       13.00
+ 2022    12     Latavius Murray  RB  DEN 14.60 10.86   10.80    True     19.99    14.37       13.00
+ 2025     3        Jordan Mason  RB  MIN 13.71 10.65   23.60    True     21.21    16.16       16.00
+ 2023    10         Ty Chandler  RB  MIN  0.98  3.95   10.50    True      0.62     4.33       15.00
+ 2024    16          Sione Vaki  RB  DET  0.40  3.37    4.00    True      0.67     4.30        0.00
+ 2022    12         Benny Snell  RB  PIT  0.00  2.69   13.80    True      0.14     2.38       12.00
+ 2024    16      Craig Reynolds  RB  DET  0.54  3.18    3.30    True      0.61     3.92        4.00
+ 2024     7       Joshua Kelley  RB  TEN  0.86  3.39    0.00   False      0.52     2.32        0.00
+ 2024     7        Tony Pollard  RB  TEN 18.25 15.73    8.50    True     20.48    17.08       16.00
+ 2022     3 Christian McCaffrey  RB   SF 19.12 16.67   13.50    True     18.41    13.47       25.00
+ 2023    10  Alexander Mattison  RB  MIN 13.51 11.20    4.30    True     17.56    13.85        8.00
+ 2025    11         Tahj Brooks  RB  CIN  0.31  2.46    0.50    True      0.79     2.88        1.00
+ 2022     4       Tevin Coleman  RB   SF  1.85  3.94    0.00    True      0.80     3.15        0.00
+ 2022     5 Christian McCaffrey  RB   SF 19.00 17.03   23.40    True     21.28    16.75       14.00
+ 2022     4 Christian McCaffrey  RB   SF 17.39 15.49   25.80    True     18.61    14.40        8.00
+ 2025     4     Omarion Hampton  RB  LAC 15.18 13.34   27.50    True     20.93    17.34       12.00
+ 2025     4        Kimani Vidal  RB  LAC  0.53  2.29    0.00    True      0.67     2.47        0.00
+ 2023    14         Trey Sermon  RB  IND  0.27  2.00    1.30    True      0.57     2.87        3.00
+ 2024     7     Julius Chestnut  RB  TEN  0.00  1.65    3.40    True      0.24     1.83        3.00

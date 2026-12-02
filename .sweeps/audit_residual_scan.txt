@@ -1,0 +1,203 @@
+36,865 rows, 107 features, START pool 10,072, training rows (top 1.5 x N, played) 14,250; held out by season 2021-2025
+
+1. Headroom, points (board + predicted residual, held-out seasons):
+           n  base RMSE    d x1  d x0.5           CI x0.5 seasons better x0.5  share of MSE x1
+scope                                                                                         
+QB      1726     7.6423  0.0435 -0.0184  [-0.052, +0.016]                 4/5          -0.0114
+RB      2886     7.7129  0.0411 -0.0163  [-0.043, +0.008]                 4/5          -0.0107
+WR      4003     7.8605 -0.0001 -0.0410  [-0.067, -0.014]                 5/5           0.0000
+TE      1457     6.8539 -0.0687 -0.0660  [-0.095, -0.036]                 5/5           0.0199
+ALL    10072     7.6424  0.0105 -0.0332  [-0.048, -0.018]                 5/5          -0.0027
+
+   without the in-sample expected-points features:
+           n  base RMSE    d x1  d x0.5           CI x0.5 seasons better x0.5  share of MSE x1
+scope                                                                                         
+QB      1726     7.6423  0.0515 -0.0145  [-0.050, +0.022]                 4/5          -0.0135
+RB      2886     7.7129  0.0441 -0.0147  [-0.041, +0.010]                 4/5          -0.0115
+WR      4003     7.8605  0.0016 -0.0403  [-0.069, -0.011]                 4/5          -0.0004
+TE      1457     6.8539 -0.0627 -0.0632  [-0.091, -0.034]                 5/5           0.0182
+ALL    10072     7.6424  0.0142 -0.0314  [-0.047, -0.016]                 5/5          -0.0037
+
+2. Permutation importance (held-out gain lost when shuffled, points^2; top):
+              feature  mean loss  seasons >0
+            f_implied     0.5150           5
+          f_snap_last     0.3557           5
+         f_draft_pick     0.2043           4
+          f_tshare_ly     0.2005           5
+               f_temp     0.1812           4
+             f_xfp_td     0.1543           5
+    f_p_receiving_tds     0.1299           5
+         f_dev_pts_l3     0.1161           5
+                f_age     0.1144           4
+          f_tgt_pg_ly     0.0768           4
+          f_tshare_td     0.0715           3
+             f_ypt_td     0.0616           4
+ f_rec_epa_per_tgt_td     0.0550           4
+          f_pts_sd_td     0.0532           3
+            f_adot_td     0.0525           3
+              f_total     0.0436           3
+          f_tshare_l3     0.0417           3
+                f_raw     0.0403           4
+f_rush_epa_per_car_td     0.0361           3
+           f_att_last     0.0349           4
+            f_luck_td     0.0335           3
+        f_proj_tshare     0.0312           3
+         f_dev_car_l3     0.0297           4
+   f_weeks_since_game     0.0297           3
+            f_wopr_l3     0.0287           3
+         f_dev_pts_ly     0.0286           4
+             f_tgt_l3     0.0281           3
+          f_weight_lb     0.0238           2
+             f_att_td     0.0189           3
+         f_oc_changed     0.0177           4
+
+3. One feature at a time (quintile bins fit on four seasons, START pool of the fifth):
+pos            feature   dRMSE seasons better
+ WR        f_years_exp -0.0188            5/5
+ QB           f_spread -0.0180            5/5
+ TE        f_pts_sd_td -0.0155            4/5
+ RB        f_years_exp -0.0148            5/5
+ WR        f_tshare_ly -0.0146            5/5
+ RB         f_games_ly -0.0146            5/5
+ QB          f_implied -0.0143            4/5
+ TE       f_dev_pts_ly -0.0133            4/5
+ WR        f_pts_pg_ly -0.0131            4/5
+ TE        f_snap_last -0.0128            5/5
+ TE   f_evidence_games -0.0126            4/5
+ TE     f_games_season -0.0126            4/5
+ QB            f_final -0.0125            5/5
+ QB              f_raw -0.0125            5/5
+ WR        f_tgt_pg_ly -0.0118            4/5
+ RB        f_snap_last -0.0106            4/5
+ QB             f_home -0.0106            4/5
+ QB     f_vac_pts_team -0.0101            3/5
+ RB       f_draft_pick -0.0101            5/5
+ TE          f_snap_l3 -0.0096            4/5
+ WR       f_dev_pts_ly -0.0090            4/5
+ QB        f_car_pg_ly -0.0088            4/5
+ TE      f_dev_snap_l3 -0.0083            4/5
+ TE        f_pts_pg_ly -0.0082            4/5
+ RB f_team_qb_pass_yds -0.0082            5/5
+ RB       f_dev_pts_td -0.0080            3/5
+ QB         f_car_last -0.0077            4/5
+ RB              f_age -0.0076            4/5
+ RB         f_car_last -0.0073            5/5
+ WR              f_age -0.0073            3/5
+
+   WR f_years_exp (five-season bins, training rows; resid = actual - board):
+      lo    hi     n  resid     se  seasons same sign
+bin                                                  
+0    0.0   0.0   650  1.313  0.306                  5
+1    1.0   1.0   859 -0.211  0.238                  4
+2    2.0   3.0  1589  0.305  0.183                  3
+3    4.0   5.0  1146 -0.345  0.218                  3
+4    6.0  13.0  1487 -0.528  0.182                  4
+
+   QB f_spread (five-season bins, training rows; resid = actual - board):
+       lo    hi    n  resid     se  seasons same sign
+bin                                                  
+0   -20.5  -5.5  429 -1.142  0.379                  4
+1    -5.0  -3.0  340 -0.329  0.422                  4
+2    -2.5   2.0  418  0.053  0.361                  3
+3     2.5   5.0  487  0.669  0.374                  3
+4     5.5  20.5  479  0.788  0.340                  4
+
+   TE f_pts_sd_td (five-season bins, training rows; resid = actual - board):
+        lo      hi    n  resid     se  seasons same sign
+bin                                                     
+0    0.000   3.421  421  0.830  0.294                  5
+1    3.424   4.538  421  0.348  0.289                  3
+2    4.539   5.720  421  0.859  0.340                  5
+3    5.721   7.349  421  1.102  0.338                  4
+4    7.349  16.059  422 -0.344  0.309                  5
+
+   RB f_years_exp (five-season bins, training rows; resid = actual - board):
+      lo    hi     n  resid     se  seasons same sign
+bin                                                  
+0    0.0   0.0   525  1.508  0.288                  5
+1    1.0   1.0   584  0.517  0.299                  4
+2    2.0   3.0  1226 -0.230  0.201                  3
+3    4.0   5.0   917  0.015  0.244                  3
+4    6.0  14.0   890 -0.222  0.223                  4
+
+   WR f_tshare_ly (five-season bins, training rows; resid = actual - board):
+        lo     hi     n  resid     se  seasons same sign
+bin                                                     
+0    0.000  0.115  1003 -0.504  0.187                  4
+1    0.116  0.164  1005 -0.648  0.203                  5
+2    0.165  0.206  1001 -0.573  0.231                  4
+3    0.206  0.252  1005  0.201  0.230                  3
+4    0.252  0.357  1017  0.696  0.269                  3
+
+   RB f_games_ly (five-season bins, training rows; resid = actual - board):
+       lo    hi     n  resid     se  seasons same sign
+bin                                                   
+0     0.0   4.0   821  1.267  0.247                  5
+1     5.0  11.0   640  0.055  0.281                  3
+2    12.0  14.0   863 -0.463  0.243                  4
+3    15.0  15.0   486  0.137  0.312                  3
+4    16.0  17.0  1377  0.024  0.194                  3
+
+   QB f_implied (five-season bins, training rows; resid = actual - board):
+        lo     hi    n  resid     se  seasons same sign
+bin                                                    
+0    12.00  19.00  422 -1.142  0.399                  5
+1    19.25  21.25  414 -0.335  0.362                  4
+2    21.50  23.25  416  0.131  0.371                  3
+3    23.50  25.50  455  0.401  0.347                  4
+4    25.75  34.00  446  1.136  0.387                  4
+
+   TE f_dev_pts_ly (five-season bins, training rows; resid = actual - board):
+        lo     hi    n  resid     se  seasons same sign
+bin                                                    
+0   -7.626 -2.153  384  1.244  0.363                  5
+1   -2.150 -0.426  384  0.845  0.325                  5
+2   -0.426  0.920  383  0.659  0.327                  5
+3    0.924  2.300  384 -0.135  0.325                  3
+4    2.310  9.900  384 -0.361  0.299                  3
+
+4. Stat headroom (same model, residual of the stat itself):
+-- targets (WR/TE/RB), stat units
+          n  base RMSE    d x1  d x0.5           CI x0.5 seasons better x0.5  share of MSE x1
+scope                                                                                        
+RB     2886     2.2259 -0.0451 -0.0410  [-0.054, -0.028]                 5/5           0.0401
+WR     4003     3.2184 -0.1119 -0.0981  [-0.114, -0.083]                 5/5           0.0683
+TE     1457     2.8490 -0.0773 -0.0727  [-0.094, -0.051]                 5/5           0.0535
+ALL    8346     2.8457 -0.0863 -0.0770  [-0.088, -0.067]                 5/5           0.0598
+
+-- rushing_attempts (RB), stat units
+          n  base RMSE    d x1  d x0.5           CI x0.5 seasons better x0.5  share of MSE x1
+scope                                                                                        
+RB     2886      5.598 -0.0381 -0.1089  [-0.150, -0.068]                 5/5           0.0136
+ALL    2886      5.598 -0.0381 -0.1089  [-0.150, -0.068]                 5/5           0.0136
+
+-- passing_attempts (QB), stat units
+          n  base RMSE    d x1  d x0.5           CI x0.5 seasons better x0.5  share of MSE x1
+scope                                                                                        
+QB     1726      8.522  0.2135 -0.0743  [-0.165, +0.016]                 4/5          -0.0507
+ALL    1726      8.522  0.2135 -0.0743  [-0.165, +0.016]                 4/5          -0.0507
+
+-- receiving_yards (WR/TE/RB), stat units
+          n  base RMSE    d x1  d x0.5           CI x0.5 seasons better x0.5  share of MSE x1
+scope                                                                                        
+RB     2886    19.1942 -0.1306 -0.1753  [-0.242, -0.111]                 5/5           0.0136
+WR     4003    37.6870 -0.1792 -0.4416  [-0.599, -0.270]                 5/5           0.0095
+TE     1457    30.0157 -0.6483 -0.5879  [-0.773, -0.366]                 5/5           0.0427
+ALL    8346    31.0790 -0.2408 -0.3932  [-0.499, -0.281]                 5/5           0.0154
+
+-- rushing_yards (RB), stat units
+          n  base RMSE    d x1  d x0.5           CI x0.5 seasons better x0.5  share of MSE x1
+scope                                                                                        
+RB     2886    34.0671  0.6741 -0.0232  [-0.209, +0.165]                 3/5            -0.04
+ALL    2886    34.0671  0.6741 -0.0232  [-0.209, +0.165]                 3/5            -0.04
+
+-- passing_yards (QB), stat units
+          n  base RMSE    d x1  d x0.5           CI x0.5 seasons better x0.5  share of MSE x1
+scope                                                                                        
+QB     1726    74.1497  1.2559 -0.7891  [-1.502, -0.028]                 4/5          -0.0342
+ALL    1726    74.1497  1.2559 -0.7891  [-1.502, -0.028]                 4/5          -0.0342
+
+   Team totals (team features only):
+-- team targets (board players): team-weeks 2,238, base RMSE 7.754, held-out x1 +0.062, x0.5 -0.122, seasons better x0.5 5/5, mean miss -0.044
+-- team carries (board players): team-weeks 2,238, base RMSE 7.913, held-out x1 +0.279, x0.5 +0.033, seasons better x0.5 0/5, mean miss +0.323
+-- team points (all board players, played or not): team-weeks 2,238, base RMSE 23.704, held-out x1 -0.765, x0.5 -0.981, seasons better x0.5 5/5, mean miss -7.255

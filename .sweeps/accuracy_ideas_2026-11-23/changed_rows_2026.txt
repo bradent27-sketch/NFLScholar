@@ -1,0 +1,61 @@
+.sweeps/harness_boards/pass_snap_trend_2026_wk3-10.parquet [variant:pst]: 735 player-weeks the variant moved by more than 0.05 pts (246 players)
+
+every: n = 735
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+735.000 9.335 9.306   9.012      6.766     6.774  0.008 -0.015 0.033
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                       
+RB  lowered    67.000 12.445 12.272  11.292      7.717     7.699 -0.018 -0.073 0.029
+    raised     78.000 12.301 12.515  13.219      8.394     8.383 -0.012 -0.063 0.048
+TE  lowered   131.000  7.710  7.481   6.966      5.557     5.530 -0.026 -0.072 0.016
+    raised     96.000  9.042  9.215   8.068      6.261     6.299  0.039  0.005 0.075
+WR  lowered   188.000  7.698  7.455   8.059      6.717     6.742  0.025 -0.028 0.078
+    raised    175.000  9.958 10.146   9.339      6.707     6.725  0.018 -0.041 0.076
+               n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                       
+lowered   67.000        11.971       11.971          11.030      0.941     0.941
+raised    78.000        11.747       11.747          11.641      0.106     0.106
+
+played: n = 720
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+720.000 9.369 9.342   9.200      6.726     6.737  0.011 -0.012 0.034
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                       
+RB  lowered    64.000 12.573 12.398  11.822      7.583     7.571 -0.012 -0.072 0.037
+    raised     77.000 12.366 12.581  13.391      8.408     8.394 -0.014 -0.068 0.044
+TE  lowered   129.000  7.744  7.514   7.074      5.539     5.515 -0.024 -0.070 0.016
+    raised     95.000  9.012  9.185   8.153      6.174     6.212  0.038  0.003 0.076
+WR  lowered   181.000  7.731  7.491   8.371      6.675     6.715  0.040 -0.015 0.090
+    raised    174.000  9.967 10.153   9.393      6.696     6.709  0.014 -0.040 0.068
+               n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                       
+lowered   64.000        11.993       11.993          11.547      0.446     0.446
+raised    77.000        11.764       11.764          11.792     -0.028    -0.028
+
+largest moves:
+ year  week                   player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2026     7           T.J. Hockenson  TE  MIN 10.20  8.90   13.50    True       NaN      NaN        0.00
+ 2026     8            Ladd McConkey  WR  LAC  6.80  5.60   12.60    True       NaN      NaN        0.00
+ 2026     9             Alvin Kamara  RB   NO  8.90 10.10    7.90    True      7.37     7.37        6.00
+ 2026     8          Omar Cooper Jr.  WR  NYJ 10.90 12.10    0.00    True       NaN      NaN        0.00
+ 2026     9             Hunter Henry  TE   NE 10.40  9.30    6.50    True       NaN      NaN        0.00
+ 2026     9         Christian Watson  WR   GB 15.40 14.30   30.10    True       NaN      NaN        0.00
+ 2026     6             Jalen Royals  WR   KC  5.00  4.00    4.40    True       NaN      NaN        0.00
+ 2026     7          Colby Parkinson  TE   LA 10.40  9.50    9.80    True       NaN      NaN        0.00
+ 2026     9              Rashee Rice  WR   KC 14.30 13.50    9.90    True       NaN      NaN        0.00
+ 2026    10             Alvin Kamara  RB   NO  7.90  8.70   16.40    True      5.97     5.97        2.00
+ 2026    10         Devin Singletary  RB  NYG  8.10  8.80    0.30    True      9.35     9.35        1.00
+ 2026     4             Tucker Kraft  TE   GB 12.40 11.70   16.50    True       NaN      NaN        1.00
+ 2026     8              Zay Flowers  WR  BAL 15.40 16.10    0.00    True       NaN      NaN        0.00
+ 2026    10           Kayshon Boutte  WR  HOU  7.20  6.50    0.00    True       NaN      NaN        0.00
+ 2026     4            Dohnte Meyers  WR  CIN  5.20  4.50   15.20    True       NaN      NaN        0.00
+ 2026    10             Chimere Dike  WR  TEN  6.60  5.90    4.10    True       NaN      NaN        1.00
+ 2026     9            Ja'Marr Chase  WR  CIN 18.70 19.40   31.50    True       NaN      NaN        0.00
+ 2026     8            Ja'Marr Chase  WR  CIN 18.50 19.20   31.10    True       NaN      NaN        0.00
+ 2026     4        Oronde Gadsden II  TE  LAC  8.10  7.40    8.80    True       NaN      NaN        1.00
+ 2026     9            Jaylen Waddle  WR  DEN  9.30  8.70    3.20    True       NaN      NaN        0.00
+ 2026    10              Breece Hall  RB  NYJ 10.80 10.20   14.80    True     12.45    12.45       11.00
+ 2026     4           Dalton Kincaid  TE  BUF 11.80 11.20    1.70    True       NaN      NaN        0.00
+ 2026     7            Ja'Marr Chase  WR  CIN 19.00 18.40   17.20    True       NaN      NaN        0.00
+ 2026     6 Marquez Valdes-Scantling  WR  LAC  4.40  3.80    0.00   False       NaN      NaN        0.00
+ 2026     5            Dohnte Meyers  WR  CIN  8.30  7.70    3.20    True       NaN      NaN        0.00

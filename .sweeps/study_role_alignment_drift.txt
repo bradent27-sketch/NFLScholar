@@ -1,0 +1,112 @@
+Rows: WR/TE who played, 2+ earlier PFF games this season for the same team: {(2024, 'TE'): 809, (2024, 'WR'): 1561, (2025, 'TE'): 826, (2025, 'WR'): 1559, (2026, 'TE'): 430, (2026, 'WR'): 772}
+
+Role moves are common? share of rows with |d_rp| > 0.10: 21.7%; |d_slot| > 0.15: 4.9%; TE |d_inline| > 0.15: 6.4%
+
+===== WR
+route participation: miss (res_targets) by quintile of d_rp (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 -0.113 +0.393 +0.357 +0.481 +0.489       +0.601  1561
+   2025 -0.190 -0.002 +0.276 +0.058 +0.299       +0.489  1559
+   2026 +0.075 +0.656 +0.417 +0.279 +0.395       +0.319   772
+route participation: miss (res_pts) by quintile of d_rp (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +0.109 +1.239 +1.178 +1.145 +0.749       +0.639  1561
+   2025 -0.415 +0.193 +1.160 -0.157 +0.808       +1.224  1559
+   2026 +0.149 +0.589 -0.235 +1.396 +0.024       -0.125   772
+slot share: miss (res_targets) by quintile of d_slot (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +0.202 +0.165 +0.392 +0.383 +0.481       +0.279  1561
+   2025 +0.031 +0.002 +0.193 -0.109 +0.176       +0.145  1559
+   2026 -0.200 +0.650 +0.351 +0.536    NaN       +0.736   772
+slot share: miss (res_receptions) by quintile of d_slot (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +0.151 +0.140 +0.271 +0.205 +0.418       +0.267  1561
+   2025 -0.097 -0.055 +0.133 -0.005 +0.123       +0.221  1559
+   2026 -0.038 +0.326 +0.216 +0.210    NaN       +0.248   772
+slot share: miss (res_yards) by quintile of d_slot (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +1.930 +2.373 +2.672 +3.243 +4.462       +2.532  1561
+   2025 -1.523 -0.309 +0.896 +0.757 +3.894       +5.417  1559
+   2026 -0.918 +5.825 +3.481 +3.758    NaN       +4.676   772
+slot share: miss (res_pts) by quintile of d_slot (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +0.371 +0.892 +0.960 +1.078 +1.148       +0.776  1561
+   2025 -0.097 +0.228 +0.462 +0.132 +0.351       +0.448  1559
+   2026 -0.056 +0.884 +0.096 +0.694    NaN       +0.750   772
+
+WR held out: targets x (route participation ratio)^a
+   rp_ratio_recent    2024: a +0.2 -0.55%; 2025: a +0.3 -0.43%; 2026: a +0.3 -0.16%  | pooled -0.42%
+   rp_ratio_ew1       2024: a +0.4 -0.61%; 2025: a +0.3 -0.70%; 2026: a +0.4 +0.17%  | pooled -0.47%
+   rp_ratio_ew2       2024: a +0.6 -0.66%; 2025: a +0.6 -0.77%; 2026: a +0.7 +0.26%  | pooled -0.49%
+   rp_ratio_ew3       2024: a +0.8 -0.65%; 2025: a +0.8 -0.75%; 2026: a +1.0 +0.30%  | pooled -0.47%
+   rp_ratio_ew4       2024: a +1.0 -0.65%; 2025: a +1.1 -0.75%; 2026: a +1.2 +0.27%  | pooled -0.47%
+   rp_ratio_ew6       2024: a +1.4 -0.63%; 2025: a +1.5 -0.72%; 2026: a +1.5 +0.21%  | pooled -0.47%
+
+===== TE
+route participation: miss (res_targets) by quintile of d_rp (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +0.140 +0.432 +0.172 +0.346 +0.393       +0.253   809
+   2025 +0.085 +0.081 +0.175 +0.216 +0.250       +0.166   826
+   2026 -0.038 +0.368 +0.477 +0.187 +0.335       +0.374   430
+route participation: miss (res_pts) by quintile of d_rp (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +0.331 +0.942 +0.182 +0.810 +0.931       +0.600   809
+   2025 +0.428 +0.197 +0.635 +0.549 +1.387       +0.959   826
+   2026 -0.287 +0.280 -0.395 +0.261 -0.153       +0.134   430
+slot share: miss (res_targets) by quintile of d_slot (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +0.523 +0.085 +0.429 +0.344 +0.221       -0.302   809
+   2025 +0.027 +0.126 +0.219 +0.185 +0.215       +0.188   826
+   2026 +0.174 +0.322 -0.701 +0.321 +0.379       +0.205   430
+slot share: miss (res_receptions) by quintile of d_slot (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +0.414 +0.054 +0.334 +0.245 +0.210       -0.204   809
+   2025 +0.053 +0.110 +0.258 -0.005 +0.242       +0.189   826
+   2026 +0.115 +0.177 -0.604 +0.040 +0.252       +0.137   430
+slot share: miss (res_yards) by quintile of d_slot (q1 = moved down most, q5 = moved up most)
+ season     q1     q2      q3     q4     q5  slope q5-q1  rows
+   2024 +3.207 +1.829  +2.504 +2.637 +2.608       -0.599   809
+   2025 +1.962 +1.724  +2.016 +1.202 +0.705       -1.257   826
+   2026 -0.641 +2.962 -11.511 +1.415 +2.067       +2.708   430
+slot share: miss (res_pts) by quintile of d_slot (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +1.079 +0.614 +0.822 +0.606 +0.422       -0.657   809
+   2025 +0.609 +0.475 +0.890 +0.315 +0.740       +0.130   826
+   2026 +0.235 +0.449 -2.541 -0.141 +0.166       -0.069   430
+in-line share: miss (res_targets) by quintile of d_inline (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +0.186 +0.187 +0.318 +0.515 +0.394       +0.207   809
+   2025 +0.070 +0.461 +0.187 -0.015 +0.068       -0.003   826
+   2026 +0.176 +0.500 +0.319 +0.222 -0.014       -0.190   430
+in-line share: miss (res_pts) by quintile of d_inline (q1 = moved down most, q5 = moved up most)
+ season     q1     q2     q3     q4     q5  slope q5-q1  rows
+   2024 +0.485 +0.575 +0.673 +0.690 +1.120       +0.635   809
+   2025 +0.422 +1.022 +0.704 +0.423 +0.458       +0.036   826
+   2026 -0.318 +0.639 +0.377 -0.021 -0.474       -0.156   430
+
+TE held out: targets x (route participation ratio)^a
+   rp_ratio_recent    2024: a +0.2 -0.60%; 2025: a +0.3 -0.15%; 2026: a +0.3 -0.43%  | pooled -0.39%
+   rp_ratio_ew1       2024: a +0.3 -0.79%; 2025: a +0.5 -0.08%; 2026: a +0.4 -0.66%  | pooled -0.50%
+   rp_ratio_ew2       2024: a +0.5 -0.56%; 2025: a +0.7 -0.09%; 2026: a +0.5 -0.51%  | pooled -0.37%
+   rp_ratio_ew3       2024: a +0.6 -0.43%; 2025: a +0.8 -0.16%; 2026: a +0.6 -0.43%  | pooled -0.33%
+   rp_ratio_ew4       2024: a +0.8 -0.38%; 2025: a +1.0 -0.13%; 2026: a +0.7 -0.39%  | pooled -0.29%
+   rp_ratio_ew6       2024: a +1.0 -0.31%; 2025: a +1.4 -0.11%; 2026: a +1.0 -0.37%  | pooled -0.25%
+
+Detection (latest game vs his pooled earlier games, 2+; held out by season; dMSE = points MSE change; the TE
+rise at 0.15 is v2_te_route_rise):
+   WR up   0.10  a 0.20/0.25/0.35 | rows n   879 -0.93% (-1.7%/-1.5%/+1.6%) | START n  1880 -0.14% (-0.3%/-0.3%/+0.4%) | all n  3332 -0.23% (-0.4%/-0.3%/+0.4%)
+   WR up   0.15  a 0.20/0.20/0.35 | rows n   611 -1.21% (-1.7%/-2.4%/+2.0%) | START n  1880 -0.13% (-0.2%/-0.3%/+0.2%) | all n  3332 -0.19% (-0.3%/-0.3%/+0.3%)
+   WR up   0.20  a 0.20/0.30/0.35 | rows n   427 -2.06% (-2.9%/-3.3%/+2.0%) | START n  1880 -0.18% (-0.2%/-0.3%/+0.0%) | all n  3332 -0.21% (-0.3%/-0.3%/+0.2%)
+   WR up   0.25  a 0.20/0.20/0.35 | rows n   308 -1.64% (-2.6%/-3.6%/+4.2%) | START n  1880 -0.06% (-0.1%/-0.2%/+0.2%) | all n  3332 -0.11% (-0.2%/-0.2%/+0.3%)
+   WR down 0.10  a 0.00/0.00/0.10 | rows n   703 +0.59% (+0.0%/+0.0%/+2.1%) | START n  1880 +0.08% (+0.0%/+0.0%/+0.4%) | all n  3332 +0.10% (+0.0%/+0.0%/+0.5%)
+   WR down 0.15  a 0.00/0.00/0.10 | rows n   495 +0.91% (+0.0%/+0.0%/+2.7%) | START n  1880 +0.08% (+0.0%/+0.0%/+0.4%) | all n  3332 +0.10% (+0.0%/+0.0%/+0.5%)
+   WR down 0.20  a 0.00/0.00/0.10 | rows n   358 +1.02% (+0.0%/+0.0%/+3.2%) | START n  1880 +0.05% (+0.0%/+0.0%/+0.3%) | all n  3332 +0.07% (+0.0%/+0.0%/+0.4%)
+   WR down 0.25  a 0.00/0.00/0.10 | rows n   248 +1.37% (+0.0%/+0.0%/+3.9%) | START n  1880 +0.06% (+0.0%/+0.0%/+0.3%) | all n  3332 +0.07% (+0.0%/+0.0%/+0.4%)
+   TE up   0.10  a 0.25/0.45/0.40 | rows n   463 -2.02% (-3.2%/-1.8%/+2.5%) | START n   689 -0.63% (-0.8%/-1.6%/+1.7%) | all n  1765 -0.56% (-1.1%/-0.5%/+0.4%)
+   TE up   0.15  a 0.25/0.45/0.40 | rows n   296 -2.58% (-3.7%/-1.7%/-0.7%) | START n   689 -0.39% (-0.5%/-1.1%/+1.3%) | all n  1765 -0.49% (-0.9%/-0.3%/-0.1%)
+   TE up   0.20  a 0.30/0.50/0.40 | rows n   186 -3.57% (-5.5%/-0.9%/-6.5%) | START n   689 -0.47% (-0.7%/-0.8%/+0.7%) | all n  1765 -0.51% (-1.0%/-0.1%/-0.3%)
+   TE up   0.25  a 0.35/0.55/0.45 | rows n   114 -5.32% (-7.8%/-1.8%/-6.9%) | START n   689 -0.46% (-0.7%/-0.7%/+0.6%) | all n  1765 -0.55% (-1.2%/-0.2%/-0.1%)
+   TE down 0.10  a 0.05/0.30/0.20 | rows n   325 +0.49% (-1.3%/+2.3%/+0.3%) | START n   689 -0.02% (-0.3%/+0.3%/-0.2%) | all n  1765 +0.07% (-0.2%/+0.3%/+0.0%)
+   TE down 0.15  a 0.05/0.35/0.30 | rows n   190 +1.03% (-2.6%/+3.3%/+4.9%) | START n   689 +0.11% (-0.4%/+0.4%/+0.3%) | all n  1765 +0.08% (-0.2%/+0.2%/+0.4%)
+   TE down 0.20  a 0.00/0.30/0.25 | rows n   116 +2.66% (+0.0%/+4.7%/+3.3%) | START n   689 +0.27% (+0.0%/+0.6%/+0.0%) | all n  1765 +0.12% (+0.0%/+0.2%/+0.2%)
+   TE down 0.25  a 0.00/0.30/0.25 | rows n    70 +3.85% (+0.0%/+6.9%/+5.6%) | START n   689 +0.28% (+0.0%/+0.5%/+0.3%) | all n  1765 +0.10% (+0.0%/+0.2%/+0.1%)

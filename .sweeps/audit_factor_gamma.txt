@@ -1,0 +1,248 @@
+Every-game rows (no box-score line = 0), RMSE; g = 1 is the board, g = 0 the step switched off:
+pos                  stat                  step      scope  rows  size  best g  gain % at best  off (g=0) %             season best g  seasons agree
+ QB      passing_attempts           environment every game  2998 0.006     3.0          -0.268        0.159 [3.0, 3.0, 3.0, 3.0, 3.0]              5
+ QB   passing_completions           environment every game  3125 0.015     3.0          -0.469        0.422 [3.0, 3.0, 3.0, 3.0, 3.0]              5
+ QB passing_interceptions           environment every game  3064 0.009     0.0          -0.034       -0.034 [0.0, 0.0, 0.0, 1.0, 0.0]              4
+ QB           passing_tds           environment every game  3190 0.047     2.0          -0.357        0.748 [2.0, 2.0, 2.0, 3.0, 3.0]              3
+ QB         passing_yards           environment every game  3152 0.025     2.0          -0.163        0.464 [1.0, 3.0, 2.0, 2.0, 2.0]              3
+ QB      rushing_attempts           environment every game  3152 0.025     0.5          -0.009        0.021 [0.5, 2.0, 0.0, 0.0, 0.0]              1
+ QB           rushing_tds           environment every game  3190 0.042     0.5          -0.011       -0.010 [0.0, 3.0, 3.0, 0.0, 0.0]              0
+ QB         rushing_yards           environment every game  3169 0.033     3.0          -0.321        0.416 [3.0, 3.0, 2.0, 3.0, 2.0]              3
+ RB         receiving_tds           environment every game  8590 0.055     2.0          -0.025        0.066 [0.0, 3.0, 1.5, 3.0, 3.0]              0
+ RB       receiving_yards           environment every game  8541 0.034     2.0          -0.032        0.145 [0.5, 3.0, 1.5, 3.0, 2.0]              1
+ RB            receptions           environment every game  8420 0.016     3.0          -0.157        0.145 [2.0, 3.0, 3.0, 3.0, 3.0]              4
+ RB      rushing_attempts           environment every game  8223 0.009     3.0          -0.035        0.061 [2.0, 0.0, 3.0, 3.0, 1.5]              2
+ RB           rushing_tds           environment every game  8623 0.070     1.0           0.000        0.067 [0.0, 1.0, 1.0, 1.5, 1.0]              3
+ RB         rushing_yards           environment every game  8446 0.021     2.0          -0.074        0.156 [1.5, 0.0, 3.0, 3.0, 2.0]              1
+ RB               targets           environment every game  8382 0.013     3.0          -0.117        0.106 [2.0, 3.0, 3.0, 3.0, 3.0]              4
+ TE         receiving_tds           environment every game  7376 0.070     1.0           0.000        0.030 [0.0, 2.0, 0.0, 3.0, 1.0]              1
+ TE       receiving_yards           environment every game  7302 0.032     1.0           0.000        0.092 [1.5, 2.0, 0.0, 0.5, 1.5]              0
+ TE            receptions           environment every game  7190 0.015     1.5          -0.002        0.034 [2.0, 3.0, 0.0, 1.0, 1.5]              1
+ TE               targets           environment every game  6936 0.006     3.0          -0.029        0.027 [3.0, 3.0, 0.0, 0.0, 2.0]              2
+ WR         receiving_tds           environment every game 13240 0.059     1.5          -0.012        0.124 [1.0, 0.0, 2.0, 3.0, 2.0]              0
+ WR       receiving_yards           environment every game 13062 0.025     2.0          -0.072        0.165 [2.0, 3.0, 3.0, 0.0, 1.5]              1
+ WR            receptions           environment every game 12980 0.019     2.0          -0.021        0.102 [1.5, 2.0, 3.0, 0.0, 2.0]              2
+ WR               targets           environment every game 12547 0.007     3.0          -0.055        0.049 [3.0, 3.0, 3.0, 0.0, 3.0]              4
+ QB      passing_attempts               matchup every game  3162 0.029     1.0           0.000        0.279 [1.0, 1.5, 0.5, 1.5, 0.5]              1
+ QB   passing_completions               matchup every game  3184 0.036     1.0           0.000        0.316 [1.0, 1.0, 0.5, 1.0, 1.0]              4
+ QB passing_interceptions               matchup every game  3202 0.123     0.5          -0.157       -0.061 [0.5, 0.5, 0.5, 0.0, 0.5]              4
+ QB           passing_tds               matchup every game  3194 0.078     0.0          -0.440       -0.440 [0.0, 0.0, 0.5, 0.0, 0.5]              3
+ QB         passing_yards               matchup every game  3187 0.039     1.0           0.000        0.300 [0.5, 1.0, 1.0, 0.5, 1.0]              3
+ QB      rushing_attempts               matchup every game  3200 0.067     0.5          -0.123        0.084 [0.0, 1.5, 0.0, 1.0, 0.0]              0
+ QB           rushing_tds               matchup every game  3208 0.145     0.5          -0.150       -0.150 [0.0, 0.5, 0.0, 1.0, 1.0]              1
+ QB         rushing_yards               matchup every game  3210 0.103     0.5          -0.192        0.082 [1.0, 0.5, 0.5, 0.5, 0.0]              3
+ RB         receiving_tds               matchup every game  8651 0.148     0.0          -0.201       -0.201 [0.0, 0.0, 1.0, 1.0, 0.0]              3
+ RB       receiving_yards               matchup every game  8630 0.087     0.5          -0.023        0.148 [0.5, 0.5, 0.5, 0.5, 1.0]              4
+ RB            receptions               matchup every game  8609 0.073     1.0           0.000        0.266 [1.0, 0.5, 1.0, 0.0, 1.5]              2
+ RB      rushing_attempts               matchup every game  8583 0.044     1.0           0.000        0.279 [1.0, 0.5, 1.5, 1.0, 0.5]              2
+ RB           rushing_tds               matchup every game  8627 0.124     0.5          -0.092        0.015 [0.5, 0.5, 0.5, 0.5, 0.5]              5
+ RB         rushing_yards               matchup every game  8617 0.074     1.0           0.000        0.655 [1.0, 1.5, 1.0, 1.0, 1.0]              4
+ RB               targets               matchup every game  8607 0.065     0.5          -0.004        0.181 [0.5, 1.0, 0.5, 0.5, 1.0]              3
+ TE         receiving_tds               matchup every game  7388 0.132     0.0          -0.166       -0.166 [0.5, 0.0, 0.0, 0.0, 0.0]              4
+ TE       receiving_yards               matchup every game  7373 0.077     0.5          -0.048        0.090 [1.0, 0.5, 0.0, 1.0, 0.5]              2
+ TE            receptions               matchup every game  7350 0.067     0.5          -0.102       -0.003 [1.0, 0.0, 0.0, 1.0, 1.0]              0
+ TE               targets               matchup every game  7332 0.061     0.5          -0.041        0.129 [1.0, 0.0, 0.0, 1.0, 1.0]              0
+ WR         receiving_tds               matchup every game 13264 0.102     0.0          -0.176       -0.176 [0.0, 0.0, 0.5, 0.0, 0.5]              3
+ WR       receiving_yards               matchup every game 13240 0.075     1.0           0.000        0.236 [0.5, 1.5, 2.0, 0.5, 0.5]              0
+ WR            receptions               matchup every game 13196 0.066     0.5          -0.031        0.216 [0.5, 1.5, 1.5, 0.5, 0.5]              3
+ WR               targets               matchup every game 13201 0.061     1.0           0.000        0.362 [0.5, 1.0, 1.5, 0.5, 1.0]              2
+ QB      passing_attempts                  pace every game  3045 0.009     0.0          -0.017       -0.017 [1.5, 0.0, 0.0, 1.0, 3.0]              2
+ QB   passing_completions                  pace every game  3045 0.009     1.5          -0.004        0.047 [3.0, 0.0, 0.0, 3.0, 3.0]              0
+ QB passing_interceptions                  pace every game  3045 0.009     0.0          -0.027       -0.027 [0.0, 0.0, 1.5, 0.0, 0.0]              4
+ QB           passing_tds                  pace every game  3045 0.009     3.0          -0.050        0.049 [3.0, 2.0, 0.0, 3.0, 3.0]              3
+ QB         passing_yards                  pace every game  3045 0.009     1.5          -0.007        0.050 [3.0, 1.5, 0.0, 3.0, 3.0]              1
+ QB      rushing_attempts                  pace every game  3045 0.009     0.0          -0.044       -0.044 [0.0, 0.0, 0.0, 0.5, 3.0]              3
+ QB           rushing_tds                  pace every game  3045 0.009     3.0          -0.009        0.009 [0.0, 1.0, 0.0, 3.0, 3.0]              2
+ QB         rushing_yards                  pace every game  3045 0.009     1.5          -0.004        0.022 [0.5, 3.0, 0.0, 0.0, 1.5]              1
+ RB         receiving_tds                  pace every game  8196 0.009     1.0           0.000        0.001 [3.0, 3.0, 0.0, 0.0, 3.0]              0
+ RB       receiving_yards                  pace every game  8196 0.009     3.0          -0.054        0.042 [3.0, 3.0, 0.5, 3.0, 3.0]              4
+ RB            receptions                  pace every game  8196 0.009     3.0          -0.041        0.044 [3.0, 3.0, 0.0, 3.0, 3.0]              4
+ RB      rushing_attempts                  pace every game  8196 0.009     0.0          -0.060       -0.060 [0.0, 0.0, 0.0, 0.0, 0.0]              5
+ RB           rushing_tds                  pace every game  8196 0.009     1.0           0.000        0.002 [3.0, 3.0, 1.0, 0.0, 3.0]              1
+ RB         rushing_yards                  pace every game  8196 0.009     0.0          -0.005       -0.005 [0.0, 3.0, 1.0, 0.0, 2.0]              2
+ RB               targets                  pace every game  8196 0.009     3.0          -0.040        0.046 [3.0, 1.0, 0.5, 3.0, 3.0]              3
+ TE         receiving_tds                  pace every game  7037 0.009     3.0          -0.008        0.007 [3.0, 3.0, 0.0, 3.0, 3.0]              4
+ TE       receiving_yards                  pace every game  7037 0.009     3.0          -0.040        0.037 [3.0, 3.0, 0.0, 1.0, 3.0]              3
+ TE            receptions                  pace every game  7037 0.009     3.0          -0.034        0.040 [3.0, 3.0, 1.5, 2.0, 3.0]              3
+ TE               targets                  pace every game  7037 0.009     2.0          -0.011        0.031 [1.5, 2.0, 0.0, 1.0, 3.0]              1
+ WR         receiving_tds                  pace every game 12615 0.009     0.0          -0.005       -0.005 [0.0, 0.0, 2.0, 3.0, 0.0]              3
+ WR       receiving_yards                  pace every game 12615 0.009     2.0          -0.010        0.025 [2.0, 2.0, 1.5, 3.0, 2.0]              3
+ WR            receptions                  pace every game 12615 0.009     1.5          -0.002        0.020 [3.0, 0.0, 2.0, 1.5, 0.0]              1
+ WR               targets                  pace every game 12615 0.009     1.0           0.000        0.011 [3.0, 0.0, 1.0, 0.0, 1.0]              2
+ RB         receiving_tds         participation every game  3589 0.680     3.0          -0.363        1.562 [3.0, 3.0, 3.0, 3.0, 3.0]              5
+ RB       receiving_yards         participation every game  3589 0.680     1.0           0.000        5.193 [1.0, 1.0, 1.5, 1.5, 1.5]              2
+ RB            receptions         participation every game  3589 0.680     1.0           0.000        7.500 [1.0, 1.0, 1.0, 1.5, 1.0]              4
+ RB      rushing_attempts         participation every game  3589 0.680     1.0           0.000       10.371 [1.0, 1.0, 1.0, 1.0, 1.0]              5
+ RB           rushing_tds         participation every game  3589 0.680     2.0          -0.192        2.491 [1.0, 3.0, 3.0, 1.0, 0.5]              0
+ RB         rushing_yards         participation every game  3589 0.680     1.0           0.000        5.877 [1.0, 0.5, 1.0, 1.0, 1.0]              4
+ RB               targets         participation every game  3589 0.680     1.0           0.000        8.736 [1.0, 1.0, 1.0, 1.5, 1.0]              4
+ TE         receiving_tds         participation every game  6063 0.066     2.0          -0.158        0.443 [2.0, 3.0, 3.0, 1.5, 1.5]              1
+ TE       receiving_yards         participation every game  6063 0.066     1.5          -0.044        1.252 [2.0, 1.5, 1.0, 1.0, 1.0]              1
+ TE            receptions         participation every game  6063 0.066     1.5          -0.111        1.853 [2.0, 1.5, 1.0, 1.0, 1.5]              2
+ TE               targets         participation every game  6063 0.066     1.5          -0.101        2.272 [1.5, 1.5, 1.0, 1.0, 1.5]              3
+ WR         receiving_tds         participation every game  9183 0.075     3.0          -0.446        0.763 [2.0, 3.0, 2.0, 3.0, 3.0]              3
+ WR       receiving_yards         participation every game  9183 0.075     1.5          -0.100        1.255 [1.5, 1.5, 1.0, 1.5, 2.0]              3
+ WR            receptions         participation every game  9183 0.075     1.0           0.000        1.260 [1.0, 1.0, 1.0, 1.5, 1.0]              4
+ WR               targets         participation every game  9183 0.075     1.0           0.000        1.738 [1.0, 1.5, 0.5, 1.5, 1.5]              1
+ RB         receiving_tds pass_capacity (delta) every game  6632 0.003     0.0          -0.007       -0.007 [0.5, 0.0, 0.0, 3.0, 0.0]              3
+ RB       receiving_yards pass_capacity (delta) every game  7714 1.578     1.0           0.000        1.219 [1.0, 0.5, 0.5, 0.5, 0.5]              1
+ RB            receptions pass_capacity (delta) every game  7728 0.211     0.5          -0.136        1.542 [1.0, 0.5, 0.5, 0.5, 0.5]              4
+ RB               targets pass_capacity (delta) every game  7770 0.269     0.5          -0.296        1.487 [1.0, 0.5, 0.5, 0.5, 0.5]              4
+ TE         receiving_tds pass_capacity (delta) every game  6226 0.003     0.0          -0.015       -0.015 [0.0, 3.0, 0.0, 0.0, 0.0]              4
+ TE       receiving_yards pass_capacity (delta) every game  7095 2.630     0.5          -0.700       -0.053 [0.5, 1.0, 0.5, 0.5, 0.5]              4
+ TE            receptions pass_capacity (delta) every game  7067 0.260     0.5          -0.742        0.352 [0.5, 1.0, 0.5, 0.5, 0.5]              4
+ TE               targets pass_capacity (delta) every game  7196 0.365     0.5          -1.009        0.406 [0.5, 1.0, 0.5, 0.5, 0.5]              4
+ WR         receiving_tds pass_capacity (delta) every game 11434 0.003     0.0          -0.023       -0.023 [0.0, 0.0, 0.0, 1.0, 0.0]              4
+ WR       receiving_yards pass_capacity (delta) every game 12733 4.547     1.0           0.000        2.386 [1.0, 0.5, 0.5, 1.0, 1.0]              3
+ WR            receptions pass_capacity (delta) every game 12697 0.361     1.0           0.000        3.438 [1.0, 1.0, 0.5, 1.0, 1.0]              4
+ WR               targets pass_capacity (delta) every game 12778 0.568     1.0           0.000        3.882 [1.0, 1.0, 0.5, 1.0, 1.0]              4
+ QB      rushing_attempts                script every game  3192 0.102     0.0          -1.258       -1.258 [0.0, 0.0, 0.0, 0.5, 0.0]              4
+ QB         rushing_yards                script every game  3196 0.101     0.0          -1.156       -1.156 [0.5, 0.0, 0.0, 0.0, 0.0]              4
+ QB      passing_attempts       vacancy (delta) every game  1948 0.003     3.0          -0.001        0.001 [3.0, 0.0, 0.0, 3.0, 3.0]              3
+ QB   passing_completions       vacancy (delta) every game  1941 0.003     0.0          -0.000       -0.000 [3.0, 0.0, 0.0, 3.0, 3.0]              2
+ QB passing_interceptions       vacancy (delta) every game  1959 0.003     0.0          -0.007       -0.007 [0.0, 2.0, 3.0, 0.0, 3.0]              2
+ QB           passing_tds       vacancy (delta) every game  1940 0.003     0.0          -0.001       -0.001 [0.0, 3.0, 3.0, 0.0, 3.0]              2
+ QB         passing_yards       vacancy (delta) every game  1971 0.003     0.0          -0.000       -0.000 [0.0, 3.0, 3.0, 0.0, 3.0]              2
+ QB      rushing_attempts       vacancy (delta) every game  1968 0.003     3.0          -0.004        0.002 [3.0, 3.0, 0.0, 3.0, 0.0]              3
+ QB           rushing_tds       vacancy (delta) every game  1930 0.003     0.0          -0.012       -0.012 [0.0, 0.0, 3.0, 3.0, 0.0]              3
+ QB         rushing_yards       vacancy (delta) every game  1929 0.003     0.0          -0.000       -0.000 [0.0, 3.0, 0.0, 3.0, 3.0]              2
+ RB       receiving_yards       vacancy (delta) every game  2236 2.616     1.0           0.000        3.795 [1.0, 0.5, 1.5, 1.0, 1.0]              3
+ RB            receptions       vacancy (delta) every game  2309 0.348     1.0           0.000        5.846 [1.0, 0.5, 1.0, 1.0, 1.0]              4
+ RB      rushing_attempts       vacancy (delta) every game  2272 1.533     1.0           0.000        6.622 [1.0, 0.5, 1.0, 1.0, 1.0]              4
+ RB           rushing_tds       vacancy (delta) every game  1737 0.056     0.5          -0.248        0.207 [0.0, 0.5, 0.5, 0.5, 1.0]              3
+ RB         rushing_yards       vacancy (delta) every game  2263 6.395     1.0           0.000        5.517 [1.0, 0.5, 1.0, 1.0, 1.0]              4
+ RB               targets       vacancy (delta) every game  2261 0.457     1.0           0.000        7.065 [1.0, 0.5, 1.0, 1.0, 1.0]              4
+ TE         receiving_tds       vacancy (delta) every game  1881 0.028     0.5          -0.121       -0.036 [0.0, 0.0, 0.5, 1.0, 1.5]              1
+ TE       receiving_yards       vacancy (delta) every game  4682 1.584     1.0           0.000        1.754 [1.0, 0.5, 2.0, 2.0, 1.5]              1
+ TE            receptions       vacancy (delta) every game  4652 0.160     1.0           0.000        2.135 [1.0, 0.5, 1.5, 1.5, 1.0]              2
+ TE               targets       vacancy (delta) every game  4746 0.226     1.0           0.000        2.774 [1.0, 0.5, 1.5, 1.5, 1.0]              2
+ WR         receiving_tds       vacancy (delta) every game  4534 0.041     0.0          -1.046       -1.046 [0.0, 0.0, 0.0, 0.0, 0.5]              4
+ WR       receiving_yards       vacancy (delta) every game  8579 3.261     0.5          -0.185        0.847 [0.5, 0.5, 1.0, 1.0, 1.0]              2
+ WR            receptions       vacancy (delta) every game  8568 0.261     0.5          -0.215        1.215 [0.5, 0.5, 1.0, 1.0, 0.5]              3
+ WR               targets       vacancy (delta) every game  8688 0.420     0.5          -0.388        1.444 [0.5, 0.5, 1.0, 0.5, 0.5]              4
+ TE         receiving_tds          weather_stat every game  1898 0.031     3.0          -0.234        0.219 [3.0, 3.0, 3.0, 0.0, 3.0]              4
+ TE       receiving_yards          weather_stat every game  1898 0.031     1.0           0.000        0.098 [2.0, 1.0, 0.0, 0.0, 1.0]              2
+ TE            receptions          weather_stat every game  1898 0.020     1.0           0.000        0.048 [2.0, 0.5, 0.0, 0.0, 3.0]              0
+ TE               targets          weather_stat every game  1898 0.011     0.5          -0.015       -0.013 [3.0, 1.0, 0.0, 0.0, 3.0]              0
+
+Box-score rows only (the harness scopes), same grid:
+pos                  stat                  step     scope  rows  size  best g  gain % at best  off (g=0) %             season best g  seasons agree
+ QB      passing_attempts           environment box score  2167 0.006     3.0          -0.059        0.060 [3.0, 3.0, 0.5, 1.5, 2.0]              2
+ QB   passing_completions           environment box score  2263 0.015     1.5          -0.036        0.183 [2.0, 3.0, 0.5, 1.5, 1.5]              2
+ QB passing_interceptions           environment box score  2214 0.009     0.0          -0.002       -0.002 [0.0, 0.0, 0.0, 3.0, 3.0]              3
+ QB           passing_tds           environment box score  2309 0.047     2.0          -0.208        0.591 [1.5, 1.5, 1.5, 3.0, 2.0]              1
+ QB         passing_yards           environment box score  2283 0.025     1.0           0.000        0.131 [0.5, 1.5, 0.5, 0.5, 1.5]              0
+ QB      rushing_attempts           environment box score  2283 0.025     0.0          -0.235       -0.235 [0.0, 0.0, 0.0, 0.0, 0.0]              5
+ QB           rushing_tds           environment box score  2309 0.042     0.0          -0.035       -0.035 [0.0, 3.0, 3.0, 0.0, 0.0]              3
+ QB         rushing_yards           environment box score  2295 0.033     1.5          -0.027        0.166 [3.0, 2.0, 1.0, 2.0, 0.0]              0
+ RB         receiving_tds           environment box score  6061 0.055     2.0          -0.026        0.063 [0.0, 3.0, 1.5, 3.0, 3.0]              0
+ RB       receiving_yards           environment box score  6027 0.034     1.5          -0.023        0.127 [0.0, 3.0, 1.0, 3.0, 2.0]              0
+ RB            receptions           environment box score  5946 0.016     3.0          -0.119        0.123 [1.0, 3.0, 2.0, 3.0, 3.0]              3
+ RB      rushing_attempts           environment box score  5801 0.009     3.0          -0.038        0.066 [3.0, 0.5, 3.0, 3.0, 1.5]              3
+ RB           rushing_tds           environment box score  6085 0.070     1.0           0.000        0.091 [0.0, 1.5, 1.0, 1.5, 1.0]              2
+ RB         rushing_yards           environment box score  5964 0.021     3.0          -0.093        0.169 [2.0, 0.0, 3.0, 3.0, 3.0]              3
+ RB               targets           environment box score  5914 0.013     3.0          -0.079        0.086 [0.5, 3.0, 2.0, 3.0, 3.0]              3
+ TE         receiving_tds           environment box score  4895 0.070     1.0           0.000        0.031 [0.0, 1.5, 0.0, 3.0, 1.0]              1
+ TE       receiving_yards           environment box score  4841 0.032     1.5          -0.002        0.095 [2.0, 2.0, 0.5, 0.0, 1.5]              1
+ TE            receptions           environment box score  4761 0.015     1.0           0.000        0.013 [2.0, 3.0, 0.0, 0.0, 1.0]              1
+ TE               targets           environment box score  4585 0.006     2.0          -0.005        0.013 [3.0, 3.0, 0.0, 0.0, 1.0]              0
+ WR         receiving_tds           environment box score  9771 0.059     1.5          -0.014        0.121 [1.0, 0.0, 2.0, 3.0, 2.0]              0
+ WR       receiving_yards           environment box score  9652 0.025     2.0          -0.057        0.148 [1.5, 3.0, 3.0, 0.0, 1.5]              0
+ WR            receptions           environment box score  9588 0.019     1.5          -0.002        0.067 [1.0, 1.5, 3.0, 0.0, 1.5]              2
+ WR               targets           environment box score  9265 0.007     2.0          -0.010        0.025 [1.5, 3.0, 3.0, 0.0, 3.0]              0
+ QB      passing_attempts               matchup box score  2290 0.029     1.0           0.000        0.209 [1.0, 0.5, 1.0, 1.0, 0.5]              3
+ QB   passing_completions               matchup box score  2306 0.036     1.0           0.000        0.349 [1.0, 0.5, 0.5, 1.0, 1.0]              3
+ QB passing_interceptions               matchup box score  2317 0.123     0.5          -0.143       -0.058 [0.5, 0.5, 1.0, 0.0, 0.5]              3
+ QB           passing_tds               matchup box score  2315 0.078     0.0          -0.492       -0.492 [0.0, 0.0, 0.5, 0.0, 0.5]              3
+ QB         passing_yards               matchup box score  2302 0.039     1.0           0.000        0.404 [0.5, 1.0, 1.0, 0.5, 1.0]              3
+ QB      rushing_attempts               matchup box score  2316 0.067     0.5          -0.127        0.085 [0.0, 1.5, 0.0, 1.0, 0.0]              0
+ QB           rushing_tds               matchup box score  2320 0.145     0.0          -0.180       -0.180 [0.0, 0.5, 0.0, 0.5, 1.0]              2
+ QB         rushing_yards               matchup box score  2323 0.103     0.5          -0.260       -0.054 [0.5, 0.5, 0.5, 0.5, 0.0]              4
+ RB         receiving_tds               matchup box score  6105 0.148     0.0          -0.195       -0.195 [0.0, 0.0, 1.0, 1.0, 0.0]              3
+ RB       receiving_yards               matchup box score  6091 0.087     0.5          -0.026        0.133 [0.5, 0.5, 0.5, 0.5, 1.0]              4
+ RB            receptions               matchup box score  6071 0.073     1.0           0.000        0.281 [1.0, 1.0, 1.0, 0.0, 1.0]              4
+ RB      rushing_attempts               matchup box score  6058 0.044     1.0           0.000        0.255 [1.0, 0.5, 1.5, 1.0, 0.5]              2
+ RB           rushing_tds               matchup box score  6088 0.124     0.5          -0.089        0.010 [0.5, 0.5, 0.5, 0.5, 0.5]              5
+ RB         rushing_yards               matchup box score  6077 0.074     1.0           0.000        0.666 [1.0, 1.5, 1.0, 1.0, 1.0]              4
+ RB               targets               matchup box score  6078 0.065     1.0           0.000        0.216 [1.0, 1.0, 1.0, 0.5, 1.0]              4
+ TE         receiving_tds               matchup box score  4902 0.132     0.0          -0.168       -0.168 [1.0, 0.0, 0.0, 0.0, 0.0]              4
+ TE       receiving_yards               matchup box score  4894 0.077     0.5          -0.046        0.087 [1.0, 0.5, 0.0, 1.0, 1.0]              1
+ TE            receptions               matchup box score  4874 0.067     0.5          -0.071        0.055 [1.0, 0.0, 0.0, 1.0, 1.0]              0
+ TE               targets               matchup box score  4869 0.061     1.0           0.000        0.272 [1.0, 0.0, 0.0, 1.0, 1.0]              3
+ WR         receiving_tds               matchup box score  9792 0.102     0.0          -0.172       -0.172 [0.0, 0.0, 0.5, 0.0, 0.5]              3
+ WR       receiving_yards               matchup box score  9771 0.075     1.0           0.000        0.228 [0.0, 1.5, 2.0, 0.5, 0.5]              0
+ WR            receptions               matchup box score  9739 0.066     0.5          -0.042        0.194 [0.5, 1.5, 1.0, 0.5, 0.5]              3
+ WR               targets               matchup box score  9740 0.061     1.0           0.000        0.396 [0.5, 1.0, 1.5, 0.5, 1.0]              2
+ QB      passing_attempts                  pace box score  2201 0.009     1.0           0.000        0.030 [2.0, 0.0, 0.0, 1.0, 3.0]              1
+ QB   passing_completions                  pace box score  2201 0.009     2.0          -0.044        0.109 [3.0, 0.0, 0.0, 3.0, 3.0]              0
+ QB passing_interceptions                  pace box score  2201 0.009     0.0          -0.021       -0.021 [0.0, 0.0, 3.0, 0.0, 0.0]              4
+ QB           passing_tds                  pace box score  2201 0.009     3.0          -0.069        0.058 [3.0, 3.0, 0.0, 3.0, 3.0]              4
+ QB         passing_yards                  pace box score  2201 0.009     2.0          -0.052        0.109 [3.0, 3.0, 0.0, 3.0, 3.0]              0
+ QB      rushing_attempts                  pace box score  2201 0.009     0.0          -0.046       -0.046 [0.0, 0.0, 0.0, 0.0, 3.0]              4
+ QB           rushing_tds                  pace box score  2201 0.009     3.0          -0.010        0.009 [0.0, 0.5, 0.0, 3.0, 3.0]              2
+ QB         rushing_yards                  pace box score  2201 0.009     2.0          -0.011        0.030 [1.5, 3.0, 1.0, 0.0, 3.0]              0
+ RB         receiving_tds                  pace box score  5786 0.009     1.5          -0.000        0.001 [3.0, 3.0, 0.0, 0.0, 3.0]              0
+ RB       receiving_yards                  pace box score  5786 0.009     3.0          -0.065        0.047 [3.0, 3.0, 1.0, 3.0, 3.0]              4
+ RB            receptions                  pace box score  5786 0.009     3.0          -0.067        0.057 [3.0, 3.0, 1.0, 3.0, 3.0]              4
+ RB      rushing_attempts                  pace box score  5786 0.009     0.0          -0.054       -0.054 [0.0, 0.0, 1.0, 0.0, 0.0]              4
+ RB           rushing_tds                  pace box score  5786 0.009     1.5          -0.001        0.004 [3.0, 3.0, 1.5, 0.0, 3.0]              1
+ RB         rushing_yards                  pace box score  5786 0.009     0.5          -0.002       -0.000 [0.0, 3.0, 1.5, 0.0, 2.0]              0
+ RB               targets                  pace box score  5786 0.009     3.0          -0.066        0.059 [3.0, 1.0, 2.0, 3.0, 3.0]              3
+ TE         receiving_tds                  pace box score  4653 0.009     3.0          -0.012        0.009 [3.0, 3.0, 0.0, 3.0, 3.0]              4
+ TE       receiving_yards                  pace box score  4653 0.009     3.0          -0.052        0.042 [3.0, 3.0, 0.5, 1.5, 3.0]              3
+ TE            receptions                  pace box score  4653 0.009     3.0          -0.053        0.050 [3.0, 3.0, 2.0, 2.0, 3.0]              3
+ TE               targets                  pace box score  4653 0.009     2.0          -0.020        0.041 [3.0, 2.0, 0.5, 1.5, 3.0]              1
+ WR         receiving_tds                  pace box score  9313 0.009     0.0          -0.006       -0.006 [0.0, 0.0, 2.0, 3.0, 0.0]              3
+ WR       receiving_yards                  pace box score  9313 0.009     2.0          -0.008        0.022 [1.5, 1.5, 1.5, 3.0, 2.0]              1
+ WR            receptions                  pace box score  9313 0.009     1.0           0.000        0.016 [3.0, 0.0, 2.0, 2.0, 0.0]              0
+ WR               targets                  pace box score  9313 0.009     0.5          -0.002        0.003 [2.0, 0.0, 0.5, 0.5, 0.5]              3
+ RB         receiving_tds         participation box score  1957 0.680     3.0          -0.135        0.594 [1.5, 3.0, 3.0, 3.0, 3.0]              4
+ RB       receiving_yards         participation box score  1957 0.680     0.5          -0.437        0.055 [0.5, 0.0, 0.5, 1.0, 1.0]              2
+ RB            receptions         participation box score  1957 0.680     0.5          -0.841       -0.178 [0.5, 0.0, 0.0, 1.0, 0.0]              1
+ RB      rushing_attempts         participation box score  1957 0.680     0.0          -4.623       -4.623 [0.0, 0.0, 0.0, 0.0, 0.0]              5
+ RB           rushing_tds         participation box score  1957 0.680     0.5          -0.087       -0.042 [0.0, 3.0, 3.0, 0.0, 0.0]              0
+ RB         rushing_yards         participation box score  1957 0.680     0.0          -2.918       -2.918 [0.0, 0.0, 0.0, 0.0, 0.5]              4
+ RB               targets         participation box score  1957 0.680     0.5          -1.141       -0.744 [0.5, 0.0, 0.0, 1.0, 0.0]              1
+ TE         receiving_tds         participation box score  3624 0.066     1.0           0.000        0.095 [1.0, 1.5, 1.5, 0.5, 0.5]              1
+ TE       receiving_yards         participation box score  3624 0.066     0.0          -0.843       -0.843 [1.0, 0.0, 0.0, 0.0, 0.0]              4
+ TE            receptions         participation box score  3624 0.066     0.0          -1.346       -1.346 [0.5, 0.0, 0.0, 0.0, 0.0]              4
+ TE               targets         participation box score  3624 0.066     0.0          -2.087       -2.087 [0.0, 0.0, 0.0, 0.0, 0.0]              5
+ WR         receiving_tds         participation box score  5887 0.075     2.0          -0.073        0.364 [1.0, 3.0, 0.5, 2.0, 3.0]              1
+ WR       receiving_yards         participation box score  5887 0.075     0.5          -0.274       -0.235 [0.5, 0.0, 0.0, 0.0, 1.0]              1
+ WR            receptions         participation box score  5887 0.075     0.0          -0.918       -0.918 [0.0, 0.0, 0.0, 0.0, 0.5]              4
+ WR               targets         participation box score  5887 0.075     0.0          -1.517       -1.517 [0.0, 0.0, 0.0, 0.0, 0.0]              5
+ RB         receiving_tds pass_capacity (delta) box score  5100 0.003     0.0          -0.005       -0.005 [1.0, 0.0, 0.0, 3.0, 0.0]              3
+ RB       receiving_yards pass_capacity (delta) box score  5700 1.578     0.5          -0.260        0.594 [1.0, 0.5, 0.5, 0.5, 0.5]              4
+ RB            receptions pass_capacity (delta) box score  5696 0.211     0.5          -0.743        0.338 [1.0, 0.5, 0.0, 0.5, 0.5]              3
+ RB               targets pass_capacity (delta) box score  5706 0.269     0.5          -1.002        0.123 [1.0, 0.5, 0.0, 0.5, 0.5]              3
+ TE         receiving_tds pass_capacity (delta) box score  4319 0.003     0.0          -0.016       -0.016 [0.0, 3.0, 0.0, 0.0, 0.0]              4
+ TE       receiving_yards pass_capacity (delta) box score  4834 2.630     0.0          -1.466       -1.466 [0.5, 0.5, 0.0, 0.0, 0.0]              3
+ TE            receptions pass_capacity (delta) box score  4811 0.260     0.5          -1.903       -1.851 [0.5, 0.5, 0.0, 0.0, 0.5]              3
+ TE               targets pass_capacity (delta) box score  4848 0.365     0.0          -2.823       -2.823 [0.5, 0.5, 0.0, 0.0, 0.0]              3
+ WR         receiving_tds pass_capacity (delta) box score  8688 0.003     0.0          -0.022       -0.022 [0.0, 0.0, 0.0, 2.0, 0.0]              4
+ WR       receiving_yards pass_capacity (delta) box score  9562 4.547     0.5          -0.492        0.831 [1.0, 0.5, 0.5, 0.5, 0.5]              4
+ WR            receptions pass_capacity (delta) box score  9562 0.361     0.5          -0.615        1.357 [1.0, 0.5, 0.5, 0.5, 1.0]              3
+ WR               targets pass_capacity (delta) box score  9599 0.568     0.5          -1.329        0.764 [0.5, 0.5, 0.5, 0.5, 0.5]              5
+ QB      rushing_attempts                script box score  2307 0.102     0.0          -1.495       -1.495 [0.5, 0.0, 0.0, 0.0, 0.0]              4
+ QB         rushing_yards                script box score  2311 0.101     0.0          -0.975       -0.975 [0.5, 0.0, 0.0, 0.0, 0.0]              4
+ QB      passing_attempts       vacancy (delta) box score  1833 0.003     3.0          -0.000        0.000 [3.0, 0.0, 3.0, 3.0, 3.0]              4
+ QB   passing_completions       vacancy (delta) box score  1829 0.003     0.0          -0.001       -0.001 [3.0, 0.0, 0.0, 3.0, 3.0]              2
+ QB passing_interceptions       vacancy (delta) box score  1840 0.003     0.0          -0.007       -0.007 [0.0, 3.0, 3.0, 0.0, 3.0]              2
+ QB           passing_tds       vacancy (delta) box score  1822 0.003     0.0          -0.001       -0.001 [0.0, 3.0, 3.0, 0.0, 3.0]              2
+ QB         passing_yards       vacancy (delta) box score  1857 0.003     0.0          -0.000       -0.000 [0.0, 3.0, 3.0, 0.0, 3.0]              2
+ QB      rushing_attempts       vacancy (delta) box score  1856 0.003     3.0          -0.005        0.003 [3.0, 3.0, 0.0, 3.0, 0.0]              3
+ QB           rushing_tds       vacancy (delta) box score  1819 0.003     0.0          -0.010       -0.010 [0.0, 0.0, 3.0, 3.0, 0.0]              3
+ QB         rushing_yards       vacancy (delta) box score  1819 0.003     0.0          -0.000       -0.000 [0.0, 3.0, 0.0, 3.0, 3.0]              2
+ RB       receiving_yards       vacancy (delta) box score  1779 2.616     1.0           0.000        4.926 [1.0, 0.5, 1.5, 1.0, 1.0]              3
+ RB            receptions       vacancy (delta) box score  1817 0.348     1.0           0.000        8.119 [1.0, 0.5, 1.5, 1.0, 1.0]              3
+ RB      rushing_attempts       vacancy (delta) box score  1792 1.533     1.0           0.000       11.130 [1.0, 0.5, 1.0, 1.0, 1.0]              4
+ RB         rushing_yards       vacancy (delta) box score  1790 6.395     1.0           0.000        7.274 [1.0, 1.0, 1.5, 1.0, 1.0]              4
+ RB               targets       vacancy (delta) box score  1788 0.457     1.0           0.000        9.791 [1.0, 1.0, 1.5, 1.0, 1.0]              4
+ TE         receiving_tds       vacancy (delta) box score  1526 0.028     0.5          -0.033        0.117 [0.0, 0.5, 1.0, 1.0, 2.0]              1
+ TE       receiving_yards       vacancy (delta) box score  3233 1.584     1.5          -0.267        2.546 [1.0, 1.0, 2.0, 2.0, 1.5]              1
+ TE            receptions       vacancy (delta) box score  3202 0.160     1.5          -0.286        3.500 [1.0, 1.0, 2.0, 2.0, 1.5]              1
+ TE               targets       vacancy (delta) box score  3227 0.226     1.5          -0.430        4.777 [1.0, 1.0, 2.0, 2.0, 1.5]              1
+ WR         receiving_tds       vacancy (delta) box score  3798 0.041     0.0          -0.732       -0.732 [0.0, 0.0, 0.5, 0.5, 0.5]              2
+ WR       receiving_yards       vacancy (delta) box score  6490 3.261     1.0           0.000        2.165 [0.5, 1.0, 1.0, 1.0, 1.0]              4
+ WR            receptions       vacancy (delta) box score  6463 0.261     1.0           0.000        3.098 [1.0, 1.0, 1.0, 1.0, 1.0]              5
+ WR               targets       vacancy (delta) box score  6529 0.420     1.0           0.000        4.519 [1.0, 1.0, 1.0, 1.0, 1.0]              5

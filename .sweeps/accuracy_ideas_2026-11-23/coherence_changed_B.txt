@@ -1,0 +1,61 @@
+.sweeps/harness_boards/receiving_coherence_2026_wk3-10.parquet [variant:ryc]: 898 player-weeks the variant moved by more than 0.05 pts (296 players)
+
+every: n = 898
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+898.000 9.067 9.091   8.807      6.836     6.828 -0.008 -0.023 0.006
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                        
+RB  lowered    59.000 10.254 10.125   9.515      7.941     7.918 -0.023 -0.067  0.011
+    raised    105.000 12.716 12.831  11.770      7.269     7.284  0.016 -0.006  0.040
+TE  lowered    84.000  7.038  6.867   5.890      5.839     5.739 -0.101 -0.217 -0.010
+    raised    135.000  8.688  8.830   8.170      6.405     6.422  0.018 -0.012  0.049
+WR  lowered   213.000  8.116  7.966   7.797      6.563     6.556 -0.007 -0.028  0.015
+    raised    302.000  8.972  9.119   9.445      7.075     7.072 -0.003 -0.020  0.014
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered    59.000        10.298       10.298           9.729      0.569     0.569
+raised    105.000        11.603       11.603          10.790      0.812     0.812
+
+played: n = 845
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+845.000 9.334 9.359   9.359      6.889     6.879 -0.010 -0.026 0.003
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                        
+RB  lowered    53.000 10.530 10.398  10.592      7.864     7.850 -0.014 -0.063  0.023
+    raised    100.000 13.165 13.281  12.359      7.366     7.379  0.014 -0.009  0.040
+TE  lowered    83.000  7.014  6.842   5.961      5.791     5.690 -0.101 -0.220 -0.008
+    raised    133.000  8.716  8.857   8.293      6.366     6.380  0.013 -0.016  0.046
+WR  lowered   193.000  8.625  8.470   8.605      6.782     6.781 -0.001 -0.023  0.021
+    raised    283.000  9.210  9.357  10.079      7.121     7.109 -0.012 -0.029  0.006
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered    53.000        10.440       10.440          10.830     -0.390    -0.390
+raised    100.000        11.938       11.938          11.330      0.608     0.608
+
+largest moves:
+ year  week           player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2026    10     Brock Bowers  TE   LV 14.50 12.90    3.80    True       NaN      NaN        0.00
+ 2026    10    Caleb Douglas  WR  MIA 11.50 10.00   10.10    True       NaN      NaN        0.00
+ 2026    10     Trey McBride  TE  ARI 15.90 14.40    8.70    True       NaN      NaN        0.00
+ 2026    10     Greg Dulcich  TE  MIA  9.00  7.90    0.00    True       NaN      NaN        0.00
+ 2026    10 Malik Washington  WR  MIA  9.50  8.50   13.36    True       NaN      NaN        0.00
+ 2026    10    Michael Mayer  TE   LV  8.10  7.10    3.80    True       NaN      NaN        1.00
+ 2026    10       Tre Tucker  WR   LV  7.50  6.60    1.90    True       NaN      NaN        0.00
+ 2026    10   Elijah Higgins  TE  ARI  7.00  6.20    0.00    True       NaN      NaN        0.00
+ 2026    10    Reggie Virgil  WR  ARI  5.10  4.40    0.00    True       NaN      NaN        0.00
+ 2026    10     Tyler Warren  TE  IND 13.40 14.00    2.40    True       NaN      NaN        1.00
+ 2026    10    Ashton Jeanty  RB   LV 11.50 10.90   10.40    True      9.63     9.63        9.00
+ 2026     3      Zay Flowers  WR  BAL 10.00 10.50   15.40    True       NaN      NaN        1.00
+ 2026    10   Tyler Allgeier  RB  ARI 12.60 12.10    1.40    True     11.85    11.85        5.00
+ 2026     4       Josh Downs  WR  IND 12.30 12.80    4.60    True       NaN      NaN        0.00
+ 2026     4   Jordan Addison  WR  MIN 10.00 10.50    9.10    True       NaN      NaN        1.00
+ 2026     4     Tyler Warren  TE  IND 13.50 14.00    9.10    True       NaN      NaN        0.00
+ 2026     7    George Kittle  TE   SF 15.20 15.70   14.80    True       NaN      NaN        0.00
+ 2026     4 Dontayvion Wicks  WR  PHI 10.20 10.70    4.80    True       NaN      NaN        0.00
+ 2026     6     Travis Kelce  TE   KC 12.10 12.60    9.30    True       NaN      NaN        0.00
+ 2026     4       Puka Nacua  WR   LA 17.80 17.40   27.70    True       NaN      NaN        1.00
+ 2026     8      CeeDee Lamb  WR  DAL 17.90 18.30   12.80    True       NaN      NaN        0.00
+ 2026     6    Xavier Worthy  WR   KC 10.90 11.30   14.30    True       NaN      NaN        0.00
+ 2026     4    Davante Adams  WR   LA 15.90 15.50    7.20    True       NaN      NaN        0.00
+ 2026     6       Mike Evans  WR   SF 11.70 12.10   12.40    True       NaN      NaN        0.00
+ 2026     9     Drake London  WR  ATL 14.90 15.30   11.80    True       NaN      NaN        0.00

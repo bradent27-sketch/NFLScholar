@@ -1,0 +1,179 @@
+A1: practice status against the game status, base harness boards 2022-2025 wk3-17 (30,012 player-weeks; injury report = the week's last filing). Bias = actual minus projection, as the cell's mean minus the unlisted players' mean (same position and season); 'all' counts a player who sat as 0, 'played' only rows with an offensive snap. snap = offense share minus Expected Snap Share.
+
+Rows per cell:
+cell
+unlisted                  24548
+none x full                2300
+Out x DNP                   960
+Questionable x limited      845
+none x limited              397
+Questionable x full         270
+none x DNP                  223
+Questionable x DNP          197
+Doubtful x DNP               96
+Out x limited                80
+Doubtful x limited           37
+Questionable x none          27
+Out x full                   22
+Out x none                    6
+Doubtful x full               2
+Doubtful x none               1
+Note x none                   1
+
+1. LEADS: pooled per position and cell (20+ rows in every season); seasons = how many share the pooled sign
+Pos                   cell  rows  played  model avail  pts all  pts all seasons  pts played  pts played seasons  snap played  snap played seasons  receptions played  receptions played seasons  rushing_yards played  rushing_yards played seasons                                          same sign 4/4
+ QB            none x full   345   0.910        1.000    0.449                4       0.087                   2       -0.000                    2              0.002                          2                -1.230                             3                                                pts all
+ RB            none x full   520   0.885        0.994    0.188                2       0.101                   2        0.019                    3              0.014                          1                 0.987                             2                                                       
+ RB Questionable x limited   209   0.574        0.995   -2.664                4      -1.063                   4       -0.021                    4              0.050                          2                -6.253                             4 pts all, pts played, snap played, rushing_yards played
+ RB         none x limited    99   0.939        1.000    0.055                1      -0.125                   3       -0.019                    3              0.028                          2                -0.928                             3                                                       
+ TE            none x full   507   0.931        0.996   -0.237                4      -0.346                   4       -0.023                    4             -0.164                          4                   NaN                             0    pts all, pts played, snap played, receptions played
+ TE Questionable x limited   160   0.637        0.981   -1.851                4      -0.861                   2       -0.076                    4             -0.405                          2                   NaN                             0                                   pts all, snap played
+ WR            none x full   928   0.904        0.999   -0.141                3      -0.334                   3       -0.016                    4             -0.173                          4                   NaN                             0                         snap played, receptions played
+ WR Questionable x limited   398   0.696        0.980   -0.918                4       0.357                   3       -0.061                    4              0.011                          2                   NaN                             0                                   pts all, snap played
+ WR         none x limited   200   0.935        0.985   -0.736                2      -1.046                   4       -0.038                    4             -0.445                          4                   NaN                             0             pts played, snap played, receptions played
+ WR    Questionable x full   116   0.707        0.931   -0.078                2       0.213                   2       -0.043                    3             -0.082                          2                   NaN                             0                                                       
+ WR     Questionable x DNP   112   0.482        0.973   -2.680                4      -0.561                   3       -0.056                    4             -0.364                          3                   NaN                             0                                   pts all, snap played
+
+2. BY SEASON (points and snaps)
+Pos                   cell  season  rows  model avail  played  pts all  pts played  snap played
+ QB         Doubtful x DNP    2022     4        0.000   0.000    0.282         NaN          NaN
+ QB         Doubtful x DNP    2023     1        0.000   0.000    0.491         NaN          NaN
+ QB         Doubtful x DNP    2024     5        0.000   0.000   -0.285         NaN          NaN
+ QB         Doubtful x DNP    2025     2        0.000   0.000    0.084         NaN          NaN
+ QB     Doubtful x limited    2022     4        0.000   0.000    0.282         NaN          NaN
+ QB     Doubtful x limited    2023     2        0.000   0.000    0.491         NaN          NaN
+ QB     Questionable x DNP    2022     4        1.000   0.500   -6.683      -7.468        0.072
+ QB     Questionable x DNP    2023     2        1.000   0.000  -11.909         NaN          NaN
+ QB     Questionable x DNP    2024     5        1.000   0.200   -9.865      -4.267       -0.165
+ QB     Questionable x DNP    2025     1        1.000   1.000   14.584      14.013        0.068
+ QB    Questionable x full    2022     2        1.000   0.500    3.112      17.872        0.752
+ QB    Questionable x full    2023     5        1.000   1.000   -2.481      -3.178       -0.108
+ QB    Questionable x full    2024     2        1.000   1.000   -8.475      -9.357        0.055
+ QB    Questionable x full    2025     2        1.000   0.500   -1.536      -3.727        0.068
+ QB Questionable x limited    2022    27        1.000   0.444   -3.607       0.195       -0.141
+ QB Questionable x limited    2023    16        1.000   0.500   -6.365      -2.068       -0.014
+ QB Questionable x limited    2024    18        1.000   0.333   -3.949       3.960       -0.056
+ QB Questionable x limited    2025    17        1.000   0.176   -7.181      -1.554        0.068
+ QB    Questionable x none    2024     1        1.000   0.000   -0.285         NaN          NaN
+ QB    Questionable x none    2025     1        1.000   1.000   -0.116      -0.687        0.033
+ QB             none x DNP    2022     1        1.000   0.000  -11.718         NaN          NaN
+ QB             none x DNP    2023     3        0.333   0.333   -0.935      -4.486        0.068
+ QB             none x DNP    2024     2        0.000   0.000   -0.285         NaN          NaN
+ QB             none x DNP    2025     4        0.500   0.250   -1.526      -6.927        0.068
+ QB            none x full    2022    70        1.000   0.929    0.651       0.523        0.008
+ QB            none x full    2023    80        1.000   0.887    0.554       0.083        0.009
+ QB            none x full    2024    97        1.000   0.907    0.302      -0.064       -0.007
+ QB            none x full    2025    98        1.000   0.918    0.365      -0.071       -0.007
+ QB         none x limited    2022    13        1.000   0.923   -0.421      -1.050        0.056
+ QB         none x limited    2024     5        1.000   1.000    2.327       1.445       -0.015
+ QB         none x limited    2025     2        1.000   1.000   -9.076      -9.647        0.053
+ RB         Doubtful x DNP    2022     4        0.000   0.000    0.282         NaN          NaN
+ RB         Doubtful x DNP    2023     4        0.000   0.000    0.214         NaN          NaN
+ RB         Doubtful x DNP    2024     8        0.000   0.000    0.130         NaN          NaN
+ RB         Doubtful x DNP    2025     3        0.000   0.000    0.068         NaN          NaN
+ RB        Doubtful x full    2023     1        0.000   0.000    0.214         NaN          NaN
+ RB     Doubtful x limited    2022     4        0.000   0.000    0.282         NaN          NaN
+ RB     Doubtful x limited    2023     5        0.000   0.000    0.214         NaN          NaN
+ RB     Doubtful x limited    2024     5        0.000   0.000    0.130         NaN          NaN
+ RB     Doubtful x limited    2025     1        0.000   0.000    0.068         NaN          NaN
+ RB        Doubtful x none    2023     1        0.000   0.000    0.214         NaN          NaN
+ RB     Questionable x DNP    2022    11        1.000   0.273   -3.228       1.122       -0.049
+ RB     Questionable x DNP    2023    18        0.944   0.444   -4.058      -2.177       -0.141
+ RB     Questionable x DNP    2024     9        1.000   0.444   -4.948      -0.797       -0.053
+ RB     Questionable x DNP    2025     6        1.000   0.333   -6.198      -5.448       -0.033
+ RB    Questionable x full    2022    10        1.000   0.700   -0.738      -0.163        0.047
+ RB    Questionable x full    2023    21        0.905   0.714   -0.376      -0.383       -0.038
+ RB    Questionable x full    2024    25        0.960   0.840    0.030      -0.269       -0.046
+ RB    Questionable x full    2025    19        0.895   0.632    0.614       0.674       -0.046
+ RB Questionable x limited    2022    61        1.000   0.557   -2.518      -1.442       -0.013
+ RB Questionable x limited    2023    61        1.000   0.623   -2.140      -0.595       -0.015
+ RB Questionable x limited    2024    42        0.976   0.548   -3.858      -1.249       -0.016
+ RB Questionable x limited    2025    45        1.000   0.556   -2.458      -1.012       -0.047
+ RB    Questionable x none    2022     3        1.000   0.667    1.748       2.072        0.085
+ RB    Questionable x none    2023     1        1.000   1.000   -2.386      -2.889        0.151
+ RB    Questionable x none    2024     1        1.000   1.000   -1.870      -2.197       -0.183
+ RB    Questionable x none    2025     2        1.000   0.500   -7.182      -6.748       -0.202
+ RB             none x DNP    2022    23        0.826   0.609    0.225      -0.271       -0.033
+ RB             none x DNP    2023    15        0.867   0.733   -2.859      -3.753       -0.033
+ RB             none x DNP    2024     3        0.667   0.667    1.397       1.703        0.024
+ RB             none x DNP    2025     6        0.167   0.167    0.485       2.152        0.040
+ RB            none x full    2022   124        1.000   0.895    0.798       0.698        0.036
+ RB            none x full    2023   127        0.976   0.890    0.374       0.174        0.026
+ RB            none x full    2024   129        1.000   0.938   -0.152      -0.251        0.022
+ RB            none x full    2025   140        1.000   0.821   -0.207      -0.171       -0.004
+ RB         none x limited    2022    25        1.000   0.920   -0.702      -0.765       -0.037
+ RB         none x limited    2023    31        1.000   0.935    1.505       1.535        0.090
+ RB         none x limited    2024    22        1.000   0.955   -0.011      -0.345       -0.093
+ RB         none x limited    2025    21        1.000   0.952   -1.113      -1.583       -0.083
+ TE         Doubtful x DNP    2022     7        0.000   0.000   -0.229         NaN          NaN
+ TE         Doubtful x DNP    2023     6        0.000   0.000   -0.268         NaN          NaN
+ TE         Doubtful x DNP    2024     6        0.000   0.000   -0.335         NaN          NaN
+ TE         Doubtful x DNP    2025     2        0.000   0.000   -0.173         NaN          NaN
+ TE     Doubtful x limited    2022     1        0.000   0.000   -0.229         NaN          NaN
+ TE     Doubtful x limited    2023     4        0.000   0.000   -0.268         NaN          NaN
+ TE     Doubtful x limited    2024     2        0.000   0.000   -0.335         NaN          NaN
+ TE     Doubtful x limited    2025     2        0.000   0.000   -0.173         NaN          NaN
+ TE     Questionable x DNP    2022    10        0.900   0.600   -1.979      -1.379       -0.136
+ TE     Questionable x DNP    2023     6        1.000   0.667    0.699       1.787        0.020
+ TE     Questionable x DNP    2024     6        1.000   0.167   -4.685      -2.290       -0.165
+ TE     Questionable x DNP    2025     7        1.000   0.571   -5.758      -2.972        0.012
+ TE    Questionable x full    2022    14        1.000   0.571   -2.029      -1.220        0.053
+ TE    Questionable x full    2023    21        0.952   0.857   -1.934      -1.841       -0.060
+ TE    Questionable x full    2024    20        1.000   0.750   -1.830      -1.403       -0.086
+ TE    Questionable x full    2025    13        1.000   0.769   -2.203      -2.392       -0.102
+ TE Questionable x limited    2022    53        1.000   0.698   -3.299      -3.172       -0.079
+ TE Questionable x limited    2023    45        0.933   0.600   -0.758       0.165       -0.125
+ TE Questionable x limited    2024    22        1.000   0.591   -2.230      -0.236       -0.041
+ TE Questionable x limited    2025    40        1.000   0.625   -0.954       0.705       -0.038
+ TE    Questionable x none    2023     3        1.000   1.000   -0.001      -0.197        0.017
+ TE    Questionable x none    2024     2        0.000   0.000   -0.335         NaN          NaN
+ TE    Questionable x none    2025     1        1.000   1.000   -1.973      -2.222        0.025
+ TE             none x DNP    2022     9        0.889   0.778   -0.707      -0.974        0.049
+ TE             none x DNP    2023    19        0.895   0.842   -0.652      -0.888        0.071
+ TE             none x DNP    2024    15        0.800   0.800    0.152       0.118       -0.036
+ TE             none x DNP    2025    19        0.947   0.947   -1.452      -1.772       -0.009
+ TE            none x full    2022   103        1.000   0.913   -0.171      -0.205       -0.031
+ TE            none x full    2023   110        0.982   0.927   -0.269      -0.387       -0.036
+ TE            none x full    2024   153        1.000   0.948   -0.175      -0.282       -0.013
+ TE            none x full    2025   141        1.000   0.929   -0.328      -0.487       -0.018
+ TE         none x limited    2022    18        0.944   0.944   -0.085      -0.292       -0.042
+ TE         none x limited    2023    20        1.000   0.900    2.092       2.214       -0.062
+ TE         none x limited    2024    26        0.962   0.962    0.312       0.182       -0.066
+ TE         none x limited    2025    14        1.000   0.929   -0.344      -0.606       -0.017
+ WR         Doubtful x DNP    2022    13        0.000   0.000    0.228         NaN          NaN
+ WR         Doubtful x DNP    2023     8        0.000   0.000    0.156         NaN          NaN
+ WR         Doubtful x DNP    2024    16        0.000   0.000    0.005         NaN          NaN
+ WR         Doubtful x DNP    2025     7        0.000   0.000    0.281         NaN          NaN
+ WR        Doubtful x full    2023     1        0.000   0.000    0.156         NaN          NaN
+ WR     Doubtful x limited    2022     2        0.000   0.000    0.228         NaN          NaN
+ WR     Doubtful x limited    2023     2        0.000   0.500    1.956       3.284       -0.247
+ WR     Doubtful x limited    2024     3        0.000   0.000    0.005         NaN          NaN
+ WR            Note x none    2024     1        1.000   1.000    0.105      -0.479        0.031
+ WR     Questionable x DNP    2022    30        1.000   0.567   -2.782      -0.571       -0.035
+ WR     Questionable x DNP    2023    33        0.970   0.485   -3.250      -1.128       -0.113
+ WR     Questionable x DNP    2024    25        0.960   0.400   -2.799      -1.979       -0.015
+ WR     Questionable x DNP    2025    24        0.958   0.458   -1.648       1.710       -0.046
+ WR    Questionable x full    2022    23        1.000   0.826   -0.772      -0.472       -0.085
+ WR    Questionable x full    2023    36        0.972   0.750    0.370       1.206       -0.041
+ WR    Questionable x full    2024    30        0.933   0.700    0.929       1.416        0.059
+ WR    Questionable x full    2025    27        0.815   0.556   -1.204      -1.865       -0.122
+ WR Questionable x limited    2022   122        1.000   0.787   -0.683       0.080       -0.080
+ WR Questionable x limited    2023    96        0.927   0.688   -1.240      -0.171       -0.050
+ WR Questionable x limited    2024    94        0.989   0.628   -0.745       1.424       -0.048
+ WR Questionable x limited    2025    86        1.000   0.651   -1.084       0.170       -0.060
+ WR    Questionable x none    2022     4        1.000   0.500    2.828       5.870       -0.066
+ WR    Questionable x none    2023     2        1.000   1.000    1.306       0.834       -0.075
+ WR    Questionable x none    2024     1        1.000   1.000    0.805       0.221        0.066
+ WR    Questionable x none    2025     5        1.000   0.800   -1.739      -1.396       -0.088
+ WR             none x DNP    2022    35        0.886   0.829   -1.354      -2.033       -0.020
+ WR             none x DNP    2023    39        0.897   0.897   -1.408      -2.059       -0.040
+ WR             none x DNP    2024    12        0.750   0.583   -0.228       0.721        0.176
+ WR             none x DNP    2025    18        0.778   0.611    0.087       0.838       -0.139
+ WR            none x full    2022   200        1.000   0.920    0.570       0.314       -0.011
+ WR            none x full    2023   201        1.000   0.955   -0.277      -0.684       -0.011
+ WR            none x full    2024   238        1.000   0.929   -0.106      -0.340       -0.016
+ WR            none x full    2025   289        0.997   0.837   -0.566      -0.536       -0.023
+ WR         none x limited    2022    44        0.955   0.955   -0.674      -1.175       -0.059
+ WR         none x limited    2023    52        0.981   0.942    0.343      -0.089       -0.021
+ WR         none x limited    2024    63        1.000   0.968    0.113      -0.279       -0.014
+ WR         none x limited    2025    41        1.000   0.854   -3.475      -3.297       -0.072

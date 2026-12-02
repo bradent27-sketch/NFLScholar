@@ -1,0 +1,40 @@
+=== GAME SLATE | season default | 6.0s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== PLAYER SEARCH | season default | 2.5s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== PLAYER SEARCH | season 2026 | 0.4s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== NFL DEPTH CHARTS | season default | 0.8s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== NFL DEPTH CHARTS | season 2026 | 0.5s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== DEFENSIVE YIELD SCHEMES | season default | 1.3s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== DEFENSIVE YIELD SCHEMES | season 2026 | 0.9s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== LIVE ODDS | season default | 1.2s
+  exceptions 0, tracebacks 0, errors 0, warnings 1
+=== PLAYER COMPARE | season default | 0.5s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== PLAYER COMPARE | season 2026 | 0.5s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== MATCHUP ANALYZER | season default | 0.6s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== MATCHUP ANALYZER | season 2026 | 0.6s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== WEEKLY FANTASY / Weekly Rankings | season default | 1.5s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== WEEKLY FANTASY / Weekly Rankings | season 2026 | 1.4s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== WEEKLY FANTASY / Track Record | season default | 1.3s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== WEEKLY FANTASY / Risers / Waiver Wire | season default | 1.0s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== WEEKLY FANTASY / Risers / Waiver Wire | season 2026 | 1.9s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== WEEKLY FANTASY / Rookie Watch | season default | 1.3s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== WEEKLY FANTASY / Rookie Watch | season 2026 | 0.9s
+  exceptions 0, tracebacks 0, errors 0, warnings 0
+=== DRAFT HQ | season default | 19.5s
+  exceptions 0, tracebacks 0, errors 0, warnings 0

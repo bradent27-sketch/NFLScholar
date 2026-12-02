@@ -1,0 +1,254 @@
+joined rows 36,865 player-weeks, 191,222 stat rows, years [np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025)], weeks 3-17
+sanity: late steps from the raw total vs the board final points - median gap 0.002, 95th pct 0.006, max 0.010
+sanity: trace final receptions vs board p_receptions - max gap 0.000
+
+=== 1. optimal k_eff scale by games played (stat-level MSE, START pool; <1 = trust this season sooner) ===
+
+QB passing_attempts
+games   n  best scale  mean w  mse gain %
+    1  57         3.0   0.320      -3.050
+    2 173         2.0   0.483      -2.210
+    3 157         1.5   0.583      -0.609
+  4-5 321         2.0   0.676      -1.174
+  6-8 414         2.0   0.765      -0.709
+ 9-20 601         5.0   0.840      -1.659
+
+QB passing_completions
+games   n  best scale  mean w  mse gain %
+    1  57        10.0   0.320      -7.202
+    2 173         2.0   0.483      -1.182
+    3 157         3.0   0.583      -1.951
+  4-5 321         2.0   0.676      -1.317
+  6-8 414         2.0   0.765      -1.046
+ 9-20 601         5.0   0.840      -2.348
+
+QB passing_yards
+games   n  best scale  mean w  mse gain %
+    1  57         5.0   0.320      -7.323
+    2 173         1.0   0.483       0.000
+    3 157         2.0   0.583      -1.232
+  4-5 321         3.0   0.676      -3.630
+  6-8 414         5.0   0.765      -2.393
+ 9-20 601         3.0   0.840      -0.591
+
+QB rushing_attempts
+games   n  best scale  mean w  mse gain %
+    1  57        0.20   0.320      -7.195
+    2 173        1.00   0.483       0.000
+    3 157        1.50   0.583      -0.560
+  4-5 321        0.75   0.676      -0.240
+  6-8 414        1.00   0.765       0.000
+ 9-20 601        1.50   0.840      -0.140
+
+QB rushing_yards
+games   n  best scale  mean w  mse gain %
+    1  57        1.00   0.320       0.000
+    2 173        2.00   0.483      -1.880
+    3 157        1.50   0.583      -0.594
+  4-5 321        1.50   0.676      -0.671
+  6-8 414        0.75   0.765      -0.149
+ 9-20 601        2.00   0.840      -0.880
+
+RB rushing_attempts
+games    n  best scale  mean w  mse gain %
+    1   46        0.50   0.255      -1.429
+    2  240        0.75   0.413      -0.135
+    3  239        0.75   0.512      -0.358
+  4-5  508        0.20   0.607      -3.400
+  6-8  740        0.50   0.706      -0.885
+ 9-20 1105        0.33   0.796      -0.791
+
+RB rushing_yards
+games    n  best scale  mean w  mse gain %
+    1   46        0.50   0.255      -2.426
+    2  240        0.75   0.413      -0.187
+    3  239        0.33   0.512      -2.116
+  4-5  508        0.75   0.607      -0.046
+  6-8  740        0.50   0.706      -0.402
+ 9-20 1105        0.50   0.796      -0.424
+
+RB targets
+games    n  best scale  mean w  mse gain %
+    1   46       10.00   0.255      -6.499
+    2  240        0.50   0.413      -1.230
+    3  239        0.75   0.512      -0.332
+  4-5  508        1.00   0.607       0.000
+  6-8  740        0.75   0.706      -0.110
+ 9-20 1105        0.50   0.796      -0.311
+
+RB receptions
+games    n  best scale  mean w  mse gain %
+    1   46       10.00   0.255     -14.320
+    2  240        0.75   0.413      -0.189
+    3  239        1.00   0.512       0.000
+  4-5  508        1.50   0.607      -0.536
+  6-8  740        1.00   0.706       0.000
+ 9-20 1105        0.50   0.796      -0.261
+
+RB receiving_yards
+games    n  best scale  mean w  mse gain %
+    1   46        10.0   0.255      -6.785
+    2  240         1.5   0.413      -0.619
+    3  239         1.5   0.512      -0.137
+  4-5  508         2.0   0.607      -1.786
+  6-8  740         1.5   0.706      -0.297
+ 9-20 1105         1.5   0.796      -0.231
+
+WR targets
+games    n  best scale  mean w  mse gain %
+    1   56        0.75   0.286      -0.764
+    2  337        1.50   0.451      -0.586
+    3  331        2.00   0.551      -1.103
+  4-5  712        1.00   0.683       0.000
+  6-8 1023        0.75   0.758      -0.043
+ 9-20 1499        0.50   0.832      -0.153
+
+WR receptions
+games    n  best scale  mean w  mse gain %
+    1   56        0.33   0.286      -3.973
+    2  337        2.00   0.451      -0.765
+    3  331        2.00   0.551      -1.955
+  4-5  712        1.00   0.646       0.000
+  6-8 1023        1.00   0.739       0.000
+ 9-20 1499        0.75   0.821      -0.005
+
+WR receiving_yards
+games    n  best scale  mean w  mse gain %
+    1   56        0.75   0.286      -0.706
+    2  337        1.50   0.451      -0.561
+    3  331        2.00   0.551      -1.104
+  4-5  712        1.00   0.646       0.000
+  6-8 1023        1.00   0.739       0.000
+ 9-20 1499        1.50   0.821      -0.108
+
+TE targets
+games   n  best scale  mean w  mse gain %
+    2 115         3.0   0.442      -3.875
+    3 119         2.0   0.543      -1.246
+  4-5 255         3.0   0.638      -2.319
+  6-8 372         0.5   0.734      -0.404
+ 9-20 574         0.5   0.816      -0.180
+
+TE receptions
+games   n  best scale  mean w  mse gain %
+    2 115         3.0   0.442      -3.988
+    3 119         2.0   0.543      -0.761
+  4-5 255         2.0   0.638      -0.999
+  6-8 372         1.0   0.734       0.000
+ 9-20 574         1.0   0.816       0.000
+
+TE receiving_yards
+games   n  best scale  mean w  mse gain %
+    2 115        10.0   0.442      -8.130
+    3 119         3.0   0.543      -2.479
+  4-5 255         2.0   0.638      -0.898
+  6-8 372         3.0   0.734      -1.281
+ 9-20 574         1.0   0.816       0.000
+
+=== 2. one group at a time: change in START RMSE (points) and in the stat own RMSE, by scale ===
+pos                stat  scale    n  stat RMSE %  dPts RMSE              ci yrs better
+ QB    passing_attempts   0.33 1724       1.8721        NaN             NaN        NaN
+ QB    passing_attempts   0.50 1724       1.1221        NaN             NaN        NaN
+ QB    passing_attempts   0.75 1724       0.4240        NaN             NaN        NaN
+ QB    passing_attempts   1.50 1724      -0.4287        NaN             NaN        NaN
+ QB    passing_attempts   2.00 1724      -0.5810        NaN             NaN        NaN
+ QB    passing_attempts   3.00 1724      -0.5602        NaN             NaN        NaN
+ QB passing_completions   0.33 1724       2.0569        NaN             NaN        NaN
+ QB passing_completions   0.50 1724       1.2492        NaN             NaN        NaN
+ QB passing_completions   0.75 1724       0.4818        NaN             NaN        NaN
+ QB passing_completions   1.50 1724      -0.5219        NaN             NaN        NaN
+ QB passing_completions   2.00 1724      -0.7461        NaN             NaN        NaN
+ QB passing_completions   3.00 1724      -0.8290        NaN             NaN        NaN
+ QB       passing_yards   0.33 1724       1.8129     0.0130 [+0.002,+0.025]        1/5
+ QB       passing_yards   0.50 1724       1.0987     0.0078 [+0.000,+0.015]        1/5
+ QB       passing_yards   0.75 1724       0.4234     0.0029 [-0.000,+0.006]        1/5
+ QB       passing_yards   1.50 1724      -0.4597    -0.0031 [-0.008,+0.002]        3/5
+ QB       passing_yards   2.00 1724      -0.6590    -0.0045 [-0.013,+0.004]        3/5
+ QB       passing_yards   3.00 1724      -0.7366    -0.0034 [-0.017,+0.009]        3/5
+ QB    rushing_attempts   0.33 1724       0.8782        NaN             NaN        NaN
+ QB    rushing_attempts   0.50 1724       0.3803        NaN             NaN        NaN
+ QB    rushing_attempts   0.75 1724       0.0567        NaN             NaN        NaN
+ QB    rushing_attempts   1.50 1724       0.2614        NaN             NaN        NaN
+ QB    rushing_attempts   2.00 1724       0.7294        NaN             NaN        NaN
+ QB    rushing_attempts   3.00 1724       1.7959        NaN             NaN        NaN
+ QB       rushing_yards   0.33 1724       1.6025    -0.0016 [-0.012,+0.008]        3/5
+ QB       rushing_yards   0.50 1724       0.9022    -0.0019 [-0.008,+0.005]        3/5
+ QB       rushing_yards   0.75 1724       0.3071    -0.0010 [-0.004,+0.002]        3/5
+ QB       rushing_yards   1.50 1724      -0.1873     0.0029 [-0.001,+0.007]        2/5
+ QB       rushing_yards   2.00 1724      -0.1051     0.0055 [-0.002,+0.013]        2/5
+ QB       rushing_yards   3.00 1724       0.3394     0.0097 [-0.001,+0.021]        2/5
+ RB    rushing_attempts   0.33 2891      -0.4493        NaN             NaN        NaN
+ RB    rushing_attempts   0.50 2891      -0.4877        NaN             NaN        NaN
+ RB    rushing_attempts   0.75 2891      -0.3119        NaN             NaN        NaN
+ RB    rushing_attempts   1.50 2891       0.7706        NaN             NaN        NaN
+ RB    rushing_attempts   2.00 2891       1.5710        NaN             NaN        NaN
+ RB    rushing_attempts   3.00 2891       3.0301        NaN             NaN        NaN
+ RB       rushing_yards   0.33 2891       0.0167    -0.0131 [-0.024,-0.002]        4/5
+ RB       rushing_yards   0.50 2891      -0.1787    -0.0099 [-0.017,-0.002]        4/5
+ RB       rushing_yards   0.75 2891      -0.1777    -0.0048 [-0.008,-0.001]        4/5
+ RB       rushing_yards   1.50 2891       0.5726     0.0081 [+0.003,+0.013]        0/5
+ RB       rushing_yards   2.00 2891       1.2301     0.0158 [+0.007,+0.024]        0/5
+ RB       rushing_yards   3.00 2891       2.4912     0.0286 [+0.015,+0.042]        0/5
+ RB             targets   0.33 2891       0.4791        NaN             NaN        NaN
+ RB             targets   0.50 2891       0.1334        NaN             NaN        NaN
+ RB             targets   0.75 2891      -0.0378        NaN             NaN        NaN
+ RB             targets   1.50 2891       0.3472        NaN             NaN        NaN
+ RB             targets   2.00 2891       0.8250        NaN             NaN        NaN
+ RB             targets   3.00 2891       1.8113        NaN             NaN        NaN
+ RB          receptions   0.33 2891       0.9199    -0.0007 [-0.007,+0.006]        3/5
+ RB          receptions   0.50 2891       0.4369    -0.0010 [-0.005,+0.003]        3/5
+ RB          receptions   0.75 2891       0.0993    -0.0007 [-0.003,+0.001]        3/5
+ RB          receptions   1.50 2891       0.1309     0.0016 [-0.001,+0.004]        2/5
+ RB          receptions   2.00 2891       0.4433     0.0035 [-0.002,+0.008]        2/5
+ RB          receptions   3.00 2891       1.1898     0.0066 [-0.002,+0.015]        2/5
+ RB     receiving_yards   0.33 2891       1.5591     0.0036 [-0.002,+0.009]        1/5
+ RB     receiving_yards   0.50 2891       0.9000     0.0019 [-0.002,+0.006]        1/5
+ RB     receiving_yards   0.75 2891       0.3197     0.0005 [-0.001,+0.002]        2/5
+ RB     receiving_yards   1.50 2891      -0.2496    -0.0001 [-0.003,+0.003]        3/5
+ RB     receiving_yards   2.00 2891      -0.2528     0.0004 [-0.004,+0.005]        3/5
+ RB     receiving_yards   3.00 2891       0.0005     0.0013 [-0.006,+0.009]        3/5
+ WR             targets   0.33 3971       0.6820        NaN             NaN        NaN
+ WR             targets   0.50 3971       0.3375        NaN             NaN        NaN
+ WR             targets   0.75 3971       0.0841        NaN             NaN        NaN
+ WR             targets   1.50 3971       0.0797        NaN             NaN        NaN
+ WR             targets   2.00 3971       0.3070        NaN             NaN        NaN
+ WR             targets   3.00 3971       0.8852        NaN             NaN        NaN
+ WR          receptions   0.33 3971       0.9839     0.0089 [+0.003,+0.014]        0/5
+ WR          receptions   0.50 3971       0.5284     0.0053 [+0.002,+0.009]        0/5
+ WR          receptions   0.75 3971       0.1610     0.0020 [+0.000,+0.004]        0/5
+ WR          receptions   1.50 3971      -0.0135    -0.0022 [-0.005,+0.000]        4/5
+ WR          receptions   2.00 3971       0.1618    -0.0033 [-0.008,+0.001]        4/5
+ WR          receptions   3.00 3971       0.6854    -0.0042 [-0.011,+0.002]        3/5
+ WR     receiving_yards   0.33 3971       0.9713     0.0138 [+0.006,+0.022]        1/5
+ WR     receiving_yards   0.50 3971       0.5263     0.0089 [+0.004,+0.014]        1/5
+ WR     receiving_yards   0.75 3971       0.1638     0.0033 [+0.001,+0.006]        1/5
+ WR     receiving_yards   1.50 3971      -0.0315    -0.0036 [-0.007,-0.000]        4/5
+ WR     receiving_yards   2.00 3971       0.1183    -0.0051 [-0.011,+0.000]        3/5
+ WR     receiving_yards   3.00 3971       0.5862    -0.0054 [-0.014,+0.004]        3/5
+ TE             targets   0.33 1457       1.1037        NaN             NaN        NaN
+ TE             targets   0.50 1457       0.6048        NaN             NaN        NaN
+ TE             targets   0.75 1457       0.1924        NaN             NaN        NaN
+ TE             targets   1.50 1457      -0.0528        NaN             NaN        NaN
+ TE             targets   2.00 1457       0.1009        NaN             NaN        NaN
+ TE             targets   3.00 1457       0.6070        NaN             NaN        NaN
+ TE          receptions   0.33 1457       1.2847     0.0140 [+0.003,+0.025]        0/5
+ TE          receptions   0.50 1457       0.7302     0.0085 [+0.001,+0.016]        0/5
+ TE          receptions   0.75 1457       0.2511     0.0033 [+0.000,+0.006]        0/5
+ TE          receptions   1.50 1457      -0.1585    -0.0036 [-0.008,+0.001]        4/5
+ TE          receptions   2.00 1457      -0.0997    -0.0049 [-0.014,+0.004]        3/5
+ TE          receptions   3.00 1457       0.2413    -0.0060 [-0.020,+0.008]        3/5
+ TE     receiving_yards   0.33 1457       1.6378     0.0239 [+0.013,+0.035]        0/5
+ TE     receiving_yards   0.50 1457       0.9884     0.0144 [+0.007,+0.022]        0/5
+ TE     receiving_yards   0.75 1457       0.3752     0.0057 [+0.002,+0.009]        0/5
+ TE     receiving_yards   1.50 1457      -0.3748    -0.0069 [-0.012,-0.002]        5/5
+ TE     receiving_yards   2.00 1457      -0.4956    -0.0109 [-0.019,-0.002]        5/5
+ TE     receiving_yards   3.00 1457      -0.4327    -0.0160 [-0.030,-0.001]        4/5
+
+=== 3. leave-one-season-out: scales chosen on four seasons, applied jointly to the fifth ===
+ held-out year  dRMSE START-ALL      chosen
+          2021            0.000       all 1
+          2022            0.000       all 1
+          2023            0.002 QB.rush=0.5
+          2024            0.000       all 1
+          2025            0.000       all 1
+mean +0.0004, better in 0 of 5 seasons

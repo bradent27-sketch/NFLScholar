@@ -1,0 +1,6 @@
+2026 weeks 3,4,5,6,7: today's model rebuilt as of each week vs the market / FantasyPros saved then
+
+vs Market      start-worthy n=  709  RMSE today 7.230  live model 7.317  Market 7.087  bias today -0.24 / Market -0.11  weeks today better 1 of 5
+vs Market      all players  n=  897  RMSE today 6.944  live model 6.995  Market 6.804  bias today -0.59 / Market -0.48  weeks today better 1 of 5
+vs FantasyPros start-worthy n=  744  RMSE today 7.251  live model 7.318  FantasyPros 7.089  bias today -0.34 / FantasyPros +0.15  weeks today better 0 of 5
+vs FantasyPros all players  n= 1466  RMSE today 5.965  live model 5.965  FantasyPros 5.793  bias today -0.78 / FantasyPros -0.25  weeks today better 0 of 5

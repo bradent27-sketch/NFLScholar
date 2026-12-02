@@ -1,0 +1,63 @@
+2026-10-21 04:22:00.516 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.517 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.518 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.518 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.521 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.521 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.522 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.522 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.523 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.523 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.524 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.524 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.524 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.524 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.525 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.525 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.525 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.526 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.526 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.526 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.527 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.527 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.527 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.527 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.528 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.529 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.529 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.529 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.530 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.530 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.531 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.531 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.533 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.553 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.553 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.553 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.554 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.555 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.555 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.556 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.556 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.557 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.561 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 04:22:00.564 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+QB1 blend rows 14,784 (1,855 QB1-weeks)
+                                      variant  rows moved  START-QB                ci yrs better  START-ALL                            QB by season
+                           QB_STYLE_BLEND_K_5       14784    0.0008 [-0.0001,+0.0017]        0/5     0.0001 +0.0006 +0.0016 +0.0013 +0.0005 +0.0000
+                          QB_STYLE_BLEND_K_20       14784   -0.0006 [-0.0015,+0.0003]        5/5    -0.0001 -0.0008 -0.0015 -0.0002 -0.0005 -0.0001
+                          QB_STYLE_BLEND_K_40       14784   -0.0012 [-0.0030,+0.0005]        5/5    -0.0002 -0.0020 -0.0028 -0.0003 -0.0008 -0.0004
+                         QB_VOLUME_BLEND_K_30       13621    0.0012 [-0.0016,+0.0039]        2/5     0.0002 +0.0040 -0.0024 -0.0010 +0.0041 +0.0008
+                        QB_VOLUME_BLEND_K_120       13621   -0.0002 [-0.0035,+0.0031]        3/5    -0.0000 -0.0018 +0.0025 +0.0020 -0.0023 -0.0011
+                        QB_VOLUME_BLEND_K_240       13644    0.0006 [-0.0062,+0.0074]        3/5     0.0001 -0.0027 +0.0058 +0.0049 -0.0020 -0.0022
+                QB_PASS_EFFICIENCY_BLEND_K_50        7420    0.0070 [+0.0004,+0.0148]        1/5     0.0012 +0.0256 +0.0022 -0.0039 +0.0004 +0.0096
+               QB_PASS_EFFICIENCY_BLEND_K_200        7420   -0.0046 [-0.0131,+0.0029]        3/5    -0.0008 -0.0214 -0.0006 +0.0064 +0.0029 -0.0093
+               QB_PASS_EFFICIENCY_BLEND_K_400        7420   -0.0057 [-0.0225,+0.0095]        3/5    -0.0010 -0.0328 -0.0020 +0.0159 +0.0096 -0.0176
+               QB_RUSH_EFFICIENCY_BLEND_K_2.5        1827    0.0005 [-0.0006,+0.0016]        3/5     0.0001 -0.0004 -0.0001 +0.0023 +0.0012 -0.0003
+                QB_RUSH_EFFICIENCY_BLEND_K_10        1827   -0.0001 [-0.0013,+0.0012]        3/5    -0.0000 +0.0008 +0.0001 -0.0002 -0.0014 -0.0000
+                QB_RUSH_EFFICIENCY_BLEND_K_20        1827   -0.0003 [-0.0026,+0.0023]        1/5    -0.0000 +0.0009 +0.0002 +0.0001 -0.0027 +0.0001
+                        QB_RUSH_TD_BLEND_K_20        1827   -0.0003 [-0.0013,+0.0008]        3/5    -0.0001 +0.0006 -0.0003 +0.0002 -0.0009 -0.0011
+                        QB_RUSH_TD_BLEND_K_80        1827    0.0006 [-0.0006,+0.0018]        1/5     0.0001 -0.0005 +0.0005 +0.0001 +0.0016 +0.0014
+                       QB_RUSH_TD_BLEND_K_160        1827    0.0015 [-0.0010,+0.0040]        1/5     0.0003 -0.0010 +0.0011 +0.0004 +0.0039 +0.0031
+QB_VOLUME_STARTER_FLOOR_DROPBACKS_PER_GAME_15         104   -0.0013 [-0.0041,+0.0011]        2/5    -0.0002 +0.0000 -0.0053 +0.0000 +0.0000 -0.0018
+QB_VOLUME_STARTER_FLOOR_DROPBACKS_PER_GAME_25         336    0.0024 [-0.0025,+0.0071]        0/5     0.0004 +0.0000 +0.0070 +0.0035 +0.0023 +0.0000

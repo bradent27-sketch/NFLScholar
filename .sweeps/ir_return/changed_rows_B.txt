@@ -1,0 +1,30 @@
+.sweeps/harness_boards/debut_starter_2026_wk3-10.parquet [variant:ds]: 8 player-weeks the variant moved by more than 0.05 pts (8 players)
+
+every: n = 8
+  all:     n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+8.000 4.800 5.162   7.263      7.343     5.989 -1.354 -1.354 -1.354
+                  n  base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                     
+TE  lowered   2.000 3.650  3.000   6.100      4.231     4.904  0.673  0.673  0.673
+    raised    1.000 9.300 14.200  27.600     18.300    13.400 -4.900 -4.900 -4.900
+WR  lowered   5.000 4.360  4.220   3.660      3.483     3.443 -0.040 -0.040 -0.040
+
+played: n = 8
+  all:     n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+8.000 4.800 5.162   7.263      7.343     5.989 -1.354 -1.354 -1.354
+                  n  base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                     
+TE  lowered   2.000 3.650  3.000   6.100      4.231     4.904  0.673  0.673  0.673
+    raised    1.000 9.300 14.200  27.600     18.300    13.400 -4.900 -4.900 -4.900
+WR  lowered   5.000 4.360  4.220   3.660      3.483     3.443 -0.040 -0.040 -0.040
+
+largest moves:
+ year  week        player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2026     3  Brock Bowers  TE   LV  9.30 14.20   27.60    True       NaN      NaN        0.00
+ 2026     3 Michael Mayer  TE   LV  6.30  5.30   12.20    True       NaN      NaN        0.00
+ 2026     3    Ian Thomas  TE   LV  1.00  0.70    0.00    True       NaN      NaN        0.00
+ 2026     3    Tre Tucker  WR   LV  9.40  9.20    8.30    True       NaN      NaN        0.00
+ 2026     3  Jalen Nailor  WR   LV  5.40  5.20    2.60    True       NaN      NaN        0.00
+ 2026     3     Jack Bech  WR   LV  4.00  3.90    0.00    True       NaN      NaN        0.00
+ 2026     3    Cody White  WR   LV  1.60  1.50    7.40    True       NaN      NaN        0.00
+ 2026     3  Dareke Young  WR   LV  1.40  1.30    0.00    True       NaN      NaN        0.00

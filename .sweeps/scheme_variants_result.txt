@@ -1,0 +1,80 @@
+2026-10-21 06:28:46.578 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.579 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.579 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.580 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.582 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.583 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.583 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.583 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.584 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.585 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.585 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.585 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.585 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.586 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.586 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.586 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.586 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.587 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.587 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.588 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.588 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.588 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.588 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.589 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.590 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.590 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.590 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.591 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.591 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.592 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.592 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.593 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.595 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.614 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.614 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.615 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.615 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.616 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.616 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.617 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.617 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.618 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.622 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-21 06:28:46.625 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+TE receiving rows on the scheme multiplier: 8,065; replay of the shipped setting: max gap 0.00e+00
+
+=== one knob at a time (others shipped) ===
+ shrink  w0      clip  strength  START-TE                ci yrs better  START-ALL
+    1.0 0.4   0.9-1.1       1.0    0.0062 [+0.0007,+0.0121]        0/2     0.0008
+    2.0 0.4   0.9-1.1       1.0    0.0034 [+0.0002,+0.0068]        0/2     0.0005
+    4.0 0.0   0.9-1.1       1.0    0.0091 [-0.0009,+0.0194]        0/2     0.0012
+    4.0 0.2   0.9-1.1       1.0    0.0045 [-0.0010,+0.0101]        0/2     0.0006
+    4.0 0.4   0.9-1.1       0.5    0.0097 [-0.0082,+0.0311]        0/2     0.0013
+    4.0 0.4   0.9-1.1       1.5    0.0023 [-0.0189,+0.0201]        1/2     0.0003
+    4.0 0.4 0.85-1.15       1.0   -0.0010 [-0.0204,+0.0159]        1/2    -0.0001
+    4.0 0.4  0.8-1.22       1.0    0.0001 [-0.0328,+0.0283]        1/2     0.0000
+    4.0 0.4 0.95-1.05       1.0    0.0080 [-0.0098,+0.0289]        0/2     0.0011
+    4.0 0.6   0.9-1.1       1.0   -0.0050 [-0.0113,+0.0010]        1/2    -0.0006
+    8.0 0.4   0.9-1.1       1.0   -0.0029 [-0.0075,+0.0020]        1/2    -0.0004
+   12.0 0.4   0.9-1.1       1.0   -0.0042 [-0.0114,+0.0032]        1/2    -0.0006
+   20.0 0.4   0.9-1.1       1.0   -0.0030 [-0.0144,+0.0088]        1/2    -0.0004
+
+=== best 12 of the full grid (START-TE) ===
+ shrink  w0      clip  strength  START-TE                ci yrs better  START-ALL
+   20.0 0.6   0.9-1.1       1.5   -0.0137 [-0.0389,+0.0119]        2/2    -0.0018
+   20.0 0.6 0.85-1.15       1.5   -0.0134 [-0.0420,+0.0157]        2/2    -0.0018
+   20.0 0.6  0.8-1.22       1.5   -0.0127 [-0.0413,+0.0154]        2/2    -0.0017
+   12.0 0.6   0.9-1.1       1.5   -0.0119 [-0.0366,+0.0112]        2/2    -0.0016
+    8.0 0.6   0.9-1.1       1.5   -0.0093 [-0.0331,+0.0135]        2/2    -0.0012
+   20.0 0.4   0.9-1.1       1.5   -0.0091 [-0.0262,+0.0079]        2/2    -0.0012
+    8.0 0.6 0.85-1.15       1.0   -0.0087 [-0.0254,+0.0084]        2/2    -0.0011
+   12.0 0.6  0.8-1.22       1.0   -0.0085 [-0.0261,+0.0088]        2/2    -0.0011
+   12.0 0.6 0.85-1.15       1.0   -0.0084 [-0.0242,+0.0070]        2/2    -0.0011
+   12.0 0.6 0.85-1.15       1.5   -0.0080 [-0.0444,+0.0276]        2/2    -0.0011
+   12.0 0.4   0.9-1.1       1.5   -0.0078 [-0.0278,+0.0112]        2/2    -0.0010
+   20.0 0.4 0.85-1.15       1.5   -0.0078 [-0.0293,+0.0131]        2/2    -0.0010
+
+=== choose on one PFF season, score on the other (START-TE) ===
+  held-out 2024: chosen shrink 20 w0 0.6 clip 0.9-1.1 strength 1.5 -> START-TE -0.0074
+  held-out 2025: chosen shrink 12 w0 0 clip 0.85-1.15 strength 1.5 -> START-TE +0.0259

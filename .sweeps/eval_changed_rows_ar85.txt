@@ -1,0 +1,61 @@
+.sweeps/harness_boards/alignment_recency_2024-2025_wk3-17.parquet [variant:ar85]: 262 player-weeks the variant moved by more than 0.05 pts (149 players)
+
+every: n = 262
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+262.000 8.923 8.915   9.222      6.968     6.968  0.000 -0.013 0.014
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                       
+RB  lowered     4.000 16.300 16.175  15.300     11.281    11.308  0.027 -0.088 0.163
+    raised      3.000 11.300 11.400  12.167      9.117     9.108 -0.009 -0.100 0.100
+TE  lowered     8.000  6.188  6.088   5.963      4.315     4.311 -0.004 -0.071 0.067
+    raised      7.000  6.814  6.971   4.214      3.862     3.933  0.071  0.050 0.090
+WR  lowered   128.000  8.775  8.670   9.034      6.985     6.989  0.004 -0.016 0.021
+    raised    112.000  9.092  9.192   9.685      6.984     6.977 -0.008 -0.024 0.012
+              n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                      
+lowered   4.000        13.514       13.514          12.000      1.514     1.514
+raised    3.000        11.911       11.911           9.667      2.244     2.244
+
+played: n = 246
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+246.000 9.252 9.243   9.821      7.075     7.076  0.001 -0.013 0.013
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                       
+RB  lowered     4.000 16.300 16.175  15.300     11.281    11.308  0.027 -0.088 0.163
+    raised      3.000 11.300 11.400  12.167      9.117     9.108 -0.009 -0.100 0.100
+TE  lowered     8.000  6.188  6.088   5.963      4.315     4.311 -0.004 -0.069 0.069
+    raised      7.000  6.814  6.971   4.214      3.862     3.933  0.071  0.050 0.091
+WR  lowered   120.000  9.094  8.989   9.637      7.097     7.105  0.009 -0.011 0.025
+    raised    104.000  9.504  9.604  10.430      7.111     7.099 -0.012 -0.029 0.007
+              n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                      
+lowered   4.000        13.514       13.514          12.000      1.514     1.514
+raised    3.000        11.911       11.911           9.667      2.244     2.244
+
+largest moves:
+ year  week              player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2025    12         Dawson Knox  TE  BUF  4.70  5.10    4.70    True       NaN      NaN        0.00
+ 2025    16        Stefon Diggs  WR   NE 10.90 10.70   22.80    True       NaN      NaN        0.00
+ 2024    10 Lil'Jordan Humphrey  WR  DEN  4.80  4.60    4.30    True       NaN      NaN        0.00
+ 2025    11        Jalen Brooks  WR  ARI  2.60  2.40    0.00   False       NaN      NaN        0.00
+ 2025    13       Van Jefferson  WR  TEN  5.00  4.80    5.00    True       NaN      NaN        0.00
+ 2025    13          Gabe Davis  WR  BUF  4.90  4.70    1.50    True       NaN      NaN        0.00
+ 2025    12         Josh Palmer  WR  BUF  6.50  6.30    4.10    True       NaN      NaN        0.00
+ 2025    13        Chig Okonkwo  TE  TEN  6.80  7.00    6.90    True       NaN      NaN        0.00
+ 2025    13        Roman Wilson  WR  PIT  3.90  3.70    0.00    True       NaN      NaN        0.00
+ 2024     3      Saquon Barkley  RB  PHI 17.70 17.50   33.60    True     19.63    19.63       17.00
+ 2025    17         CeeDee Lamb  WR  DAL 16.90 17.00    9.60    True       NaN      NaN        0.00
+ 2024     9         CeeDee Lamb  WR  DAL 20.50 20.60   16.20    True       NaN      NaN        2.00
+ 2024    10      Terry McLaurin  WR  WAS 12.80 12.70   16.30    True       NaN      NaN        0.00
+ 2024     8     Michael Pittman  WR  IND 11.80 11.70    2.60    True       NaN      NaN        0.00
+ 2024    10     Diontae Johnson  WR  BAL 11.70 11.80    1.60    True       NaN      NaN        0.00
+ 2025     5          Puka Nacua  WR   LA 20.10 20.00   24.50    True       NaN      NaN        0.00
+ 2025     4        Malik Nabers  WR  NYG 15.80 15.70    4.00    True       NaN      NaN        0.00
+ 2025     6    Deebo Samuel Sr.  WR  WAS 11.30 11.20    5.40    True       NaN      NaN        1.00
+ 2025     8      Marquise Brown  WR   KC 10.30 10.20    0.00    True       NaN      NaN        0.00
+ 2025     8      Kenny Gainwell  RB  PIT  9.20  9.30    3.50    True      7.19     7.19        5.00
+ 2025     5      Marquise Brown  WR   KC 12.20 12.30    8.80    True       NaN      NaN        0.00
+ 2025     5       DeVonta Smith  WR  PHI 11.80 11.70   19.40    True       NaN      NaN        0.00
+ 2025    10         Alec Pierce  WR  IND 10.80 10.70   18.40    True       NaN      NaN        0.00
+ 2024    12           Tank Dell  WR  HOU 12.80 12.70   10.20    True       NaN      NaN        0.00
+ 2024    12   Amon-Ra St. Brown  WR  DET 18.40 18.50   12.20    True       NaN      NaN        0.00

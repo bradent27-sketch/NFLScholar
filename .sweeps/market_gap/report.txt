@@ -1,0 +1,129 @@
+
+===== START pool: n 1,369; RMSE model 7.337 vs market 7.033; market MSE edge +4.37 per row; confirmed 0.93 [0.75, 1.08]
+zeroed rows: 14, their share of the market edge 0.450
+
+===== START, both projected him: n 1,355; RMSE model 7.212 vs market 7.042; market MSE edge +2.43 per row; confirmed 0.87 [0.65, 1.10]
+
+-- by Pos
+Pos   n  mean |gap|  mean gap (mkt-model)  model bias  market bias  confirmed    lo    hi  edge share
+ QB 236       0.973                -0.042       0.257        0.215      1.134 0.562 1.960       0.163
+ RB 335       1.536                -0.206      -0.386       -0.591      0.875 0.420 1.296       0.288
+ TE 219       1.266                 0.036       0.620        0.656      0.836 0.236 1.418       0.112
+ WR 565       1.480                 0.032      -0.345       -0.313      0.828 0.520 1.143       0.438
+
+-- by gap_bucket
+       gap_bucket   n  mean |gap|  mean gap (mkt-model)  model bias  market bias  confirmed     lo    hi  edge share
+  market 2+ lower 163       2.905                -2.905       2.446       -0.460      0.878  0.508 1.212       0.341
+ market 1-2 lower 233       1.433                -1.433       1.124       -0.309      0.681  0.141 1.220       0.055
+         within 1 623       0.473                -0.001      -0.096       -0.097      0.802 -0.219 1.849       0.035
+market 1-2 higher 191       1.454                 1.454      -1.403        0.051      0.940  0.292 1.607       0.112
+ market 2+ higher 145       3.294                 3.294      -3.176        0.118      0.911  0.574 1.248       0.457
+
+-- by half
+      half   n  mean |gap|  mean gap (mkt-model)  model bias  market bias  confirmed    lo    hi  edge share
+ weeks 3-7 711       1.493                -0.094      -0.109       -0.204      0.850 0.563 1.131        0.59
+weeks 8-12 644       1.236                 0.022      -0.078       -0.056      0.909 0.558 1.271        0.41
+
+-- by rookie
+ rookie    n  mean |gap|  mean gap (mkt-model)  model bias  market bias  confirmed     lo    hi  edge share
+  False 1259       1.365                -0.077      -0.030       -0.107      0.904  0.691 1.132         1.0
+   True   96       1.453                 0.456      -0.936       -0.479      0.498 -0.457 1.297        -0.0
+
+-- by new_team
+ new_team    n  mean |gap|  mean gap (mkt-model)  model bias  market bias  confirmed    lo    hi  edge share
+    False 1169       1.341                 0.007      -0.139       -0.132      0.853 0.596 1.092       0.786
+     True  186       1.560                -0.328       0.185       -0.143      0.963 0.601 1.426       0.214
+
+-- by games
+    games   n  mean |gap|  mean gap (mkt-model)  model bias  market bias  confirmed    lo    hi  edge share
+0-1 games  87       1.735                 0.356      -1.440       -1.084      1.283 0.762 2.153       0.277
+2-4 games 509       1.510                 0.040      -0.036        0.004      0.744 0.399 1.085       0.289
+ 5+ games 759       1.236                -0.137       0.020       -0.117      0.877 0.567 1.180       0.434
+
+-- by returning
+ returning    n  mean |gap|  mean gap (mkt-model)  model bias  market bias  confirmed    lo    hi  edge share
+     False 1311       1.346                -0.070      -0.064       -0.134      0.911 0.671 1.134       0.994
+      True   44       2.115                 0.887      -1.015       -0.128      0.522 0.050 1.048       0.006
+
+-- by role
+                        role   n  mean |gap|  mean gap (mkt-model)  model bias  market bias  confirmed     lo    hi  edge share
+             no role history 281       1.647                 0.243      -0.323       -0.080      0.938  0.613 1.319       0.378
+snaps down 10+ pts last game 137       1.397                -0.461       0.646        0.185      0.393 -0.233 0.972      -0.028
+                snaps steady 665       1.159                -0.221      -0.044       -0.265      0.968  0.552 1.367       0.428
+  snaps up 10+ pts last game 272       1.589                 0.328      -0.356       -0.027      0.840  0.368 1.339       0.222
+
+-- by qb_change
+ qb_change    n  mean |gap|  mean gap (mkt-model)  model bias  market bias  confirmed    lo    hi  edge share
+     False 1212       1.348                -0.063      -0.125       -0.188      0.871 0.656 1.102       0.852
+      True  143       1.562                 0.164       0.162        0.326      0.874 0.279 1.491       0.148
+
+-- by tag
+         tag    n  mean |gap|  mean gap (mkt-model)  model bias  market bias  confirmed    lo    hi  edge share
+Questionable   59       2.054                 1.358      -1.035        0.322      1.001 0.468 1.790       0.145
+        none 1296       1.340                -0.103      -0.052       -0.154      0.856 0.634 1.065       0.855
+
+===== every paired row: n 1,689; RMSE model 7.042 vs market 6.776; market MSE edge +3.68 per row; confirmed 0.89 [0.74, 1.02]
+zeroed rows: 17, their share of the market edge 0.499
+
+===== by stat, START pool without the zeroed rows
+                 stat    n  mean gap  model bias  market bias  model RMSE  market RMSE  confirmed    lo    hi
+              targets   33    -0.115      -0.021       -0.136       3.453        3.192      1.402 0.287 3.051
+           receptions 1119     0.119      -0.025        0.094       2.183        2.114      0.899 0.682 1.127
+      receiving_yards 1119    -2.302      -1.082       -3.384      30.354       29.447      0.867 0.665 1.093
+        receiving_tds  784     0.039       0.005        0.044       0.510        0.514      0.374 0.123 0.649
+     rushing_attempts  429    -0.006      -0.037       -0.043       4.478        4.213      0.853 0.655 1.067
+        rushing_yards  568    -2.627      -0.002       -2.629      26.375       26.088      0.610 0.288 0.922
+          rushing_tds  557     0.074      -0.023        0.051       0.566        0.564      0.537 0.246 0.858
+     passing_attempts  236     0.685      -0.204        0.481       9.082        8.585      0.942 0.398 1.252
+        passing_yards  236    -0.798      -1.977       -2.775      73.913       69.677      1.092 0.519 1.421
+          passing_tds  236     0.033       0.053        0.086       1.075        1.062      0.760 0.196 1.483
+passing_interceptions  234     0.017      -0.047       -0.031       0.841        0.822      1.013 0.469 1.635
+
+===== receiving yards, team total vs split (START RB/WR/TE, n 1,119)
+team total: n 265, mean |gap| 16.375 yards, confirmed 0.43 [0.10, 0.73]
+split among receivers: n 1,113, mean |gap| 0.033 share, confirmed 0.87 [0.59, 1.18]
+
+===== 25 largest START disagreements (both projected him)
+ week             Player Pos Team  model_pts  market_pts  actual_pts closer  rookie  new_team  games_before  returning  role_move  qb_change          tag
+    6         A.J. Brown  WR   NE       1.39        12.4    5.700000  model   False      True             1       True        NaN      False Questionable
+    4       Tyson Bagent  QB  CHI       4.15        14.8    8.820000  model   False     False             1       True        NaN       True         none
+   10       Jordyn Tyson  WR   NO       3.80        10.9   19.000000 market    True     False             1      False        NaN      False         none
+    5       Keon Coleman  WR  BUF      14.28         8.0    7.700000 market   False     False             4      False       0.21      False         none
+    4        Zay Flowers  WR  BAL       9.66        15.9   25.799999 market   False     False             2      False        NaN       True Questionable
+    5   Justin Jefferson  WR  MIN      11.13        17.2   18.799999 market   False     False             3       True        NaN       True Questionable
+    4     Jeremiyah Love  RB  ARI      10.64        16.6    6.500000  model    True     False             3      False       0.22      False         none
+    4       Alvin Kamara  RB   NO       7.02        12.8   22.799999 market   False     False             2      False        NaN      False         none
+    5 Jaxon Smith-Njigba  WR  SEA      26.51        20.9   22.799999 market   False     False             4      False       0.07      False         none
+    4       Isaiah Davis  RB  NYJ       1.03         6.5    0.000000  model   False     False             0      False        NaN      False         none
+    5        CeeDee Lamb  WR  DAL      23.93        18.5    2.900000 market   False     False             4      False       0.07      False         none
+    4 Jaxon Smith-Njigba  WR  SEA      25.71        20.4   12.600000 market   False     False             3      False       0.08      False         none
+   11       Jordyn Tyson  WR   NO       6.90        12.2    2.000000  model    True     False             2      False        NaN      False Questionable
+   11        Zay Flowers  WR  BAL      11.20        16.0   16.400000 market   False     False             9      False       0.21      False         none
+    4     Jordan Addison  WR  MIN       9.49        14.2    9.100000  model   False     False             3      False       0.12       True         none
+    9   Justin Jefferson  WR  MIN      12.90        17.6    8.800000  model   False     False             6      False       0.19       True         none
+    9     Jadarian Price  RB  SEA       6.70        11.4   11.800000 market    True     False             4      False       0.11       True         none
+   10   Konata Mumpfield  WR   LA       2.50         7.2   11.100000 market   False     False             9      False       0.01      False         none
+    5      Davante Adams  WR   LA      18.99        14.3   22.100000  model   False     False             4      False       0.28      False         none
+    7   Andrew Armstrong  WR   KC       7.46         2.8    1.300000 market   False      True             1      False        NaN      False         none
+    5   Christian Watson  WR   GB      17.55        12.9   32.299999  model   False     False             4      False      -0.14      False         none
+    3      Derrick Henry  RB  BAL      22.34        17.7   21.900000  model   False     False             2      False        NaN      False         none
+    4       Malik Nabers  WR  NYG       8.54        13.1   23.200001 market   False     False             3      False       0.15      False         none
+    7   Justin Jefferson  WR  MIN      11.85        16.4    8.400000  model   False     False             4      False       0.21      False         none
+    3   Dontayvion Wicks  WR  PHI      13.72         9.2    5.200000 market   False      True             2      False        NaN      False         none
+
+===== zeroed START rows
+ week             Player Pos Team      Injury Status  model_pts  market_pts  actual_pts
+    5      Ja'Marr Chase  WR  CIN                Out        0.0        18.0   19.700001
+    5     Terry McLaurin  WR  WAS                Out        0.0         9.8   12.200000
+    5       Tyson Bagent  QB  CHI                           0.0        15.4    1.180000
+    7      Dylan Sampson  RB  CLE Questionable (69%)        0.0         4.8   10.700000
+    8     Matthew Golden  WR   GB                Out        0.0        13.5   20.900000
+   10       Kirk Cousins  QB  MIN                           0.0        13.4   15.380000
+   10    Jacoby Brissett  QB  BAL                           0.0        14.0   11.800000
+   11   Fernando Mendoza  QB   LV                           0.0        10.7   22.879999
+   11    Jacoby Brissett  QB  BAL                           0.0        15.0   13.740000
+   12       Kirk Cousins  QB  MIN                           0.0        15.9    9.240000
+   12 Anthony Richardson  QB  IND                           0.0        12.4   17.420000
+   12    Jacoby Brissett  QB  BAL                           0.0        14.3   14.440000
+   12   Fernando Mendoza  QB   LV                           0.0        11.7   11.960000
+   12     Deshaun Watson  QB  CLE                           0.0        15.8   17.400000

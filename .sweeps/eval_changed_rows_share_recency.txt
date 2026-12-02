@@ -1,0 +1,61 @@
+.sweeps\harness_boards\audit_share_partial_2022-2025_wk3-17.parquet [variant:recency]: 9,094 player-weeks the variant moved by more than 0.05 pts (754 players)
+
+every: n = 9,094
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+9094.000 6.966 6.961   6.784      5.908     5.903 -0.006 -0.011 -0.001
+                     n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                      
+RB  lowered   1650.000 7.391 7.241   6.659      5.731     5.717 -0.014 -0.027 0.002
+    raised    1560.000 7.639 7.784   7.908      6.221     6.217 -0.003 -0.015 0.008
+TE  lowered    903.000 5.370 5.228   5.301      4.835     4.828 -0.007 -0.024 0.007
+    raised     900.000 5.370 5.491   5.695      5.307     5.300 -0.007 -0.016 0.002
+WR  lowered   2031.000 7.042 6.917   6.541      6.094     6.088 -0.006 -0.016 0.005
+    raised    2050.000 7.437 7.562   7.403      6.287     6.287 -0.000 -0.008 0.007
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered   1650.000         7.308        7.126           6.610      0.698     0.516
+raised    1560.000         7.468        7.655           7.758     -0.290    -0.103
+
+played: n = 7,978
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+7978.000 7.550 7.548   7.733      6.113     6.110 -0.003 -0.008 0.002
+                     n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                       
+RB  lowered   1345.000 8.390 8.245   8.169      5.976     5.982  0.007 -0.008  0.023
+    raised    1350.000 8.440 8.579   9.138      6.508     6.490 -0.018 -0.029 -0.008
+TE  lowered    833.000 5.541 5.403   5.746      4.851     4.860  0.008 -0.003  0.019
+    raised     843.000 5.619 5.741   6.080      5.423     5.414 -0.010 -0.019 -0.001
+WR  lowered   1752.000 7.704 7.581   7.582      6.365     6.368  0.003 -0.009  0.016
+    raised    1855.000 7.925 8.046   8.181      6.465     6.459 -0.006 -0.013  0.002
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered   1345.000         8.302        8.124           8.109      0.194     0.016
+raised    1350.000         8.242        8.420           8.964     -0.722    -0.544
+
+largest moves:
+ year  week              player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2023    15         Aaron Jones  RB   GB 10.38  6.66   10.90    True      8.48     4.56       13.00
+ 2022    16       Melvin Gordon  RB   KC  7.27 10.54    0.00   False      4.75     7.78        0.00
+ 2022     8       Darren Waller  TE   LV  9.56  6.35    0.00   False       NaN      NaN        0.00
+ 2023    13       De'Von Achane  RB  MIA 10.80  7.72   25.30    True      3.40     1.43       17.00
+ 2023    11     Dare Ogunbowale  RB  HOU  2.00  4.97    0.00    True      1.48     6.45        0.00
+ 2022     8        Travis Homer  RB  SEA  4.62  1.73    4.10    True      3.12     0.71        2.00
+ 2022    11       Ronnie Rivers  RB   LA  2.72  5.28    0.00   False      2.01     5.13        0.00
+ 2024     8          Puka Nacua  WR   LA  2.55  0.00   18.10    True       NaN      NaN        2.00
+ 2024     5         Tutu Atwell  WR   LA  8.61 10.95   12.50    True       NaN      NaN        1.00
+ 2025     6 Lil'Jordan Humphrey  WR  DEN  3.08  0.80    9.50    True       NaN      NaN        0.00
+ 2025     5 Lil'Jordan Humphrey  WR  DEN  0.68  2.84    0.00   False       NaN      NaN        0.00
+ 2022    12       Joshua Kelley  RB  LAC  4.08  1.94    4.00    True      3.25     0.87        2.00
+ 2023    11    Devin Singletary  RB  HOU 13.52 11.62   19.80    True     21.13    16.19       22.00
+ 2024     5       Tyler Johnson  WR   LA  8.34  6.46    0.00    True       NaN      NaN        0.00
+ 2022     8          Tony Jones  RB  SEA  1.31  3.12    0.00   False      2.07     6.09        0.00
+ 2024    16    Terrell Jennings  RB   NE  2.40  0.64    0.00   False      4.04     1.14        0.00
+ 2022     9          Tony Jones  RB  SEA  1.23  2.96    0.00   False      1.75     5.11        0.00
+ 2025    12      Jonathan Mingo  WR  DAL  0.20  1.76    0.00    True       NaN      NaN        0.00
+ 2022     6     Phillip Lindsay  RB  IND  4.82  3.28    6.20    True      6.38     4.55        3.00
+ 2022     6      Darius Slayton  WR  NYG  1.52  0.00    2.80    True       NaN      NaN        0.00
+ 2023    13         Jeff Wilson  RB  MIA  5.62  7.12    1.10    True      3.45     5.09        4.00
+ 2025    10         Zamir White  RB   LV  1.26  2.75    0.00   False      1.75     5.03        0.00
+ 2024     6      Isaiah Hodgins  WR  NYG  4.04  2.60    1.50    True       NaN      NaN        0.00
+ 2023    13     Jerick McKinnon  RB   KC  6.16  4.75    0.00   False      1.71     1.13        0.00
+ 2023    17          Tony Jones  RB  ARI  3.32  1.91    0.00   False      2.05     0.72        0.00

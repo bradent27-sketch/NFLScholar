@@ -1,0 +1,106 @@
+2026 prop record: data/prop_probability.py's P(over) on the pre-kickoff boards against the priced posted lines (Pinnacle, then DraftKings), weeks [np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7)], 5,363 line-results
+
+1. BRIER (lower is better; 0.25 = a coin flip) and the best shrink toward 1/2 (1 = trust the model as is)
+  timing                  stat    n  over_rate  model_mean_p  brier_model  brier_book  best_shrink
+at board                   ALL 2679      0.487         0.469        0.255       0.248        0.320
+at close                   ALL 2684      0.487         0.468        0.255       0.248        0.340
+at board      passing_attempts  139      0.525         0.457        0.275       0.248        0.000
+at board passing_interceptions  136      0.507         0.488        0.245       0.243        1.200
+at board           passing_tds  139      0.504         0.487        0.236       0.235        1.040
+at board         passing_yards  139      0.576         0.493        0.266       0.251        0.000
+at board       receiving_yards  766      0.491         0.477        0.253       0.250        0.360
+at board            receptions  778      0.478         0.461        0.253       0.247        0.420
+at board      rushing_attempts  233      0.485         0.454        0.265       0.249        0.140
+at board         rushing_yards  349      0.436         0.457        0.253       0.251        0.400
+at close      passing_attempts  139      0.525         0.457        0.275       0.248        0.000
+at close passing_interceptions  136      0.507         0.488        0.245       0.243        1.200
+at close           passing_tds  139      0.504         0.487        0.236       0.235        1.040
+at close         passing_yards  139      0.576         0.493        0.266       0.251        0.000
+at close       receiving_yards  769      0.492         0.477        0.253       0.250        0.360
+at close            receptions  780      0.478         0.461        0.253       0.247        0.420
+at close      rushing_attempts  233      0.485         0.453        0.265       0.248        0.160
+at close         rushing_yards  349      0.436         0.457        0.253       0.251        0.400
+
+2. CALIBRATION, all stats: the model's P(over) in bands against the hit rate
+  timing  P(over) band    n  model_p  book_p  hit_rate
+at board (-0.001, 0.2]   37    0.121   0.483     0.514
+at board   (0.2, 0.35]  295    0.297   0.477     0.420
+at board  (0.35, 0.45]  731    0.402   0.483     0.457
+at board  (0.45, 0.55] 1076    0.496   0.498     0.509
+at board  (0.55, 0.65]  406    0.591   0.514     0.488
+at board   (0.65, 0.8]  129    0.704   0.548     0.612
+at board    (0.8, 1.0]    5    0.859   0.542     0.600
+at close (-0.001, 0.2]   38    0.122   0.483     0.526
+at close   (0.2, 0.35]  294    0.297   0.477     0.415
+at close  (0.35, 0.45]  734    0.402   0.483     0.458
+at close  (0.45, 0.55] 1080    0.496   0.497     0.509
+at close  (0.55, 0.65]  404    0.591   0.514     0.490
+at close   (0.65, 0.8]  129    0.704   0.548     0.612
+at close    (0.8, 1.0]    5    0.859   0.542     0.600
+
+3. BETTING THE MODEL'S SIDE where its P(over) differs from the book's de-vigged price by at least edge_min (a -110 bet needs 52.4%)
+  timing                  stat  edge_min  bets  overs   hit  CI low  CI high  roi_-110  roi_fair
+at board                   ALL     0.030  2033    769 0.526   0.505    0.548     0.005     0.064
+at board                   ALL     0.050  1606    574 0.523   0.499    0.547    -0.001     0.056
+at board                   ALL     0.080  1127    362 0.524   0.495    0.553     0.001     0.062
+at board                   ALL     0.120   633    180 0.531   0.492    0.569     0.013     0.081
+at close                   ALL     0.030  2033    768 0.527   0.505    0.548     0.006     0.065
+at close                   ALL     0.050  1607    574 0.523   0.499    0.548    -0.001     0.056
+at close                   ALL     0.080  1126    362 0.524   0.495    0.553     0.000     0.061
+at close                   ALL     0.120   635    180 0.531   0.492    0.569     0.013     0.079
+at board      passing_attempts     0.030   105     29 0.410   0.320    0.505    -0.218    -0.185
+at board      passing_attempts     0.050    88     21 0.375   0.281    0.479    -0.284    -0.255
+at board      passing_attempts     0.080    65     16 0.385   0.276    0.506    -0.266    -0.231
+at board      passing_attempts     0.120    35      8 0.371   0.232    0.537    -0.291    -0.264
+at board passing_interceptions     0.030    76     29 0.487   0.378    0.597    -0.071     0.073
+at board passing_interceptions     0.050    41     15 0.463   0.321    0.613    -0.115     0.045
+at board           passing_tds     0.030    94     50 0.521   0.421    0.619    -0.005     0.075
+at board           passing_tds     0.050    66     36 0.500   0.383    0.617    -0.045     0.009
+at board           passing_tds     0.080    38     22 0.526   0.373    0.675     0.005     0.098
+at board         passing_yards     0.030    94     39 0.372   0.281    0.473    -0.289    -0.249
+at board         passing_yards     0.050    54     27 0.370   0.254    0.504    -0.293    -0.249
+at board         passing_yards     0.080    30     14 0.467   0.302    0.639    -0.109    -0.068
+at board       receiving_yards     0.030   591    230 0.553   0.513    0.593     0.056     0.112
+at board       receiving_yards     0.050   467    177 0.552   0.507    0.597     0.055     0.111
+at board       receiving_yards     0.080   340    112 0.532   0.479    0.585     0.016     0.073
+at board       receiving_yards     0.120   185     54 0.541   0.469    0.611     0.032     0.091
+at board            receptions     0.030   626    238 0.542   0.502    0.580     0.034     0.096
+at board            receptions     0.050   520    181 0.540   0.497    0.583     0.032     0.093
+at board            receptions     0.080   377    123 0.541   0.491    0.591     0.033     0.101
+at board            receptions     0.120   222     73 0.532   0.466    0.596     0.015     0.090
+at board      rushing_attempts     0.030   184     65 0.495   0.423    0.566    -0.056    -0.001
+at board      rushing_attempts     0.050   149     51 0.517   0.437    0.596    -0.013     0.041
+at board      rushing_attempts     0.080   109     31 0.505   0.412    0.597    -0.037     0.017
+at board      rushing_attempts     0.120    74     17 0.514   0.402    0.624    -0.020     0.048
+at board         rushing_yards     0.030   263     89 0.567   0.506    0.625     0.082     0.133
+at board         rushing_yards     0.050   221     66 0.538   0.473    0.603     0.028     0.077
+at board         rushing_yards     0.080   155     41 0.561   0.483    0.637     0.072     0.124
+at board         rushing_yards     0.120   101     20 0.564   0.467    0.657     0.077     0.129
+at close      passing_attempts     0.030   105     29 0.410   0.320    0.505    -0.218    -0.185
+at close      passing_attempts     0.050    88     21 0.375   0.281    0.479    -0.284    -0.255
+at close      passing_attempts     0.080    65     16 0.385   0.276    0.506    -0.266    -0.231
+at close      passing_attempts     0.120    35      8 0.371   0.232    0.537    -0.291    -0.264
+at close passing_interceptions     0.030    76     29 0.487   0.378    0.597    -0.071     0.072
+at close passing_interceptions     0.050    41     15 0.463   0.321    0.613    -0.115     0.044
+at close           passing_tds     0.030    94     50 0.521   0.421    0.619    -0.005     0.075
+at close           passing_tds     0.050    67     37 0.493   0.377    0.609    -0.060    -0.006
+at close           passing_tds     0.080    38     22 0.526   0.373    0.675     0.005     0.098
+at close         passing_yards     0.030    94     39 0.372   0.281    0.473    -0.289    -0.249
+at close         passing_yards     0.050    54     27 0.370   0.254    0.504    -0.293    -0.249
+at close         passing_yards     0.080    30     14 0.467   0.302    0.639    -0.109    -0.068
+at close       receiving_yards     0.030   593    230 0.553   0.513    0.593     0.056     0.112
+at close       receiving_yards     0.050   467    176 0.550   0.505    0.595     0.051     0.107
+at close       receiving_yards     0.080   340    112 0.529   0.476    0.582     0.011     0.068
+at close       receiving_yards     0.120   188     55 0.543   0.471    0.612     0.036     0.096
+at close            receptions     0.030   625    237 0.544   0.505    0.583     0.039     0.099
+at close            receptions     0.050   519    181 0.543   0.500    0.586     0.037     0.097
+at close            receptions     0.080   375    123 0.541   0.491    0.591     0.033     0.099
+at close            receptions     0.120   220     72 0.527   0.461    0.592     0.007     0.077
+at close      rushing_attempts     0.030   184     65 0.495   0.423    0.566    -0.056    -0.004
+at close      rushing_attempts     0.050   150     51 0.520   0.441    0.598    -0.007     0.047
+at close      rushing_attempts     0.080   110     31 0.509   0.417    0.601    -0.028     0.025
+at close      rushing_attempts     0.120    75     17 0.520   0.409    0.629    -0.007     0.059
+at close         rushing_yards     0.030   262     89 0.565   0.504    0.624     0.078     0.130
+at close         rushing_yards     0.050   221     66 0.538   0.473    0.603     0.028     0.078
+at close         rushing_yards     0.080   155     41 0.561   0.483    0.637     0.072     0.125
+at close         rushing_yards     0.120   101     20 0.564   0.467    0.657     0.077     0.129

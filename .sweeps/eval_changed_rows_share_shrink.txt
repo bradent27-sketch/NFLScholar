@@ -1,0 +1,61 @@
+.sweeps\harness_boards\audit_share_partial_2022-2025_wk3-17.parquet [variant:shrink]: 9,379 player-weeks the variant moved by more than 0.05 pts (717 players)
+
+every: n = 9,379
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+9379.000 6.944 6.959   6.778      5.925     5.927  0.001 -0.004 0.007
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                        
+RB  lowered   1224.000 10.321 10.184  10.163      7.038     7.033 -0.005 -0.018 0.010
+    raised    1159.000  4.843  5.029   4.617      5.067     5.069  0.002 -0.024 0.027
+TE  lowered   1198.000  6.662  6.521   6.894      5.694     5.699  0.005 -0.004 0.014
+    raised     925.000  4.005  4.184   4.171      4.771     4.771  0.000 -0.019 0.022
+WR  lowered   2671.000  9.080  8.954   8.766      6.757     6.752 -0.005 -0.011 0.002
+    raised    2202.000  4.971  5.164   4.654      5.091     5.105  0.014  0.002 0.027
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered   1224.000        10.116        9.967           9.786      0.330     0.181
+raised    1159.000         4.661        4.846           4.785     -0.124     0.061
+
+played: n = 8,296
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+8296.000 7.518 7.521   7.662      6.138     6.135 -0.003 -0.008 0.001
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+RB  lowered   1118.000 10.921 10.795  11.126      7.181     7.184  0.003 -0.010  0.020
+    raised     887.000  5.770  5.940   6.032      5.492     5.462 -0.031 -0.057 -0.006
+TE  lowered   1161.000  6.746  6.604   7.113      5.718     5.726  0.008 -0.002  0.017
+    raised     830.000  4.175  4.347   4.648      4.868     4.848 -0.021 -0.036 -0.005
+WR  lowered   2476.000  9.519  9.396   9.456      6.883     6.884  0.001 -0.006  0.008
+    raised    1824.000  5.578  5.767   5.618      5.401     5.398 -0.003 -0.016  0.009
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered   1118.000        10.673       10.539          10.714     -0.040    -0.175
+raised     887.000         5.564        5.730           6.253     -0.688    -0.523
+
+largest moves:
+ year  week              player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2022     3        Cole Beasley  WR  BUF  0.00  7.42    4.20    True       NaN      NaN        0.00
+ 2022    17       Damien Harris  RB   NE  4.10  8.01    7.90    True      2.33     6.92        9.00
+ 2022    16       Damien Harris  RB   NE  4.26  8.07    0.00   False      2.55     7.18        0.00
+ 2022     3         Julio Jones  WR   TB  6.81 10.33    0.00   False       NaN      NaN        0.00
+ 2022     9       Darren Waller  TE   LV  6.43  9.89    0.00   False       NaN      NaN        0.00
+ 2022    15       Damien Harris  RB   NE  5.34  8.76    0.00   False      3.93     8.41        0.00
+ 2024    10      Dallas Goedert  TE  PHI  5.94  9.31   10.50    True       NaN      NaN        0.00
+ 2023     4   Wan'Dale Robinson  WR  NYG  3.34  0.10    9.70    True       NaN      NaN        1.00
+ 2022    15         J.J. Taylor  RB   NE  3.94  0.75    0.00   False      5.98     1.22        0.00
+ 2024     4      Brian Robinson  RB  WAS 17.50 14.44   20.30    True     19.91    16.92       21.00
+ 2022    12         Marlon Mack  RB  DEN  0.00  3.06    2.20    True      0.00     2.50        2.00
+ 2022    16         J.J. Taylor  RB   NE  3.39  0.53    0.00   False      5.11     0.97        0.00
+ 2022    17         J.J. Taylor  RB   NE  3.50  0.64    0.00   False      5.20     0.98        0.00
+ 2023    13       De'Von Achane  RB  MIA 10.80  8.05   25.30    True      3.40     1.54       17.00
+ 2022    12       Devine Ozigbo  RB  DEN  7.20  4.49    1.30    True      5.94     3.67        0.00
+ 2024     9          Puka Nacua  WR   LA  7.49 10.15    2.10    True       NaN      NaN        0.00
+ 2024     4 Chris Rodriguez Jr.  RB  WAS  1.63  4.27    0.00   False      1.80     3.39        0.00
+ 2022    16        Hayden Hurst  TE  CIN  4.68  7.20    0.00   False       NaN      NaN        0.00
+ 2025     6 Lil'Jordan Humphrey  WR  DEN  3.08  0.68    9.50    True       NaN      NaN        0.00
+ 2022     9   Raheem Blackshear  RB  CAR  0.04  2.35   15.30    True      2.11     5.41        5.00
+ 2025     5      Michael Carter  RB  ARI  6.74  9.01   18.30    True      6.10    10.41       18.00
+ 2025     5     Emari Demercado  RB  ARI 10.11  7.86    6.10    True     10.31     7.41        3.00
+ 2022    16    Marquez Callaway  WR   NO  3.71  5.87    0.00    True       NaN      NaN        0.00
+ 2025     6      Ameer Abdullah  RB  IND  1.63  3.72    2.60    True      0.69     1.76        1.00
+ 2024     4    Jeremy McNichols  RB  WAS  0.00  1.98   20.40    True      0.32     1.68        8.00

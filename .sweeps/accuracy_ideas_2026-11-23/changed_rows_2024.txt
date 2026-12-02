@@ -1,0 +1,61 @@
+C:/Users/Admin/AppData/Local/Temp/claude/5bc68b0280ae56c3/a60a57d7-c183-4e2f-a534-1f6eca92f034/scratchpad/pst_2024.parquet [variant:pst]: 2,075 player-weeks the variant moved by more than 0.05 pts (320 players)
+
+every: n = 2,075
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+2075.000 8.630 8.648   8.540      6.276     6.255 -0.021 -0.034 -0.007
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                        
+RB  lowered   265.000  9.469  9.271   7.894      5.999     5.941 -0.058 -0.088 -0.029
+    raised    304.000 11.188 11.415  11.069      6.397     6.404  0.007 -0.024  0.042
+TE  lowered   282.000  6.139  5.914   5.896      5.768     5.757 -0.011 -0.043  0.019
+    raised    236.000  7.341  7.553   7.987      5.330     5.317 -0.012 -0.041  0.016
+WR  lowered   432.000  7.351  7.103   7.005      6.059     6.025 -0.034 -0.067 -0.001
+    raised    556.000  9.634  9.890  10.233      7.071     7.053 -0.018 -0.048  0.015
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered   265.000         9.167        9.167           8.136      1.032     1.032
+raised    304.000        10.797       10.797          10.974     -0.177    -0.177
+
+played: n = 2,037
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+2037.000 8.671 8.692   8.699      6.254     6.234 -0.019 -0.034 -0.006
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                        
+RB  lowered   255.000  9.472  9.275   8.204      5.784     5.736 -0.049 -0.079 -0.018
+    raised    302.000 11.237 11.462  11.142      6.411     6.416  0.005 -0.027  0.036
+TE  lowered   278.000  6.137  5.911   5.981      5.741     5.733 -0.008 -0.040  0.021
+    raised    235.000  7.359  7.572   8.021      5.337     5.325 -0.012 -0.040  0.019
+WR  lowered   420.000  7.445  7.198   7.205      6.094     6.066 -0.028 -0.061  0.005
+    raised    547.000  9.675  9.932  10.401      7.060     7.039 -0.022 -0.053  0.009
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered   255.000         9.134        9.134           8.455      0.679     0.679
+raised    302.000        10.848       10.848          11.046     -0.199    -0.199
+
+largest moves:
+ year  week                   player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2024    10             Drake London  WR  ATL 11.60  9.80   17.70    True       NaN      NaN        0.00
+ 2024     8              Tutu Atwell  WR   LA 10.30 11.80    2.80    True       NaN      NaN        0.00
+ 2024     8         Deebo Samuel Sr.  WR   SF 11.10  9.70   12.60    True       NaN      NaN        4.00
+ 2024     9           Cedric Tillman  WR  CLE  6.00  7.40   19.50    True       NaN      NaN        0.00
+ 2024     9              Tutu Atwell  WR   LA  8.20  6.80    2.60    True       NaN      NaN        0.00
+ 2024    11              Chase Brown  RB  CIN 15.30 16.60   19.30    True     15.36    15.36       22.00
+ 2024     8          DeMario Douglas  WR   NE  7.80  6.50    3.20    True       NaN      NaN        0.00
+ 2024    12              Tutu Atwell  WR   LA  5.90  4.70    6.00    True       NaN      NaN        0.00
+ 2024     8              Simi Fehoko  WR  LAC  5.10  6.30    0.00    True       NaN      NaN        0.00
+ 2024    16          Jamison Crowder  WR  WAS  3.20  4.40   15.50    True       NaN      NaN        0.00
+ 2024     4 Marquez Valdes-Scantling  WR  BUF  5.60  4.40    0.00    True       NaN      NaN        0.00
+ 2024    11         John Metchie III  WR  HOU  4.60  5.70    6.30    True       NaN      NaN        0.00
+ 2024    14    Nick Westbrook-Ikhine  WR  TEN  8.90 10.00    2.90    True       NaN      NaN        0.00
+ 2024     8            Tyler Johnson  WR   LA  7.00  8.10    1.60    True       NaN      NaN        0.00
+ 2024    11            Tanner Hudson  TE  CIN  4.70  5.80    3.30    True       NaN      NaN        0.00
+ 2024    10              Tutu Atwell  WR   LA  8.10  7.00    1.60    True       NaN      NaN        0.00
+ 2024    11           Cedric Tillman  WR  CLE  7.60  8.70    7.70    True       NaN      NaN        0.00
+ 2024    10            De'Von Achane  RB  MIA 17.50 18.50   10.20    True     11.66    11.66       12.00
+ 2024    10    Nick Westbrook-Ikhine  WR  TEN  6.00  7.00    6.10    True       NaN      NaN        0.00
+ 2024    10               A.J. Brown  WR  PHI 15.20 14.20   15.90    True       NaN      NaN        0.00
+ 2024    11               Puka Nacua  WR   LA 13.10 14.10   25.30    True       NaN      NaN        0.00
+ 2024    11    Nick Westbrook-Ikhine  WR  TEN  6.90  7.90   19.70    True       NaN      NaN        0.00
+ 2024    12           Jauan Jennings  WR   SF 10.90 11.90    9.00    True       NaN      NaN        0.00
+ 2024    11              Tutu Atwell  WR   LA  6.60  5.60    3.10    True       NaN      NaN        0.00
+ 2024    13           Darnell Mooney  WR  ATL 11.50 10.50    5.00    True       NaN      NaN        0.00

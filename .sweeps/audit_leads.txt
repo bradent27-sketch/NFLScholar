@@ -1,0 +1,261 @@
+START pool, played: 10,072 rows 2021-2025 weeks 3-17. resid = actual - board (points); r_<stat> = actual - projected stat. "same sign" = seasons (of 5) whose mean has the majority sign.
+
+A. Implied team total. Held-out gain of one linear term (with the board number), by position:
+   f_implied    QB: points line refit +0.0168; this term alone -0.0475 (4/5 seasons better)
+   f_implied    RB: points line refit +0.0040; this term alone -0.0054 (3/5 seasons better)
+   f_implied    WR: points line refit +0.0106; this term alone -0.0004 (3/5 seasons better)
+   f_implied    TE: points line refit -0.0229; this term alone +0.0009 (3/5 seasons better)
+   implied_dev  QB: points line refit +0.0168; this term alone -0.0388 (4/5 seasons better)
+   implied_dev  RB: points line refit +0.0040; this term alone -0.0068 (3/5 seasons better)
+   implied_dev  WR: points line refit +0.0106; this term alone -0.0042 (3/5 seasons better)
+   implied_dev  TE: points line refit -0.0229; this term alone -0.0008 (2/5 seasons better)
+   f_spread     QB: points line refit +0.0168; this term alone -0.0321 (4/5 seasons better)
+   f_spread     RB: points line refit +0.0040; this term alone -0.0076 (5/5 seasons better)
+   f_spread     WR: points line refit +0.0106; this term alone +0.0001 (3/5 seasons better)
+   f_spread     TE: points line refit -0.0229; this term alone -0.0013 (3/5 seasons better)
+
+   by implied total (level):
+pos  bin    lo    hi   n  resid  resid same sign
+ QB    0 13.25 20.25 346 -1.564                5
+ QB    1 20.25 22.25 345 -0.670                4
+ QB    2 22.25 24.25 345 -0.206                4
+ QB    3 24.25 26.25 345  0.338                4
+ QB    4 26.25 34.00 345  1.198                4
+ RB    0 10.50 19.00 578 -0.421                4
+ RB    1 19.00 21.25 577 -0.370                4
+ RB    2 21.25 23.50 577  0.097                3
+ RB    3 23.50 25.75 577  0.456                4
+ RB    4 25.75 34.00 577  0.673                5
+ TE    0 12.00 19.50 292  0.645                3
+ TE    1 19.50 22.00 291  0.201                3
+ TE    2 22.00 24.00 291  0.470                3
+ TE    3 24.00 26.25 291 -0.027                3
+ TE    4 26.25 34.00 292  1.438                5
+ WR    0 10.50 19.50 801 -0.612                4
+ WR    1 19.50 21.75 800  0.503                3
+ WR    2 21.75 23.75 801 -0.199                4
+ WR    3 23.75 26.00 800  0.212                4
+ WR    4 26.00 34.00 801  0.406                3
+
+   by implied total vs the team's own to-date average (environment, team quality removed):
+pos  bin      lo     hi   n  resid  resid same sign
+ QB    0  -7.861 -2.143 322 -1.114                4
+ QB    1  -2.139 -0.500 321 -0.655                3
+ QB    2  -0.500  0.950 321 -0.518                4
+ QB    3   0.955  2.325 321  0.265                3
+ QB    4   2.333  8.850 322  1.204                4
+ RB    0 -13.596 -2.475 539 -0.572                4
+ RB    1  -2.438 -0.861 538  0.287                4
+ RB    2  -0.861  0.750 538  0.250                3
+ RB    3   0.750  2.208 538  0.141                4
+ RB    4   2.208  9.062 538  0.619                3
+ TE    0 -13.596 -2.350 272  0.834                4
+ TE    1  -2.344 -0.775 272 -0.460                4
+ TE    2  -0.750  0.812 271  0.402                3
+ TE    3   0.812  2.208 272  0.845                4
+ TE    4   2.208  9.062 272  1.034                5
+ WR    0 -13.596 -2.375 747 -0.588                4
+ WR    1  -2.375 -0.750 747  0.177                3
+ WR    2  -0.750  0.788 747 -0.121                3
+ WR    3   0.788  2.214 747  0.436                3
+ WR    4   2.214  9.062 747  0.202                3
+
+   QB stats by implied_dev:
+pos  bin     lo     hi   n  r_passing_tds  r_passing_tds same sign  r_passing_yards  r_passing_yards same sign  r_rushing_yards  r_rushing_yards same sign
+ QB    0 -7.861 -2.143 322         -0.153                        5           -7.196                          3           -2.049                          5
+ QB    1 -2.139 -0.500 321         -0.077                        3          -10.425                          5           -2.162                          5
+ QB    2 -0.500  0.950 321         -0.016                        3          -11.934                          5           -0.298                          3
+ QB    3  0.955  2.325 321         -0.050                        3            2.629                          3           -0.503                          3
+ QB    4  2.333  8.850 322          0.125                        3           -4.734                          3            0.611                          3
+
+   RB stats by implied_dev:
+pos  bin      lo     hi   n  r_rushing_tds  r_rushing_tds same sign  r_rushing_yards  r_rushing_yards same sign  r_rushing_attempts  r_rushing_attempts same sign  r_targets  r_targets same sign  r_receiving_yards  r_receiving_yards same sign
+ RB    0 -13.596 -2.475 539         -0.037                        4            2.203                          4               0.460                             4     -0.073                    3             -0.845                            3
+ RB    1  -2.438 -0.861 538          0.020                        4            3.099                          5               0.491                             5      0.048                    3              0.075                            3
+ RB    2  -0.861  0.750 538          0.024                        3            0.727                          3              -0.020                             3     -0.022                    3              0.099                            3
+ RB    3   0.750  2.208 538         -0.013                        3            0.437                          3               0.046                             4      0.162                    4             -0.012                            3
+ RB    4   2.208  9.062 538         -0.004                        3            3.420                          5               0.044                             3      0.029                    3             -0.197                            3
+
+   WR stats by implied_dev:
+pos  bin      lo     hi   n  r_receiving_tds  r_receiving_tds same sign  r_receiving_yards  r_receiving_yards same sign  r_receptions  r_receptions same sign  r_targets  r_targets same sign
+ WR    0 -13.596 -2.375 747           -0.059                          5              1.893                            4         0.067                       3      0.337                    5
+ WR    1  -2.375 -0.750 747            0.001                          4              3.581                            5         0.150                       4      0.222                    3
+ WR    2  -0.750  0.788 747           -0.027                          3              3.696                            4         0.041                       3      0.228                    3
+ WR    3   0.788  2.214 747           -0.006                          3              4.118                            4         0.282                       5      0.591                    5
+ WR    4   2.214  9.062 747            0.001                          3              3.176                            4         0.102                       3      0.222                    4
+
+   TE stats by implied_dev:
+pos  bin      lo     hi   n  r_receiving_tds  r_receiving_tds same sign  r_receiving_yards  r_receiving_yards same sign  r_receptions  r_receptions same sign  r_targets  r_targets same sign
+ TE    0 -13.596 -2.350 272            0.030                          3              6.702                            5         0.519                       5      0.731                    5
+ TE    1  -2.344 -0.775 272           -0.085                          5              3.227                            5         0.178                       4      0.503                    5
+ TE    2  -0.750  0.812 271            0.042                          4              2.490                            3         0.230                       3      0.431                    4
+ TE    3   0.812  2.208 272            0.043                          3              6.328                            5         0.424                       5      0.586                    5
+ TE    4   2.208  9.062 272            0.041                          3              6.782                            5         0.552                       5      0.717                    5
+
+B. Experience by part of the season:
+pos exp_group    phase    n  resid  resid same sign
+ QB    rookie   wk 3-6   27  1.816                3
+ QB    rookie  wk 7-11   50 -0.718                4
+ QB    rookie wk 12-17   68  0.220                3
+ QB   unknown   wk 3-6   20  1.487                3
+ QB   unknown  wk 7-11   23  0.050                3
+ QB   unknown wk 12-17   19  1.596                2
+ QB    year 2   wk 3-6   49  1.525                3
+ QB    year 2  wk 7-11   71  0.610                3
+ QB    year 2 wk 12-17   83  0.038                3
+ QB   year 3+   wk 3-6  373 -0.501                4
+ QB   year 3+  wk 7-11  428 -0.366                3
+ QB   year 3+ wk 12-17  515 -0.350                3
+ RB    rookie   wk 3-6   60  1.947                3
+ RB    rookie  wk 7-11   92  1.266                5
+ RB    rookie wk 12-17  125  1.864                5
+ RB   unknown   wk 3-6    9  8.706                1
+ RB   unknown  wk 7-11   12  0.996                2
+ RB   unknown wk 12-17   21  3.154                2
+ RB    year 2   wk 3-6  111 -0.137                3
+ RB    year 2  wk 7-11  127  0.746                4
+ RB    year 2 wk 12-17  159  0.805                3
+ RB   year 3+   wk 3-6  590 -0.266                4
+ RB   year 3+  wk 7-11  747 -0.303                5
+ RB   year 3+ wk 12-17  833 -0.236                4
+ TE    rookie   wk 3-6   19  2.928                5
+ TE    rookie  wk 7-11   44  1.698                5
+ TE    rookie wk 12-17   63  0.357                3
+ TE   unknown wk 12-17    1  9.710                1
+ TE    year 2   wk 3-6   27 -0.307                4
+ TE    year 2  wk 7-11   45  1.222                3
+ TE    year 2 wk 12-17   67  0.653                3
+ TE   year 3+   wk 3-6  339  0.760                5
+ TE   year 3+  wk 7-11  401  0.225                3
+ TE   year 3+ wk 12-17  451  0.432                4
+ WR    rookie   wk 3-6   85  1.448                4
+ WR    rookie  wk 7-11  143  1.398                4
+ WR    rookie wk 12-17  174  2.208                5
+ WR   unknown   wk 3-6    6 -4.667                2
+ WR   unknown  wk 7-11    5 -8.254                2
+ WR   unknown wk 12-17    6  3.338                1
+ WR    year 2   wk 3-6  143 -0.980                5
+ WR    year 2  wk 7-11  191 -0.403                4
+ WR    year 2 wk 12-17  230 -0.351                3
+ WR   year 3+   wk 3-6  836  0.309                3
+ WR   year 3+  wk 7-11  986 -0.454                5
+ WR   year 3+ wk 12-17 1198  0.065                3
+
+   RB stats by experience:
+exp_group    n  r_rushing_tds  r_rushing_tds same sign  r_rushing_yards  r_rushing_yards same sign  r_rushing_attempts  r_rushing_attempts same sign  r_targets  r_targets same sign  r_receiving_yards  r_receiving_yards same sign
+   rookie  277          0.102                        5            7.938                          5               1.744                             5      0.304                    5              1.403                            4
+  unknown   42         -0.017                        2           24.691                          2               5.007                             2      1.193                    2              7.825                            2
+   year 2  397          0.017                        3            1.577                          4               0.289                             3      0.058                    4              0.301                            3
+  year 3+ 2170         -0.017                        4            0.195                          3              -0.202                             3     -0.040                    3             -0.656                            5
+
+   WR stats by experience:
+exp_group    n  r_receiving_tds  r_receiving_tds same sign  r_receiving_yards  r_receiving_yards same sign  r_receptions  r_receptions same sign  r_targets  r_targets same sign
+   rookie  402            0.140                          4              8.144                            5         0.539                       5      0.943                    5
+  unknown   17           -0.077                          2            -14.172                            2        -1.068                       2     -0.384                    2
+   year 2  564           -0.066                          5              2.078                            4         0.001                       3      0.086                    4
+  year 3+ 3020           -0.027                          4              2.893                            4         0.102                       4      0.281                    5
+
+   TE stats by experience:
+exp_group    n  r_receiving_tds  r_receiving_tds same sign  r_receiving_yards  r_receiving_yards same sign  r_receptions  r_receptions same sign  r_targets  r_targets same sign
+   rookie  126            0.072                          3              7.285                            5         0.495                       4      0.878                    5
+  unknown    1           -0.110                          1             -2.080                            1         0.320                       1     -0.210                    1
+   year 2  139            0.017                          3              5.622                            5         0.263                       3      0.465                    5
+  year 3+ 1191            0.005                          3              4.496                            5         0.358                       5      0.524                    5
+
+   rookie QB: this term alone +0.0054 (1/5 seasons better)
+   year2  QB: this term alone +0.0141 (2/5 seasons better)
+   rookie RB: this term alone -0.0160 (4/5 seasons better)
+   year2  RB: this term alone +0.0010 (2/5 seasons better)
+   rookie WR: this term alone -0.0152 (4/5 seasons better)
+   year2  WR: this term alone -0.0007 (3/5 seasons better)
+   rookie TE: this term alone -0.0008 (3/5 seasons better)
+   year2  TE: this term alone +0.0016 (2/5 seasons better)
+
+C. Last season's target share (WR/TE) by part of the season:
+   phase  bin    lo    hi   n  resid  resid same sign  r_targets  r_targets same sign
+  wk 3-6    0 0.000 0.167 244 -0.675                4     -0.011                    3
+  wk 3-6    1 0.167 0.220 244 -0.146                4     -0.072                    3
+  wk 3-6    2 0.220 0.256 244  0.279                3      0.245                    3
+  wk 3-6    3 0.256 0.357 244  1.048                3      0.486                    3
+ wk 7-11    0 0.032 0.160 295 -0.753                5     -0.166                    5
+ wk 7-11    1 0.160 0.211 294 -1.102                4      0.018                    3
+ wk 7-11    2 0.211 0.254 294 -0.227                3      0.244                    4
+ wk 7-11    3 0.255 0.340 294  0.158                3      0.444                    4
+wk 12-17    0 0.000 0.167 355 -1.235                5     -0.057                    3
+wk 12-17    1 0.167 0.213 354 -0.619                3      0.140                    3
+wk 12-17    2 0.213 0.257 354  0.759                4      0.563                    5
+wk 12-17    3 0.257 0.340 355  1.032                4      0.946                    5
+
+   tshare_ly WR: this term alone -0.0253 (5/5 seasons better)
+   phase  bin    lo    hi   n  resid  resid same sign  r_targets  r_targets same sign
+  wk 3-6    0 0.000 0.134  92 -0.335                3      0.178                    3
+  wk 3-6    1 0.134 0.175  91  0.023                3      0.158                    3
+  wk 3-6    2 0.175 0.201  91  1.136                3      0.261                    3
+  wk 3-6    3 0.202 0.287  91  1.874                5      0.440                    4
+ wk 7-11    0 0.038 0.130 112 -0.055                3      0.419                    4
+ wk 7-11    1 0.130 0.171 111 -0.221                4      0.404                    5
+ wk 7-11    2 0.174 0.201 111  0.432                3      0.537                    3
+ wk 7-11    3 0.202 0.287 112  1.142                4      0.773                    4
+wk 12-17    0 0.028 0.125 130 -0.279                3      0.210                    3
+wk 12-17    1 0.125 0.164 129  0.909                4      1.004                    5
+wk 12-17    2 0.164 0.201 129  0.480                3      0.744                    5
+wk 12-17    3 0.202 0.286 129  0.876                4      0.791                    5
+
+   tshare_ly TE: this term alone -0.0117 (3/5 seasons better)
+
+D. Last game's snap share minus its 3-game average:
+pos  bin     lo     hi   n  resid  resid same sign  r_targets  r_targets same sign
+ QB    0 -0.537  0.000 346 -0.637                3      0.003                    1
+ QB    1  0.000  0.000 345 -0.618                3      0.014                    1
+ QB    2  0.000  0.000 345  0.140                2      0.014                    3
+ QB    3  0.000  0.027 345  0.153                3      0.017                    2
+ QB    4  0.027  0.647 345  0.056                3      0.023                    3
+ RB    0 -0.523 -0.070 575 -0.601                4     -0.129                    3
+ RB    1 -0.070 -0.017 574 -0.319                3      0.047                    3
+ RB    2 -0.017  0.023 575  0.245                4      0.065                    3
+ RB    3  0.023  0.083 574  0.620                4      0.025                    3
+ RB    4  0.083  0.503 575  0.503                3      0.096                    3
+ TE    0 -0.620 -0.053 291 -0.264                4      0.184                    3
+ TE    1 -0.053 -0.010 291  0.247                3      0.384                    5
+ TE    2 -0.010  0.023 290  1.187                4      0.936                    4
+ TE    3  0.023  0.067 291  0.474                5      0.576                    5
+ TE    4  0.067  0.523 291  1.075                4      0.668                    5
+ WR    0 -0.607 -0.053 800 -0.205                4      0.131                    3
+ WR    1 -0.053 -0.010 799 -0.183                4      0.205                    4
+ WR    2 -0.010  0.023 800  0.051                3      0.403                    5
+ WR    3  0.023  0.065 799  0.223                3      0.342                    4
+ WR    4  0.065  0.470 800  0.416                4      0.486                    5
+
+   snap_dev QB: this term alone +0.0090 (3/5 seasons better)
+   snap_dev RB: this term alone -0.0103 (4/5 seasons better)
+   snap_dev WR: this term alone -0.0017 (3/5 seasons better)
+   snap_dev TE: this term alone -0.0069 (3/5 seasons better)
+
+E. Level (mean of actual - board) by position and season, points and stats:
+          resid  r_targets  r_receptions  r_receiving_yards  r_receiving_tds  r_rushing_attempts  r_rushing_yards  r_rushing_tds  r_passing_yards  r_passing_tds
+pos year                                                                                                                                                        
+QB  2021 -1.037      0.012         0.012              0.052            0.000              -0.253           -0.719         -0.051          -13.467         -0.132
+    2022 -0.502      0.018         0.015              0.006            0.000              -0.194           -0.811          0.027           -7.245         -0.125
+    2023 -0.184      0.009         0.009              0.003            0.000              -0.574           -2.407          0.048           -3.461         -0.025
+    2024  0.588      0.009         0.009              0.029            0.009              -0.437           -0.196          0.026           -1.350          0.051
+    2025  0.211      0.026         0.020              0.086            0.006              -0.415           -1.622          0.025           -2.952          0.035
+RB  2021 -0.239     -0.084        -0.108             -1.683           -0.006               0.281            1.609         -0.030            0.016          0.002
+    2022  0.018      0.046        -0.042             -0.571           -0.008               0.124            1.819          0.004            0.074          0.004
+    2023  0.698      0.218         0.168              1.173            0.010               0.762            2.710          0.030            0.031          0.005
+    2024 -0.277     -0.104        -0.068             -0.006           -0.019              -0.366           -0.155         -0.011            0.005          0.002
+    2025  0.231      0.046        -0.012              0.037            0.010              -0.140            1.482          0.001            0.012          0.003
+TE  2021  0.141      0.419         0.246              3.714           -0.021               0.030            0.142          0.003            0.000          0.000
+    2022 -0.136      0.407         0.214              3.413           -0.040               0.045            0.105          0.003            0.000          0.000
+    2023  0.622      0.657         0.476              6.211           -0.006               0.076            0.263          0.003            0.000          0.000
+    2024  1.018      0.813         0.543              6.463            0.030               0.048            0.089          0.003            0.000          0.000
+    2025  1.075      0.445         0.326              4.393            0.095               0.102            0.253          0.014            0.000          0.000
+WR  2021 -0.546      0.115        -0.069             -0.378           -0.051               0.241            1.512          0.016            0.219          0.001
+    2022 -0.333      0.241         0.116              2.991           -0.065               0.222            1.088          0.010            0.077          0.001
+    2023  0.527      0.432         0.196              6.108            0.006               0.216            1.143          0.015            0.095          0.002
+    2024  0.833      0.577         0.356              5.310            0.039               0.240            1.178          0.007            0.133          0.002
+    2025 -0.182      0.218         0.032              2.069           -0.009               0.170            0.880          0.008            0.013          0.001
+
+   QB: a held-out points line on top of the board (level + slope) +0.0168
+   RB: a held-out points line on top of the board (level + slope) +0.0040
+   WR: a held-out points line on top of the board (level + slope) +0.0106
+   TE: a held-out points line on top of the board (level + slope) -0.0229

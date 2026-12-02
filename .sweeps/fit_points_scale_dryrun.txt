@@ -1,0 +1,25 @@
+.sweeps/qb_style_capture.parquet.board.csv: 36,865 rows, years [np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025)]; played 23,182 (silent 0); scored on weeks 3-17, held out by season
+reproduction of the shipped pipeline: max |diff| 0.0000
+
+k=0.5, anchor s kept: held-out dRMSE vs today's pipeline (negative = better)   [95% CI over weeks]   bias   weeks better-worse
+   START-QB   +0.0198 [-0.0064,+0.0467]   bias +0.18 -> +0.28   35-40
+   START-RB   +0.0057 [-0.0005,+0.0122]   bias -0.09 -> +0.01   33-42
+   START-WR   +0.0070 [-0.0026,+0.0158]   bias -0.07 -> -0.27   33-42
+   START-TE   +0.0160 [+0.0075,+0.0241]   bias -0.56 -> -0.61   28-47
+   START-ALL  +0.0100 [+0.0035,+0.0160]   bias -0.11 -> -0.15   23-52
+   ALL        +0.0346 [+0.0288,+0.0404]   bias -0.23 -> -0.56   7-68
+   EVERY-ALL  -0.0269 [-0.0325,-0.0219]   bias +0.50 -> +0.14   66-9
+   fit on every season: lines {QB/all: (0.898, 1.450), RB/all: (0.943, 0.709), WR/cold: (0.928, 0.916), WR/rest: (0.976, 0.523), TE/cold: (0.880, 0.856), TE/rest: (0.989, 0.583)}
+   low end {'RB': (8.0, 1.2), 'WR': (8.0, 1.3), 'TE': (6.0, 1.3)}   anchor s {'RB': 0.75, 'WR': 0.69, 'TE': 0.84}
+
+k=0.5, anchor s re-fit: held-out dRMSE vs today's pipeline (negative = better)   [95% CI over weeks]   bias   weeks better-worse
+   START-QB   +0.0198 [-0.0064,+0.0467]   bias +0.18 -> +0.28   35-40
+   START-RB   +0.0128 [+0.0022,+0.0232]   bias -0.11 -> -0.02   32-43
+   START-WR   +0.0144 [+0.0021,+0.0265]   bias -0.07 -> -0.31   31-44
+   START-TE   +0.0188 [+0.0000,+0.0365]   bias -0.58 -> -0.65   31-44
+   START-ALL  +0.0154 [+0.0076,+0.0232]   bias -0.11 -> -0.18   25-50
+   ALL        +0.0344 [+0.0286,+0.0399]   bias -0.23 -> -0.56   8-67
+   EVERY-ALL  -0.0250 [-0.0302,-0.0200]   bias +0.50 -> +0.15   66-9
+   fit on every season: lines {QB/all: (0.898, 1.450), RB/all: (0.943, 0.709), WR/cold: (0.928, 0.916), WR/rest: (0.976, 0.523), TE/cold: (0.880, 0.856), TE/rest: (0.989, 0.583)}
+   low end {'RB': (8.0, 1.2), 'WR': (8.0, 1.2), 'TE': (6.0, 1.2)}   anchor s {'RB': 0.7859049305130942, 'WR': 0.745372751587474, 'TE': 0.9603739643246186}
+

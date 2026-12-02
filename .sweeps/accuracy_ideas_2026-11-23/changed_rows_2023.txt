@@ -1,0 +1,61 @@
+C:/Users/Admin/AppData/Local/Temp/claude/5bc68b0280ae56c3/a60a57d7-c183-4e2f-a534-1f6eca92f034/scratchpad/pst_2023.parquet [variant:pst]: 1,956 player-weeks the variant moved by more than 0.05 pts (303 players)
+
+every: n = 1,956
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+1956.000 8.782 8.850   8.533      6.324     6.286 -0.038 -0.055 -0.021
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                        
+RB  lowered   255.000  9.838  9.647   8.945      6.575     6.558 -0.017 -0.052  0.016
+    raised    291.000 10.125 10.382  10.420      6.393     6.365 -0.028 -0.068  0.011
+TE  lowered   213.000  6.436  6.222   6.032      4.638     4.623 -0.015 -0.048  0.016
+    raised    265.000  7.356  7.668   7.805      6.279     6.235 -0.044 -0.090  0.003
+WR  lowered   376.000  8.582  8.297   6.961      5.894     5.807 -0.087 -0.136 -0.042
+    raised    556.000  9.309  9.626   9.724      6.998     6.968 -0.030 -0.065  0.006
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered   255.000         9.779        9.779           9.020      0.759     0.759
+raised    291.000         9.680        9.680           9.955     -0.276    -0.276
+
+played: n = 1,910
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+1910.000 8.827 8.903   8.738      6.292     6.261 -0.031 -0.049 -0.015
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                        
+RB  lowered   241.000  9.993  9.803   9.465      6.490     6.487 -0.003 -0.037  0.030
+    raised    287.000 10.201 10.457  10.565      6.410     6.377 -0.032 -0.073  0.008
+TE  lowered   207.000  6.456  6.243   6.206      4.590     4.584 -0.006 -0.041  0.025
+    raised    263.000  7.366  7.680   7.864      6.279     6.234 -0.045 -0.092  0.001
+WR  lowered   360.000  8.628  8.359   7.270      5.768     5.718 -0.050 -0.093 -0.010
+    raised    552.000  9.319  9.637   9.795      6.990     6.958 -0.032 -0.064  0.003
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered   241.000         9.912        9.912           9.544      0.368     0.368
+raised    287.000         9.755        9.755          10.094     -0.339    -0.339
+
+largest moves:
+ year  week            player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2023    15  Justin Jefferson  WR  MIN 14.40 11.90   15.40    True       NaN      NaN        0.00
+ 2023    17 Demarcus Robinson  WR   LA  7.80 10.10   13.20    True       NaN      NaN        0.00
+ 2023    15      Nico Collins  WR  HOU 12.10 10.00    0.00   False       NaN      NaN        0.00
+ 2023     9   Diontae Johnson  WR  PIT 13.20 15.10   22.00    True       NaN      NaN        0.00
+ 2023    15 Demarcus Robinson  WR   LA  5.50  7.40   14.70    True       NaN      NaN        1.00
+ 2023    16 Demarcus Robinson  WR   LA  5.70  7.60   20.20    True       NaN      NaN        0.00
+ 2023    16       Rashee Rice  WR   KC 16.60 18.50   11.70    True       NaN      NaN        0.00
+ 2023    12       Cooper Kupp  WR   LA 14.90 13.10    4.80    True       NaN      NaN        0.00
+ 2023     9      Trey McBride  TE  ARI  7.30  9.10    5.20    True       NaN      NaN        0.00
+ 2023     8   DeMario Douglas  WR   NE  5.90  7.70    7.90    True       NaN      NaN        1.00
+ 2023    10     Khalil Shakir  WR  BUF  5.40  7.10    3.40    True       NaN      NaN        0.00
+ 2023     8       Rashee Rice  WR   KC 10.70 12.30    9.60    True       NaN      NaN        0.00
+ 2023     9   DeMario Douglas  WR   NE  9.40 11.00   10.50    True       NaN      NaN        1.00
+ 2023    12      Trey McBride  TE  ARI 10.10 11.70   13.00    True       NaN      NaN        0.00
+ 2023    15       Rashee Rice  WR   KC 14.40 15.90   24.10    True       NaN      NaN        0.00
+ 2023    14 Demarcus Robinson  WR   LA  4.10  5.60   13.60    True       NaN      NaN        0.00
+ 2023    10        Josh Downs  WR  IND 10.00  8.50    6.00    True       NaN      NaN        0.00
+ 2023    16   Michael Pittman  WR  IND 12.80 11.30    0.00   False       NaN      NaN        0.00
+ 2023    14        Puka Nacua  WR   LA 15.70 14.20   14.00    True       NaN      NaN        1.00
+ 2023     9     Khalil Shakir  WR  BUF  5.00  6.50    9.70    True       NaN      NaN        0.00
+ 2023    12     Trenton Irwin  WR  CIN  5.60  7.10    3.50    True       NaN      NaN        0.00
+ 2023    10    KhaDarel Hodge  WR  ATL  4.30  5.70    0.00    True       NaN      NaN        0.00
+ 2023    14     Khalil Shakir  WR  BUF  6.30  7.70    2.20    True       NaN      NaN        0.00
+ 2023    11     Trenton Irwin  WR  CIN  5.60  7.00    6.60    True       NaN      NaN        0.00
+ 2023     4       Cole Turner  TE  WAS  2.90  4.30    0.00    True       NaN      NaN        0.00

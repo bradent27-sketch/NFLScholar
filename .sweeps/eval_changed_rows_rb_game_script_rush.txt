@@ -1,0 +1,61 @@
+.sweeps\harness_boards\rb_game_script_2022-2025_wk3-17.parquet [variant:rush]: 2,754 player-weeks the variant moved by more than 0.05 pts (314 players)
+
+every: n = 2,754
+  all:        n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+2754.000 10.268 10.284  10.204      6.958     6.952 -0.005 -0.011 0.000
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                        
+RB  lowered   1235.000 10.083  9.972   9.622      6.690     6.683 -0.007 -0.014 0.000
+    raised    1399.000 10.774 10.904  11.007      7.247     7.242 -0.005 -0.015 0.003
+TE  lowered     15.000  6.331  6.187   7.580      6.446     6.468  0.022 -0.073 0.068
+    raised      20.000  5.493  5.743   5.245      4.364     4.419  0.056 -0.086 0.226
+WR  lowered     44.000  6.503  6.284   6.652      6.250     6.251  0.002 -0.078 0.071
+    raised      41.000  6.354  6.510   7.549      6.718     6.704 -0.014 -0.062 0.048
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered   1235.000        10.427       10.423           9.980      0.447     0.443
+raised    1399.000        10.588       10.592          10.422      0.166     0.170
+
+played: n = 2,557
+  all:        n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+2557.000 10.702 10.719  10.990      7.010     7.003 -0.006 -0.012 -0.000
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+RB  lowered   1149.000 10.484 10.372  10.342      6.715     6.714 -0.001 -0.008  0.006
+    raised    1300.000 11.229 11.360  11.845      7.307     7.296 -0.012 -0.021 -0.002
+TE  lowered     14.000  6.759  6.614   8.121      6.671     6.695  0.024 -0.073  0.074
+    raised      18.000  5.720  5.984   5.828      4.427     4.477  0.051 -0.102  0.243
+WR  lowered     39.000  6.935  6.711   7.505      6.429     6.440  0.011 -0.078  0.093
+    raised      37.000  6.849  7.012   8.365      7.028     7.010 -0.018 -0.070  0.047
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered   1149.000        10.836       10.833          10.727      0.109     0.106
+raised    1300.000        11.012       11.015          11.216     -0.204    -0.201
+
+largest moves:
+ year  week              player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2025     8       Tyler Johnson  WR  NYJ 11.29 10.04   15.40    True       NaN      NaN        0.00
+ 2022    13       Van Jefferson  WR   LA 10.26  9.18    5.90    True       NaN      NaN        0.00
+ 2022    16      Keith Kirkwood  WR   NO  3.82  3.03    0.00    True       NaN      NaN        0.00
+ 2022    13        Tyler Higbee  TE   LA  8.93  9.71    3.40    True       NaN      NaN        0.00
+ 2025     8     Jonathan Taylor  RB  IND 23.57 24.27   37.40    True     20.13    20.13       12.00
+ 2023    17    Quentin Johnston  WR  LAC 11.78 12.44    5.90    True       NaN      NaN        0.00
+ 2022     6       Malcolm Brown  RB   LA 10.75 11.38    3.80    True     14.24    14.24        7.00
+ 2024    14      Saquon Barkley  RB  PHI 22.51 23.14   14.40    True     22.47    22.47       20.00
+ 2023    14 Christian McCaffrey  RB   SF 25.94 26.57   16.30    True     18.91    18.91       16.00
+ 2022    11        Mack Hollins  WR   LV 10.30  9.72   11.20    True       NaN      NaN        0.00
+ 2024    16         Josh Jacobs  RB   GB 18.33 18.88   20.70    True     19.50    19.50       13.00
+ 2025     4          James Cook  RB  BUF 19.67 20.22   22.50    True     16.56    16.56       22.00
+ 2023    15 Christian McCaffrey  RB   SF 25.33 25.87   41.70    True     18.92    18.92       18.00
+ 2025    12       Derrick Henry  RB  BAL 15.12 15.66   22.80    True     18.90    18.90       21.00
+ 2024    15       Derrick Henry  RB  BAL 18.05 18.59    6.70    True     19.45    19.45       14.00
+ 2022    12        Mack Hollins  WR   LV 10.53 10.03   16.30    True       NaN      NaN        0.00
+ 2023     6      Raheem Mostert  RB  MIA 17.31 17.79   34.20    True     13.60    13.60       17.00
+ 2022     9       Derrick Henry  RB  TEN 19.04 18.56   23.50    True     24.04    24.04       17.00
+ 2023    17       Austin Hooper  TE   LV  4.20  4.68    5.80    True       NaN      NaN        0.00
+ 2025     8        Mason Taylor  TE  NYJ  7.33  7.81   14.40    True       NaN      NaN        0.00
+ 2025     3          James Cook  RB  BUF 18.70 19.17   20.80    True     15.29    15.29       19.00
+ 2022     9       Miles Sanders  RB  PHI 14.37 14.84   15.30    True     15.04    15.04       17.00
+ 2024    11    David Montgomery  RB  DET 15.29 15.76   24.50    True     13.29    13.29       15.00
+ 2025     6         Josh Jacobs  RB   GB 20.13 20.59   32.00    True     20.26    20.26       18.00
+ 2025    12        Jahmyr Gibbs  RB  DET 21.49 21.95   55.40    True     13.84    13.84       15.00

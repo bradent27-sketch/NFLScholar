@@ -1,0 +1,29 @@
+QB, weeks 3-17, pooled 2021-2025 held out by season (2026 on a 2021-2025 fit)
+stat                passing_yards rushing_attempts rushing_yards
+n                            1999             1948          1745
+over A                   0.502251         0.502567      0.496848
+mae A                   58.111558         1.772983     12.871444
+A low                    0.449775         0.503077      0.489691
+A mid                    0.518018         0.510015       0.51463
+A high                   0.539039         0.494607      0.486254
+worst third A            0.050225         0.010015       0.01463
+over B                    0.49975          0.50616      0.495129
+mae B                     57.9311         1.775492     12.895917
+B low                    0.484258         0.504615      0.486254
+B mid                    0.522523         0.514638      0.504303
+B high                   0.492492          0.49923      0.494845
+worst third B            0.022523         0.014638      0.013746
+n 2026                        138              138           122
+2026 over A              0.543478         0.471014       0.47541
+2026 over B              0.536232         0.471014      0.483607
+B ratio p1               1.020385         0.860046      0.472503
+B ratio p99              0.982745         0.975422      0.922062
+2026 mean p1 / p99  166.0 / 304.3        1.6 / 7.4    5.2 / 41.5
+passing_yards: worst third A 0.050 -> B 0.023; pooled 0.502 -> 0.500; MAE -0.31%; 2026 0.543 -> 0.536; A already tight: False -> B (check shape)
+rushing_attempts: worst third A 0.010 -> B 0.015; pooled 0.503 -> 0.506; MAE +0.14%; 2026 0.471 -> 0.471; A already tight: True -> keep A
+rushing_yards: worst third A 0.015 -> B 0.014; pooled 0.497 -> 0.495; MAE +0.19%; 2026 0.475 -> 0.484; A already tight: True -> keep A
+
+# QB entries for MEDIAN_CURVES_RECAL, on the game-script means, 2021-2026 weeks 3-17
+    ('QB', 'passing_yards'): (1.3380, -0.0621),
+    ('QB', 'rushing_attempts'): (0.8233, 0.0760),
+    ('QB', 'rushing_yards'): (0.1151, 0.2167),

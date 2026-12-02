@@ -1,0 +1,350 @@
+--- v2_td_volume_shrink (line 1367)
+'v2_td_volume_shrink',   # WR/TE receiving_tds, cold start: REPLACE the
+# above with a TD-COUNT credibility regressed
+# toward a league TD-per-target rate on the
+# player's own projected target volume - so a
+# TD-unlucky WR1 (Jefferson 0.25 -> 0.32) pulls UP
+# toward a league rate on his role. Eye-test does
+# the right thing two-sided (Jefferson/Lamb/Burden
+# up, St. Brown/Kittle down) but BUILT, BACKTESTED,
+# REJECTED - stays OFF. scripts/sweep_td_volume_
+# shrink.py, wk1 2022-2025: ALL +0.024* / TE
+# +0.099* / startable-WR/TE receiving_tds MAE
+# +0.030* - all bootstrap-CI-excludes-0 WORSE. It
+# lifts nearly every TE toward a 0.058/target rate
+# they don't hit in a single game; regressing an
+# unlucky rate UP adds more error than it removes.
+# TD_VOLUME_SHRINK_STRENGTH sweeps {0.25..1.0} and
+# {0.10,0.175,0.25} confirm: recv_tds MAE
+# +0.012*..+0.029* and its MEDIAN error never
+# improves at ANY strength, and START-TE is
+# +0.12*..+0.13* at every soft strength. See
+# td_volume_shrunk_prior and
+# docs/weekly_projections_methodology.md.
+--- v2_td_career_regress (line 1389)
+'v2_td_career_regress',  # WR/TE receiving_tds, cold start: regress the
+# recent rate toward the player's OWN opportunity-
+# weighted CAREER TD-per-game rate instead of a
+# league/position anchor, pull growing with career
+# length (role_seasons) + career opportunity volume.
+# Two-sided; fires only for role_seasons >= 2 +
+# finite career rate. Alternative to
+# v2_td_volume_shrink. TD_CAREER_REGRESS_STRENGTH is
+# the 0..1 dial. BUILT, BACKTESTED (gated +
+# ungated), REJECTED - stays OFF. scripts/sweep_td_
+# career_regress.py wk1 2022-2025: START-WR
+# +0.034..+0.036 (CI excludes 0 at 0.30) in BOTH
+# versions; the comparability gate did not fix it
+# and turned whole-pool WR into +0.009*..+0.011*.
+# The cost is the UP arm (rescuing a TD-light
+# startable star adds TDs that meet a Week-1 zero),
+# same failure as v2_td_volume_shrink - regressing
+# startable TD rates UPward always loses on this
+# window regardless of the anchor. Kept for the
+# machinery. See career_regressed_td_prior and the
+# dated section in docs/weekly_projections_methodology.md.
+--- v2_rb_snap_anchored_volume (line 1551)
+'v2_rb_snap_anchored_volume',  # cold-start RB: (1) carry/target split =
+# snap allocation + bounded per-snap tilt, not a
+# raw prior per-GAME rate; (2) when a charted
+# top-3 RB is OUT, concentrate the snap allocation
+# toward the lead (vacancy-promoted chart RB3 no
+# longer skips the depth nudge; chart RB4+ gets a
+# smaller phantom floor). See RB_VOL_* in
+# data/rb_role_allocator.py. NOT in
+# DEFAULT_FEATURES (see below). Strength of each
+# half is a separate 0..1 dial - RB_VOL_TILT_STRENGTH
+# / RB_VOL_VACANCY_STRENGTH, env-overridable - swept
+# by scripts/sweep_rb_snap_anchored.py.
+--- v2_scheme_alignment_blend (line 1587)
+'v2_scheme_alignment_blend',  # evidence-weighted blend of alignment and
+# scheme instead of either replacing the broad
+# matchup alone or one outright replacing the
+# other - see the note above
+# 'v2_scheme_alignment_blend' in this file's
+# per-stat loop for the full reasoning. Mutually
+# exclusive with 'v2_scheme_matchup' in practice
+# (both test different combination strategies);
+# if both are set, the blend wins.
+--- v2_cold_start_regression (line 1596)
+'v2_cold_start_regression',  # pull every matchup/context multiplier 25%
+# of the way back toward neutral 1.0, but ONLY
+# at true cold start (Week 1) - see
+# COLD_START_MULTIPLIER_REGRESSION's own note.
+# Not yet backtested.
+--- v2_coaching_aware_defense_prior (line 1619)
+'v2_coaching_aware_defense_prior',  # scale DEFENSE_PRIOR_GAMES per team by
+# its off-season coaching-change cohort: HC+DC (or
+# lone new HC) reset -> shorter prior leash (~8);
+# coordinator-only promotion under a retained HC ->
+# longer leash (~18); no signal -> unchanged. See
+# data/coaching_changes.py + scripts/analyze_
+# coaching_defense_prior.py. Backtest-only; live
+# use needs current-season coordinator data.
+--- v2_new_team_starter_restoration (line 1679)
+'v2_new_team_starter_restoration',  # let restore_cold_start_returning_role_
+# share recover a TEAM-CHANGER's role, not just a
+# same-team returner - only when the new team's own
+# chart lists him rank 1 and his own active role was
+# clearly starter-caliber. Capped lower
+# (NEW_TEAM_STARTER_CAP) than a same-team recovery.
+# OFF by default; backtest queued 2026-09-04
+# (Waddle MIA->DEN, Evans TB->SF cases).
+--- v2_cold_start_room_budget (line 1732)
+'v2_cold_start_room_budget',  # cold start only: clamp the SUM of a team's
+# WR / TE room snap shares to what that team
+# actually ran at the position last season
+# (prior_room_snap_budget) + a tolerance, water-
+# filling the excess out of the players the
+# Ourlads chart lists as deep reserves first
+# (apply_cold_start_room_snap_budget). Built to
+# bound the room sum the restoration / Ourlads-
+# floor / vacancy stack otherwise leaves unbounded
+# (LAC 2026 TE room summed past 2.0). BUILT,
+# BACKTESTED, REJECTED - stays OFF. scripts/
+# sweep_cold_start_room_budget.py, wk1-2 2022-2025
+# (.sweeps/cold_start_room_budget_2022-2025.txt):
+# ALL +0.019* / WR +0.047* / START-WR +0.077*
+# (all bootstrap-CI-excludes-0 WORSE), for a
+# non-significant START-TE -0.042. The clamp
+# reshapes ~115 rooms/week and the depth-chart
+# protection is not robust enough on the frozen
+# historical charts (it water-filled real WR1s
+# like 2025 NE Diggs to the floor). Kept
+# switchable per repo convention; see
+# docs/weekly_projections_methodology.md.
+# 2026-09-08 surgical vacancy-recipient guards (scripts/
+# sweep_vacancy_recipient_guards.py, wk1 2022-2025, vs the shipped stack;
+# all gated to recipients WITH a real prior role so a rookie inheriting a
+# departed starter - LaPorta DET 2023 - keeps the full inheritance).
+--- v2_rookie_backup_wr_dampen (line 1768)
+'v2_rookie_backup_wr_dampen',  # cold start: a NO-PRIOR-ROLE WR the Ourlads
+# chart lists at slot rank 2 (a per-alignment
+# backup) is pulled to ROOKIE_BACKUP_WR_SHARE
+# (~0.06) instead of the 0.16 rank-2 role floor,
+# AND gets zero cold-start vacancy weight. Targets
+# J.Michael Sturdivant GB 2026 (0.32 snaps / ~1.9
+# targets) and ~12 other rookie deep-WRs projected
+# as 3-4 target rotation players. BUILT,
+# BACKTESTED, REJECTED - stays OFF. scripts/
+# sweep_rookie_backup_wr_dampen.py, wk1 2022-2025:
+# ALL +0.009 (n.s.), WR +0.013 (n.s.), TE +0.018*
+# (CI excludes 0 - allocator knock-on), nothing
+# better. ROOKIE_BACKUP_WR_DAMPEN_STRENGTH sweeps
+# {0.3..1.0} and {0.1,0.2,0.3}: WR is a flat -0.005
+# (never significant), TE turns significantly worse
+# by 0.30, startable-WR MEDIAN error is +0.000 at
+# every strength, and the docked pool's median
+# actual is ~2-5 pts (only 52-65% under 5) - NOT
+# the near-zero group the eye-test assumes. Charted
+# rank-2 rookie WRs are a real boom/modest-role
+# pool (2023 Puka Nacua was one). See
+# docs/weekly_projections_methodology.md.
+--- v2_vacancy_growth_cap (line 1807)
+'v2_vacancy_growth_cap',  # post-vacancy share <= pre-vacancy share x
+# RECEIVER_COLD_START_VACANCY_GROWTH_CAP (1.35),
+# MIN_ABS_GAIN floor - the cold-start analogue of
+# in-season VACANCY_MAX_GROWTH. Milder than
+# bump_cap (Gadsden -> 0.81); similar backtest
+# (ALL -0.007, TE -0.042*, startables CI spans 0).
+--- v2_vacancy_chart_split (line 1813)
+'v2_vacancy_chart_split',  # split the vacancy pool by Ourlads chart rank
+# (RANK2/RANK3/UNRANKED weights) so a departed role
+# flows to the charted starter. Pool total
+# unchanged. Weak alone (Gadsden barely moves,
+# pushes the charted TE1 up instead); STACKED with
+# bump+growth it made START-TE +0.206* (a
+# significant knock) - do NOT combine. OFF.
+--- v2_offense_blowout_discount (line 1868)
+'v2_offense_blowout_discount',  # CANDIDATE - the same DEFENSE_BLOWOUT_
+# MARGIN/WEIGHT_DISCOUNT test as the flags above,
+# applied to a player's OWN team's blowout games
+# instead of his opponent's, inside
+# _weighted_player_rates - see
+# OFFENSE_BLOWOUT_DISCOUNT_POSITIONS' own comment
+# for the full rationale. CHECKED LIVE 2026-09-28
+# against the CJ Stroud case it was built for -
+# measured EXACTLY INERT: his week-2 game (6-20
+# loss to CIN) was only a 14-point margin, under
+# DEFENSE_BLOWOUT_MARGIN's 28-point bar (tuned
+# for a different, more extreme purpose on the
+# defense side), so nothing fired. Kept - not
+# wrong, just insufficient on its own for the
+# graded, sub-28-point script effect that
+# actually drives everyday pass-volume swings;
+# see 'v2_offense_script_pool_blend' below for
+# the mechanism that actually reaches this case.
+# NOT in DEFAULT_FEATURES - backtest before
+# shipping, if ever (a real 28+ point game is
+# still worth discounting on its own merits).
+--- v2_rb_carry_budget_lead (line 2065)
+'v2_rb_carry_budget_lead',  # CANDIDATE modifier of v2_rb_carry_budget:
+# split the room's change in proportion to
+# carries^2 so the lead back absorbs most of it
+# (the leftover room excess is ~all RB1). No
+# effect without v2_rb_carry_budget.
+--- v2_qb_passing_td_k (line 2082)
+'v2_qb_passing_td_k',  # TESTED 2026-10-06, INCONCLUSIVE, left UNSHIPPED (harness v2: START-QB -0.010 CI spans 0,
+# START-ALL -0.002, better in 25 of 60 weeks). K=15 (shared 5) for QB passing_tds: a
+# slower blend of the QB's own current-season TD rate. See QB_PASSING_TD_K.
+--- v2_own_tempo_regression (line 2097)
+'v2_own_tempo_regression',  # UNSHIPPED 2026-10-06 (harness INCONCLUSIVE, no effect: START-ALL RMSE +0.002). Passing and receiving volume
+# (not rushing) is scaled by 1 - kappa(G) * (the team's
+# own plays per game / league - 1), kappa = 0.65 * max(0,
+# 1 - G/10): a team's own tempo regresses to the mean
+# (~0.37 persistence) but the per-game rates carry it in
+# full, so fast teams were over-projected (~6% on pass
+# attempts, t = -3.6) and slow ones under. See
+# own_tempo_multiplier and TEMPO_*.
+--- v2_vacancy_before_capacity (line 2220)
+'v2_vacancy_before_capacity',  # run vacancy redistribution BEFORE pass-
+# capacity conservation instead of after (see
+# the ordering comment above _run_pass_capacity/
+# _run_vacancy in build_weekly_projections).
+# Built 2026-09-24 on a real reported case (Rico
+# Dowdle OUT, PIT, Jaylen Warren double-counted:
+# +2 targets from capacity conservation reading
+# the RB room as under-budget once Dowdle's own
+# row zeroed, ANOTHER +2.2 from vacancy
+# separately reassigning Dowdle's own vacated
+# targets). BACKTESTED 2026-09-25, NOT SHIPPED:
+# INCONCLUSIVE, bias growth +0.359 trips the 0.3
+# cap (START-ALL bias -0.337 -> -0.696) despite
+# real WR/START-WR RMSE gains (CI excludes 0
+# both). Capacity conservation's SYMMETRIC
+# budget top-up (pass_capacity_allocator.py) is
+# apparently doing real work correcting this
+# model's general under-projection tendency
+# whenever it runs LAST - running it after an
+# already-vacancy-adjusted board loses that. The
+# double-count this flag fixes is real and
+# confirmed, but this specific fix trades it for
+# a worse one. See the dated methodology-doc
+# entry.
+--- v2_qb_style_blend_k80 (line 2361)
+'v2_qb_style_blend_k80',  # CANDIDATE (2026-10-21, calibration audit C13 follow-up). A QB1's
+# own pass/rush split shrinks toward the league mean with
+# K = 80 dropbacks instead of 10 (see
+# data/qb_volume_blend.QB_STYLE_BLEND_K_CANDIDATE).
+--- v2_te_fill_in_role (line 2384)
+'v2_te_fill_in_role',  # CANDIDATE (2026-10-22, the user's fill-in hypothesis). A backup TE whose games
+# this season came while a TE now ahead of him was out is
+# scaled to his normal-game snap share (or by
+# FILL_IN_ONLY_FACTOR if every game was a fill-in); the
+# TE1 gets the difference (transfer_te_backup_volume).
+--- v2_backup_te_activity (line 2389)
+'v2_backup_te_activity',  # CANDIDATE (2026-10-22, model audit lead L2, TE part). A TE below the room
+# leader is scaled by how often backups with his last
+# snap share really play and see targets
+# (BACKUP_TE_ACTIVITY_BANDS, from the snap-count table,
+# stat line or not); the capacity budget hands the
+# difference back to the TE1.
+--- v2_backup_te_bands_silent (line 2399)
+'v2_backup_te_bands_silent',  # CANDIDATE (2026-10-25). The backup-TE bands re-read on the silent-games
+# model (BACKUP_TE_ACTIVITY_BANDS_SILENT).
+--- v2_backup_te_bands_pieces (line 2401)
+'v2_backup_te_bands_pieces',  # CANDIDATE (2026-10-25). Only the bands that still discount on the silent-games
+# model (BACKUP_TE_ACTIVITY_BANDS_PIECES), the rest 1.
+--- v2_rb_participation_060 (line 2403)
+'v2_rb_participation_060',  # CANDIDATE (2026-10-25). The RB participation model at 0.6 strength with silent
+# games in the history (RB_PARTICIPATION_SILENT_STRENGTH).
+--- v2_keep_fully_excluded_history (line 2405)
+'v2_keep_fully_excluded_history',  # CANDIDATE (2026-10-25, user: Ja'Kobi Lane missing from the week 7
+# board). A RB/WR/TE whose every game this season the
+# partial-game filter excluded keeps those games as his
+# history instead of dropping out of the in-season pool
+# (_keep_fully_excluded_players). HARNESS 2026-10-25: misses
+# its bar (START-ALL +0.002 vs +0.001; veterans whose only
+# game was cut short lose their prior-season line).
+--- v2_points_scale_v6 (line 2437)
+'v2_points_scale_v6',  # CANDIDATE (2026-10-25, user: "Refit the points scale"). The points lines, the low
+# end and (if re-fit) the season anchor's s from one re-fit
+# on the current model (POINTS_SCALE_V6 / points_scale).
+--- v2_rb_game_script (line 2463)
+'v2_rb_game_script',  # NOT SHIPPED (2026-11-01, backlog L5): v2_rb_game_script_rush plus RB receiving
+# yards scaled down with the margin (RB_GAME_SCRIPT). Passed the
+# harness, but the receiving term made RB receiving yards worse
+# (held out 5 of 5 seasons; harness 3 of 4), so it stays off.
+--- v2_share_prior_shrink (line 2536)
+'v2_share_prior_shrink',  # CANDIDATE (2026-10-26, model sense-check audit). In season, a RB/WR/TE's
+# expected snap share is the plain mean of his last <=4
+# appearances, so one odd game (a kick-return-only week,
+# a blowout) is his whole role. Pull it toward his prior
+# season's share as if that were SHARE_PRIOR_SHRINK_K[pos]
+# more games: (n x observed + k x prior) / (n + k). Offline
+# 2022-2025 (next-week share, n 1-4): RMSE WR -4.4%,
+# TE -2.8%, RB -1.3%; held out by season 4/4, 4/4, 3/4.
+--- v2_partial_game_role_carry (line 2544)
+'v2_partial_game_role_carry',  # CANDIDATE (2026-10-26, model sense-check audit). An established
+# player's sudden low-snap game ("abrupt partial role") is
+# left out of his history, so the next week he is projected
+# at his old role. It is half real: he plays the next week at
+# 0.47 of snaps from a 0.77 role (0.57 back from a missed
+# game). Count it in the share - his volume is scaled by the
+# share with that game over the share without it
+# (partial_game_role_multiplier). Harness boards 2022-2025:
+# those rows run +1.49 pts over (+0.91 after a missed game),
+# the rest -0.25; share 0.68 projected vs 0.48 played.
+--- v2_share_recency (line 2554)
+'v2_share_recency',  # CANDIDATE (2026-10-26, model sense-check audit; backlog L6). The in-season
+# expected snap share weights his latest appearance
+# SHARE_RECENCY_LAST_WEIGHT (2) times the other three.
+# Offline 2022-2025 (next-week share, every player-week):
+# RMSE WR -2.9%, TE -2.4%, RB -1.9%, every season; stacks
+# with v2_share_prior_shrink.
+--- v2_wr_te_capacity_split (line 1700)
+'v2_wr_te_capacity_split',  # cold start / weeks 1-2 only: the pass-
+# capacity allocator fits the WR and TE sub-rooms
+# against separate budgets that split the signed
+# off-budget delta by TE_MARGINAL_TARGET_WEIGHT
+# (~0.20), instead of one uniform WR/TE factor -
+# so a departed/added wideout barely moves the
+# tight end (LAC Gadsden, GB Kraft, TB Otton, IND
+# Warren). Shipped ON 2026-09-07 by request, then
+# PULLED from DEFAULT_FEATURES 2026-09-07 once
+# backtested: the full TE_MARGINAL_TARGET_WEIGHT
+# sweep (.sweeps/wr_te_capacity_split_2022-2025.txt)
+# is a wash on ALL at every weight with a
+# significant WR / START-WR cost, and stacking it
+# ON TOP of v2_receiver_cold_start_vacancy (the
+# "combo" arm) was strictly worse than vacancy
+# alone - lost ALL significance and made START-TE
+# significantly worse. Kept as an opt-in flag.
+--- v2_game_total_elasticity (line 1601)
+'v2_game_total_elasticity',  # implied game-total scaling ALONE, unbundled
+# from 'game_env' (rejected as a bundle, +0.012
+# MAE) - see _game_env_multiplier's own note.
+# Not yet backtested standalone.
+--- v2_venue_mult (line 1605)
+'v2_venue_mult',        # indoor/outdoor venue scaling ALONE, same
+# unbundling as above. Not yet backtested
+# standalone.
+--- v2_defense_blowout_discount_progressive (line 1847)
+'v2_defense_blowout_discount_progressive',  # same discount mechanism and
+# magnitude (DEFENSE_BLOWOUT_WEIGHT_DISCOUNT) as
+# the flag above, but a richer "was this game
+# decided" test: ANY of PROGRESSIVE_BLOWOUT_
+# CHECKPOINTS' quarter-end/margin thresholds
+# (built 2026-09-15 at the user's suggestion,
+# from play-by-play score progression - see
+# data.loaders._progressive_blowout_team_weeks),
+# not just a single FINAL-margin cutoff. Built to
+# test whether a final-margin-only definition was
+# missing/mislabeling the specific games driving
+# WR's regression above (e.g. a game decided by
+# half whose final margin closed under 28 from
+# garbage-time scoring). REJECTED 2026-09-16: the
+# full 26-week confirm showed EVERY scope's CI
+# spanning 0, including START-RB - it washed out
+# the real RB win along with the WR loss instead
+# of separating them. Mutually exclusive with
+# 'v2_defense_blowout_discount' (this one wins if
+# both are set - see _blowout_weeks_for_matchup).
+# NOT in DEFAULT_FEATURES; stays OFF.
+--- v2_defense_prior_games_override (line 1615)
+'v2_defense_prior_games_override',  # sweep hook for DEFENSE_PRIOR_GAMES
+# (currently 12.0) - see that constant's own note
+# and scripts/sweep_defense_prior_games.py. A no-op
+# unless DEFENSE_PRIOR_GAMES_OVERRIDE is also set.
+--- v2_channel_matchups (line 1496)
+'v2_channel_matchups', # per-route-channel matchup read - never built (no gating code); out of DEFAULT_FEATURES 2026-10-24

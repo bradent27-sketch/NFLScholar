@@ -1,0 +1,43 @@
+.sweeps/harness_boards/te_route_rise_2024-2025_wk3-17.parquet [variant:wrr]: 324 player-weeks the variant moved by more than 0.05 pts (115 players)
+
+every: n = 324
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+324.000 5.257 6.194   6.126      5.948     5.875 -0.073 -0.191 0.054
+                    n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                     
+WR  raised    324.000 5.257 6.194   6.126      5.948     5.875 -0.073 -0.192 0.061
+
+played: n = 312
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+312.000 5.325 6.275   6.361      6.012     5.918 -0.093 -0.215 0.038
+                    n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                     
+WR  raised    312.000 5.325 6.275   6.361      6.012     5.918 -0.093 -0.221 0.037
+
+largest moves:
+ year  week                   player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2025     6            Xavier Worthy  WR   KC 10.00 13.60   10.60    True       NaN      NaN        1.00
+ 2024    11               Puka Nacua  WR   LA 11.60 14.70   25.30    True       NaN      NaN        0.00
+ 2025     5          Adonai Mitchell  WR  IND  5.70  8.50    0.00    True       NaN      NaN        0.00
+ 2024     8              Trey Palmer  WR   TB  5.70  8.40    4.90    True       NaN      NaN        0.00
+ 2024     9                Jake Bobo  WR  SEA  4.90  7.40    0.00    True       NaN      NaN        0.00
+ 2024    12               Puka Nacua  WR   LA 12.50 15.00   20.70    True       NaN      NaN        0.00
+ 2024     5       Jordan Whittington  WR   LA  7.60  9.90   15.90    True       NaN      NaN        0.00
+ 2025     4          KaVontae Turpin  WR  DAL  7.20  9.40    6.40    True       NaN      NaN        1.00
+ 2024     4 Marquez Valdes-Scantling  WR  BUF  4.20  6.40    0.00    True       NaN      NaN        0.00
+ 2024    16               Puka Nacua  WR   LA 15.80 18.00   13.60    True       NaN      NaN        0.00
+ 2025    10              Tez Johnson  WR   TB  8.70 10.80   20.20    True       NaN      NaN        0.00
+ 2024     5         Dontayvion Wicks  WR   GB 10.50 12.60    4.00    True       NaN      NaN        0.00
+ 2025    12        Luther Burden III  WR  CHI  5.90  7.90    9.10    True       NaN      NaN        1.00
+ 2024    14         Christian Watson  WR   GB 11.20 13.20   13.40    True       NaN      NaN        0.00
+ 2025    12            Devaughn Vele  WR   NO  4.30  6.20    6.70    True       NaN      NaN        0.00
+ 2025    15              Tim Patrick  WR  JAX  4.50  6.40    0.00    True       NaN      NaN        0.00
+ 2025    15        Luther Burden III  WR  CHI  7.00  8.80   14.40    True       NaN      NaN        0.00
+ 2024    11          Adonai Mitchell  WR  IND  5.10  6.90    4.50    True       NaN      NaN        1.00
+ 2025    12              Tim Patrick  WR  JAX  3.60  5.40    0.00    True       NaN      NaN        0.00
+ 2024     9              David Moore  WR  CAR  3.60  5.40    4.00    True       NaN      NaN        0.00
+ 2025    14             Isaac TeSlaa  WR  DET  4.40  6.20   10.00    True       NaN      NaN        0.00
+ 2025     7            Xavier Worthy  WR   KC  9.70 11.40    7.80    True       NaN      NaN        1.00
+ 2025     7              Tez Johnson  WR   TB  5.00  6.70   15.80    True       NaN      NaN        0.00
+ 2025     7               Tre Harris  WR  LAC  3.40  5.10    4.30    True       NaN      NaN        0.00
+ 2024    17               Puka Nacua  WR   LA 16.20 17.90   22.90    True       NaN      NaN        0.00

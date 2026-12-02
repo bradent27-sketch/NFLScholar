@@ -1,0 +1,9 @@
+.sweeps/harness_boards/silent_games_2022-2025_wk3-17.parquet [base]: TE room rank >= 2, expected to play, 4,161 rows; factor = actual / projected targets
+
+                       n     proj   actual  factor_silent  factor_shipped  2022  2023  2024  2025
+no snap row yet      281   98.457   90.000          0.914           0.730 0.843 1.150 0.899 0.679
+last share <= 0      165    9.678    8.000          0.827           0.250 0.000 2.304 1.486 0.380
+last share <= 0.15   988  303.503  322.000          1.061           0.530 0.823 1.245 1.211 1.043
+last share <= 0.35  1262 1123.019 1151.000          1.025           0.850 0.958 1.023 0.993 1.141
+last share <= 0.6   1199 1911.211 1980.000          1.036           0.950 1.097 0.939 1.052 1.040
+last share <= 1.01   266  717.362  771.000          1.075           1.080 1.151 1.070 1.021 1.063

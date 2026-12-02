@@ -1,0 +1,20 @@
+.sweeps/qb_style_capture.parquet.board.csv: 36,865 rows (2021-2025 weeks 3-17), held out by season
+
+knot 4: slope fit on all five seasons {'RB': 1.3, 'WR': 1.4, 'TE': 1.2}; held-out choices {2021: {'RB': 1.3, 'WR': 1.4, 'TE': 1.3}, 2022: {'RB': 1.2, 'WR': 1.3, 'TE': 1.3}, 2023: {'RB': 1.2, 'WR': 1.4, 'TE': 1.2}, 2024: {'RB': 1.3, 'WR': 1.3, 'TE': 1.2}, 2025: {'RB': 1.2, 'WR': 1.4, 'TE': 1.2}}
+   RB   every game -0.0238 (5/5, bias +0.47 -> +0.15)   every-game START +0.0001 (0/5)   box-score START +0.0001 (0/5)
+   WR   every game -0.0225 (5/5, bias +0.61 -> +0.27)   every-game START +0.0000 (0/5)   box-score START +0.0000 (0/5)
+   TE   every game -0.0289 (5/5, bias +0.46 -> +0.11)   every-game START +0.0000 (0/5)   box-score START +0.0000 (0/5)
+   ALL  every game -0.0208 (5/5, bias +0.50 -> +0.19)   every-game START +0.0000 (0/5)   box-score START +0.0000 (0/5)
+
+knot 6: slope fit on all five seasons {'RB': 1.1, 'WR': 1.2, 'TE': 1.2}; held-out choices {2021: {'RB': 1.1, 'WR': 1.2, 'TE': 1.2}, 2022: {'RB': 1.1, 'WR': 1.2, 'TE': 1.2}, 2023: {'RB': 1.1, 'WR': 1.2, 'TE': 1.2}, 2024: {'RB': 1.1, 'WR': 1.2, 'TE': 1.2}, 2025: {'RB': 1.1, 'WR': 1.2, 'TE': 1.2}}
+   RB   every game -0.0277 (5/5, bias +0.47 -> +0.13)   every-game START +0.0000 (4/5)   box-score START +0.0001 (4/5)
+   WR   every game -0.0281 (5/5, bias +0.61 -> +0.21)   every-game START +0.0000 (1/5)   box-score START +0.0000 (1/5)
+   TE   every game -0.0345 (5/5, bias +0.46 -> -0.11)   every-game START +0.0011 (0/5)   box-score START +0.0012 (0/5)
+   ALL  every game -0.0252 (5/5, bias +0.50 -> +0.12)   every-game START +0.0002 (1/5)   box-score START +0.0002 (0/5)
+
+knot 8: slope fit on all five seasons {'RB': 1.1, 'WR': 1.2, 'TE': 1.1}; held-out choices {2021: {'RB': 1.1, 'WR': 1.2, 'TE': 1.1}, 2022: {'RB': 1.1, 'WR': 1.1, 'TE': 1.1}, 2023: {'RB': 1.1, 'WR': 1.2, 'TE': 1.1}, 2024: {'RB': 1.1, 'WR': 1.1, 'TE': 1.1}, 2025: {'RB': 1.1, 'WR': 1.2, 'TE': 1.1}}
+   RB   every game -0.0277 (5/5, bias +0.47 -> -0.04)   every-game START -0.0014 (4/5)   box-score START +0.0000 (4/5)
+   WR   every game -0.0297 (5/5, bias +0.61 -> +0.11)   every-game START -0.0011 (4/5)   box-score START -0.0005 (3/5)
+   TE   every game -0.0328 (5/5, bias +0.46 -> -0.07)   every-game START +0.0055 (1/5)   box-score START +0.0081 (1/5)
+   ALL  every game -0.0256 (5/5, bias +0.50 -> +0.04)   every-game START -0.0002 (3/5)   box-score START +0.0008 (1/5)
+

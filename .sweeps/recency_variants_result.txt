@@ -1,0 +1,97 @@
+2026-10-20 22:51:48.424 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.425 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.426 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.426 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.429 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.429 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.430 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.430 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.431 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.431 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.432 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.432 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.432 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.432 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.433 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.433 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.433 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.434 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.434 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.434 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.435 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.435 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.435 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.435 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.436 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.436 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.437 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.437 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.437 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.438 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.439 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.439 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.441 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.464 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.464 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.465 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.465 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.466 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.466 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.467 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.467 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.468 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.473 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 22:51:48.476 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+rows moved 179,911 of 191,222 trace rows; recorded shipped rate vs traced current rate: 99th pct gap 0.0005 (3-decimal rounding)
+
+=== one decay for every position and stat (shipped 0.85) ===
+ decay  START-ALL                ci yrs better     QB      RB      WR      TE
+  0.70     0.0075 [-0.0016,+0.0162]        1/5 0.0150 -0.0020  0.0055  0.0246
+  0.75     0.0027 [-0.0035,+0.0086]        2/5 0.0076 -0.0036  0.0013  0.0144
+  0.80     0.0002 [-0.0029,+0.0032]        2/5 0.0020 -0.0028 -0.0001  0.0057
+  0.90     0.0024 [-0.0005,+0.0055]        1/5 0.0012  0.0054  0.0021 -0.0018
+  0.95     0.0078 [+0.0020,+0.0138]        0/5 0.0057  0.0142  0.0064  0.0007
+  1.00     0.0158 [+0.0070,+0.0255]        0/5 0.0131  0.0254  0.0127  0.0076
+
+=== one position at a time (others shipped): that position's START dRMSE ===
+pos  decay  pos START dRMSE                ci yrs better  START-ALL
+ QB   0.70           0.0150 [-0.0054,+0.0372]        1/5     0.0026
+ QB   0.75           0.0076 [-0.0058,+0.0221]        2/5     0.0013
+ QB   0.80           0.0020 [-0.0046,+0.0094]        2/5     0.0004
+ QB   0.90           0.0012 [-0.0061,+0.0078]        2/5     0.0002
+ QB   0.95           0.0057 [-0.0085,+0.0195]        1/5     0.0010
+ QB   1.00           0.0131 [-0.0085,+0.0343]        1/5     0.0023
+ RB   0.70          -0.0020 [-0.0189,+0.0153]        3/5    -0.0006
+ RB   0.75          -0.0036 [-0.0147,+0.0081]        3/5    -0.0011
+ RB   0.80          -0.0028 [-0.0083,+0.0030]        4/5    -0.0008
+ RB   0.90           0.0054 [-0.0004,+0.0105]        1/5     0.0016
+ RB   0.95           0.0142 [+0.0031,+0.0244]        1/5     0.0041
+ RB   1.00           0.0254 [+0.0086,+0.0406]        1/5     0.0074
+ WR   0.70           0.0055 [-0.0061,+0.0160]        1/5     0.0023
+ WR   0.75           0.0013 [-0.0065,+0.0083]        2/5     0.0006
+ WR   0.80          -0.0001 [-0.0043,+0.0036]        2/5    -0.0001
+ WR   0.90           0.0021 [-0.0018,+0.0063]        2/5     0.0009
+ WR   0.95           0.0064 [-0.0014,+0.0150]        2/5     0.0026
+ WR   1.00           0.0127 [+0.0005,+0.0264]        1/5     0.0052
+ TE   0.70           0.0246 [+0.0017,+0.0462]        0/5     0.0033
+ TE   0.75           0.0144 [-0.0007,+0.0291]        1/5     0.0019
+ TE   0.80           0.0057 [-0.0021,+0.0132]        1/5     0.0007
+ TE   0.90          -0.0018 [-0.0091,+0.0063]        2/5    -0.0002
+ TE   0.95           0.0007 [-0.0137,+0.0162]        2/5     0.0001
+ TE   1.00           0.0076 [-0.0139,+0.0307]        2/5     0.0010
+
+=== one stat family at a time, every position (START-ALL) ===
+ family    0.7    0.75     0.8     0.9   0.95      1
+ volume 0.0000  0.0000  0.0000  0.0000 0.0000 0.0000
+catches 0.0003 -0.0001 -0.0003  0.0006 0.0015 0.0028
+  yards 0.0015  0.0000 -0.0005  0.0013 0.0036 0.0070
+    tds 0.0019  0.0010  0.0004 -0.0000 0.0004 0.0012
+
+=== leave one season out: each position's decay chosen on four seasons, applied together to the fifth ===
+ held-out  START-ALL                         chosen
+     2021     0.0007   QB=0.9 RB=0.8 WR=0.8 TE=0.85
+     2022    -0.0011   QB=0.9 RB=0.8 WR=0.8 TE=0.85
+     2023     0.0040   QB=0.8 RB=0.75 WR=0.8 TE=0.9
+     2024    -0.0009 QB=0.85 RB=0.75 WR=0.85 TE=0.9
+     2025     0.0114 QB=0.85 RB=0.7 WR=0.85 TE=0.95
+mean +0.0028, better in 2 of 5

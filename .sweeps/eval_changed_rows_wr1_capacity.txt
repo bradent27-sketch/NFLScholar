@@ -1,0 +1,49 @@
+.sweeps\harness_boards\wr1_capacity_2022-2025_wk3-17.parquet [variant:wr1]: 1,808 player-weeks the variant moved by more than 0.05 pts (173 players)
+
+every: n = 1,808
+  all:        n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+1808.000 12.869 13.236  13.043      7.989     7.976 -0.013 -0.039 0.013
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+TE  lowered     14.000  6.178  5.914   6.379      5.461     5.415 -0.046 -0.295  0.125
+    raised      38.000  9.304  9.763   9.682      6.893     6.904  0.011 -0.180  0.242
+WR  lowered    228.000 12.977 12.729  11.985      7.410     7.360 -0.049 -0.094 -0.009
+    raised    1528.000 13.003 13.465  13.345      8.116     8.108 -0.008 -0.036  0.020
+
+played: n = 1,757
+  all:        n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+1757.000 12.992 13.363  13.421      7.939     7.916 -0.023 -0.047 0.003
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                        
+TE  lowered     12.000  5.835  5.543   7.442      4.846     4.813 -0.034 -0.393 0.168
+    raised      37.000  9.206  9.659   9.943      6.655     6.630 -0.025 -0.209 0.209
+WR  lowered    218.000 13.176 12.930  12.535      7.314     7.278 -0.037 -0.082 0.004
+    raised    1490.000 13.117 13.582  13.686      8.076     8.054 -0.021 -0.050 0.007
+
+largest moves:
+ year  week             player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2024     6     Rashid Shaheed  WR   NO 10.22 12.22    8.30    True       NaN      NaN        1.00
+ 2024    10        CeeDee Lamb  WR  DAL 14.79 16.63    8.40    True       NaN      NaN        1.00
+ 2023    13      Ja'Marr Chase  WR  CIN 13.86 15.70   31.62    True       NaN      NaN        0.00
+ 2025    11 Jaxon Smith-Njigba  WR  SEA 16.28 17.95   20.60    True       NaN      NaN        1.00
+ 2024    10       Nico Collins  WR  HOU 15.35 17.01    0.00   False       NaN      NaN        0.00
+ 2024    11        CeeDee Lamb  WR  DAL 11.85 13.44   18.60    True       NaN      NaN        1.00
+ 2022    14       Jordan Akins  TE  HOU  6.99  5.43    1.50    True       NaN      NaN        0.00
+ 2025    10 Jaxon Smith-Njigba  WR  SEA 16.30 17.80   20.30    True       NaN      NaN        0.00
+ 2024     5        Jayden Reed  WR   GB 17.50 16.00   13.70    True       NaN      NaN        2.00
+ 2023     6  Wan'Dale Robinson  WR  NYG  5.00  6.47   14.20    True       NaN      NaN        0.00
+ 2023    12      Ja'Marr Chase  WR  CIN 16.08 17.50   12.10    True       NaN      NaN        0.00
+ 2025    13      Ja'Marr Chase  WR  CIN 20.72 22.14   18.00    True       NaN      NaN        0.00
+ 2025    13      Khalil Shakir  WR  BUF 10.88 12.30    1.50    True       NaN      NaN        0.00
+ 2024    15       Malik Nabers  WR  NYG 12.92 14.34   24.20    True       NaN      NaN        0.00
+ 2025     7   Justin Jefferson  WR  MIN 13.89 15.31   12.90    True       NaN      NaN        0.00
+ 2025    10   Justin Jefferson  WR  MIN 14.87 16.29    7.70    True       NaN      NaN        0.00
+ 2024    13       Nico Collins  WR  HOU 18.44 19.86   19.90    True       NaN      NaN        0.00
+ 2025     8  Wan'Dale Robinson  WR  NYG 10.58 11.92    7.80    True       NaN      NaN        0.00
+ 2022     8    Michael Pittman  WR  IND 13.89 15.23   12.30    True       NaN      NaN        0.00
+ 2024    17        Jerry Jeudy  WR  CLE 12.25 13.59   21.40    True       NaN      NaN        0.00
+ 2025     9   Justin Jefferson  WR  MIN 13.61 14.94   16.70    True       NaN      NaN        0.00
+ 2024    13         A.J. Brown  WR  PHI 14.85 16.18   11.60    True       NaN      NaN        0.00
+ 2022    10        Chris Olave  WR   NO 11.63 12.96    7.00    True       NaN      NaN        0.00
+ 2024     8        Cooper Kupp  WR   LA 17.50 18.83   16.10    True       NaN      NaN        0.00
+ 2022     7    DeAndre Hopkins  WR  ARI 18.68 17.35   20.30    True       NaN      NaN        0.00

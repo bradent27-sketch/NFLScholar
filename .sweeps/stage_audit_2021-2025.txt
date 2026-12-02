@@ -1,0 +1,389 @@
+2026-11-02 02:38:25.983 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.985 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.985 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.985 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.988 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.989 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.989 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.989 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.990 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.990 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.991 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.991 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.991 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.991 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.992 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.992 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.992 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.993 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.993 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.993 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.994 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.994 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.994 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.994 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.995 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.996 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.996 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.997 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.997 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.998 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.998 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:25.999 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.001 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.177 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.178 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.178 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.179 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.179 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.180 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.180 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.181 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.181 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.190 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-02 02:38:26.193 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+STAT STAGES (played box-score games, weeks 3-17). rm/scale = held-out MSE change in % of the stat's MSE
+pos                  stat         stage     n touched   sd_c mean_c    beta        beta_lo_hi  seasons_beta_gt_half  n_seasons rm_pct scale_pct  rm_seasons_worse  sc_seasons_better
+ QB      passing_attempts       matchup  2074     99%  0.968 -0.003   +0.84      +0.59..+1.11                     5          5  +0.80     -0.01                 5                  3
+ QB      passing_attempts          pace  2074     95%  0.298 -0.003   +0.82      -1.90..+3.34                     3          5  +0.07     +0.27                 3                  0
+ QB      passing_attempts   environment  2074     93%  0.173 +0.001   +3.78      +0.86..+7.03                     5          5  +0.23     -0.16                 5                  3
+ QB      passing_attempts       weather  2074     42%  0.627 -0.337   +1.49      +0.87..+2.45                     5          5  +1.11     -0.06                 5                  3
+ QB      passing_attempts       vacancy  2074     90%  0.003 +0.000  +12.70  -384.90..+350.34                     3          5  +0.00     +0.38                 3                  0
+ QB         passing_yards       matchup  2074     99%  9.067 -0.207   +1.19      +0.99..+1.42                     5          5  +2.06     -0.03                 5                  3
+ QB         passing_yards          pace  2074     95%  2.091 -0.005   +2.65      -0.54..+4.29                     4          5  +0.33     -0.09                 4                  4
+ QB         passing_yards   environment  2074     98%  5.307 +0.392   +1.17      +0.32..+1.96                     4          5  +0.69     +0.05                 4                  2
+ QB         passing_yards       weather  2074     42%  7.357 -3.895   +1.38      +0.74..+2.04                     5          5  +1.92     -0.05                 5                  3
+ QB         passing_yards       vacancy  2074     90%  0.003 -0.000 +176.89 -789.39..+1680.38                     1          5  +0.00     +0.05                 1                  0
+ QB         passing_yards   own_history  2074     97% 16.140 -3.694   +0.99      +0.73..+1.27                     5          5  +4.82     +0.12                 5                  0
+ QB           passing_tds       matchup  2074     99%  0.058 -0.002   +0.17      -1.86..+1.29                     2          5  -0.19     +0.03                 2                  3
+ QB           passing_tds          pace  2074     95%  0.013 +0.000   +2.79      -3.74..+6.26                     4          5  +0.07     +0.03                 4                  4
+ QB           passing_tds   environment  2074    100%  0.181 +0.029   +1.07      +0.90..+1.48                     5          5  +3.31     +0.03                 5                  2
+ QB           passing_tds       weather  2074     42%  0.024 -0.012   +2.02      -3.51..+4.67                     4          5  +0.15     +0.02                 4                  4
+ QB           passing_tds       vacancy  2074     90%  0.003 -0.000   +8.35    -22.22..+45.60                     2          5  +0.01     +0.32                 2                  0
+ QB           passing_tds   own_history  2074     97%  0.218 -0.056   +1.00      +0.65..+1.63                     5          5  +4.25     +0.20                 5                  0
+ QB passing_interceptions       matchup  2074    100%  0.085 -0.005   +1.06      +0.83..+1.30                     5          5  +1.12     +0.02                 5                  2
+ QB passing_interceptions          pace  2074     95%  0.006 -0.000   -5.46     -15.82..-1.30                     0          5  -0.06     -0.11                 0                  2
+ QB passing_interceptions   environment  2074     95%  0.006 +0.000   +5.44     -3.18..+12.75                     3          5  +0.05     +0.04                 3                  3
+ QB passing_interceptions       vacancy  2074     90%  0.003 -0.000   +4.60     -5.12..+22.52                     2          5  +0.01     +0.06                 2                  1
+ QB passing_interceptions   own_history  2074     97%  0.210 -0.004   +1.04      +0.82..+1.28                     5          5  +6.36     +0.11                 5                  1
+ QB      rushing_attempts       matchup  2074    100%  0.282 -0.010   +1.21      +0.66..+1.87                     5          5  +2.04     +0.18                 5                  3
+ QB      rushing_attempts          pace  2074     95%  0.041 -0.001   +0.00      -6.56..+8.04                     2          5  -0.03     +0.49                 2                  1
+ QB      rushing_attempts   environment  2074     98%  0.097 +0.002   +1.41      -0.10..+2.55                     4          5  +0.30     +0.05                 4                  3
+ QB      rushing_attempts       vacancy  2074     90%  0.003 -0.000  -19.66    -84.09..+34.26                     3          5  -0.01     +0.15                 3                  2
+ QB      rushing_attempts   own_history  2074     97%  0.708 -0.293   +0.97      +0.76..+1.14                     5          5  +9.81     +0.21                 5                  1
+ QB         rushing_yards       matchup  2071    100%  2.226 -0.115   +1.13      +0.28..+1.36                     4          5  +2.14     +0.10                 4                  4
+ QB         rushing_yards          pace  2071     95%  0.204 -0.004   +1.42      -3.94..+5.81                     4          5  +0.02     +0.06                 4                  2
+ QB         rushing_yards   environment  2071    100%  2.301 +0.047   +1.05      +0.64..+1.28                     5          5  +2.01     +0.05                 5                  3
+ QB         rushing_yards       vacancy  2071     90%  0.003 -0.000 -405.50   -685.20..-13.63                     0          5  -0.00     -0.40                 0                  4
+ QB         rushing_yards   own_history  2071     97%  4.423 -0.999   +0.97      +0.70..+1.37                     5          5  +6.45     +0.31                 5                  0
+ QB           rushing_tds       matchup  1973    100%  0.018 -0.001   +0.43      -1.42..+2.77                     3          5  -0.02     +0.24                 3                  1
+ QB           rushing_tds          pace  1973     95%  0.002 -0.000   +4.74     -9.52..+16.84                     3          5  +0.02     +0.14                 3                  2
+ QB           rushing_tds   environment  1973    100%  0.030 +0.007   -0.20      -1.93..+1.21                     2          5  -0.69     -0.25                 2                  3
+ QB           rushing_tds       vacancy  1973     90%  0.003 +0.000   +3.45     -7.18..+19.97                     2          5  +0.02     +0.22                 2                  1
+ RB      rushing_attempts       matchup  6246     95%  0.405 -0.003   +1.16      +0.73..+1.63                     5          5  +1.00     +0.03                 5                  3
+ RB      rushing_attempts          pace  6246     92%  0.088 -0.000   -0.13      -2.72..+2.89                     2          5  -0.04     +0.02                 2                  3
+ RB      rushing_attempts   environment  6246     92%  0.086 -0.004   +1.25      -1.61..+4.16                     3          5  +0.05     +0.06                 3                  2
+ RB      rushing_attempts participation  6246     29%  1.091 -0.167   +0.34      +0.16..+0.52                     1          5  -0.68     -0.92                 1                  5
+ RB      rushing_attempts       vacancy  6246     30%  2.138 +0.502   +1.17      +1.06..+1.24                     5          5 +14.27     -0.26                 5                  3
+ RB      rushing_attempts  carry_budget  6246     94%  1.330 -0.642   +0.96      +0.85..+1.13                     5          5  +9.46     +0.03                 5                  2
+ RB      rushing_attempts   own_history  6246     69%  0.956 +0.132   +0.89      +0.70..+1.09                     5          5  +2.50     +0.01                 5                  3
+ RB         rushing_yards       matchup  6246     96%  3.014 -0.022   +1.22      +0.96..+1.60                     5          5  +1.74     -0.02                 5                  3
+ RB         rushing_yards          pace  6246     92%  0.385 +0.001   +0.49      -2.63..+2.22                     3          5  -0.00     +0.03                 3                  1
+ RB         rushing_yards   environment  6246     95%  1.581 +0.024   +1.19      -0.21..+2.53                     4          5  +0.46     +0.10                 4                  3
+ RB         rushing_yards participation  6246     29%  4.548 -0.677   +0.40      -0.14..+0.55                     2          5  -0.22     -0.36                 2                  5
+ RB         rushing_yards       vacancy  6246     29%  9.180 +2.107   +1.09      +0.97..+1.18                     5          5  +6.50     -0.03                 5                  3
+ RB         rushing_yards  carry_budget  6246     94%  5.871 -2.753   +0.95      +0.85..+1.16                     5          5  +5.06     +0.02                 5                  3
+ RB         rushing_yards       top_end  6246     18%  2.758 -0.555   +1.07      +0.47..+2.43                     4          5  +0.49     +0.07                 4                  1
+ RB         rushing_yards   own_history  6246     69%  2.746 +1.133   +0.92      +0.48..+1.42                     4          5  +0.83     +0.06                 4                  2
+ RB           rushing_tds       matchup  6246     86%  0.022 -0.000   +1.01      +0.36..+1.82                     4          5  +0.17     +0.02                 4                  1
+ RB           rushing_tds          pace  6246     82%  0.003 +0.000   +3.33     -9.43..+11.49                     4          5  +0.02     +0.09                 4                  4
+ RB           rushing_tds   environment  6246     86%  0.032 +0.002   +0.99      +0.64..+1.31                     5          5  +0.34     +0.01                 5                  2
+ RB           rushing_tds participation  6246     21%  0.029 -0.003   +0.08      -0.82..+0.83                     1          5  -0.08     -0.07                 1                  4
+ RB           rushing_tds       vacancy  6246     23%  0.083 +0.014   +0.79      +0.43..+1.13                     4          5  +0.57     +0.03                 4                  2
+ RB           rushing_tds  carry_budget  6246     85%  0.003 -0.000   +3.06     -8.75..+16.10                     3          5  +0.02     +0.10                 3                  2
+ RB               targets       matchup  6246     96%  0.159 -0.004   +1.27      +0.76..+1.85                     5          5  +1.18     +0.01                 5                  2
+ RB               targets          pace  6246     92%  0.023 -0.000   +3.90      -4.72..+8.03                     4          5  +0.10     +0.02                 4                  4
+ RB               targets   environment  6246     93%  0.032 -0.002   +1.50      +0.11..+3.04                     4          5  +0.06     +0.02                 4                  2
+ RB               targets participation  6246     29%  0.341 -0.047   +0.76      +0.64..+1.17                     5          5  +0.67     -0.07                 5                  4
+ RB               targets       vacancy  6246     29%  0.611 +0.149   +1.26      +1.07..+1.37                     5          5  +9.00     -0.35                 5                  4
+ RB               targets pass_capacity  6246     93%  0.441 -0.173   +0.69      +0.55..+0.80                     5          5  +2.58     -0.64                 5                  5
+ RB               targets   own_history  6246     69%  0.336 +0.010   +0.93      +0.71..+1.11                     5          5  +2.16     +0.02                 5                  4
+ RB            receptions       matchup  6246     95%  0.140 -0.004   +1.31      +0.61..+1.68                     5          5  +1.35     -0.02                 5                  4
+ RB            receptions          pace  6246     91%  0.018 -0.000   +4.49      -3.05..+9.55                     4          5  +0.10     -0.04                 4                  4
+ RB            receptions   environment  6246     93%  0.032 -0.002   +2.13      +0.46..+3.92                     4          5  +0.13     -0.01                 4                  3
+ RB            receptions participation  6246     28%  0.275 -0.036   +0.78      +0.54..+1.40                     5          5  +0.63     -0.03                 5                  3
+ RB            receptions       vacancy  6246     30%  0.487 +0.117   +1.23      +1.00..+1.58                     5          5  +7.53     -0.19                 5                  3
+ RB            receptions pass_capacity  6246     93%  0.350 -0.135   +0.69      +0.46..+0.76                     4          5  +2.19     -0.55                 4                  5
+ RB            receptions   own_history  6246     69%  0.282 -0.003   +0.96      +0.80..+1.24                     5          5  +2.20     +0.04                 5                  4
+ RB       receiving_yards       matchup  6246     96%  1.273 -0.050   +1.04      +0.66..+1.34                     5          5  +0.72     +0.03                 5                  0
+ RB       receiving_yards          pace  6246     92%  0.134 -0.000   +6.42     +0.98..+11.51                     5          5  +0.08     -0.16                 5                  4
+ RB       receiving_yards   environment  6246     95%  0.484 -0.023   +1.72      +0.48..+3.26                     4          5  +0.23     +0.01                 4                  3
+ RB       receiving_yards participation  6246     29%  2.155 -0.268   +0.90      +0.46..+1.41                     4          5  +0.55     +0.01                 4                  2
+ RB       receiving_yards       vacancy  6246     29%  3.782 +0.858   +1.26      +0.88..+1.61                     5          5  +4.43     -0.10                 5                  3
+ RB       receiving_yards pass_capacity  6246     93%  2.765 -1.020   +0.64      +0.53..+0.71                     5          5  +1.02     -0.44                 5                  5
+ RB       receiving_yards   own_history  6246     69%  2.920 -0.051   +0.98      +0.66..+1.17                     5          5  +2.46     +0.04                 5                  2
+ WR               targets       matchup 10022     97%  0.304 -0.004   +1.12      +1.02..+1.55                     5          5  +1.80     +0.00                 5                  3
+ WR               targets          pace 10022     93%  0.045 +0.000   +0.44      -3.17..+2.42                     3          5  -0.00     +0.04                 3                  1
+ WR               targets   environment 10022     93%  0.033 -0.001   -0.01      -5.43..+2.11                     2          5  -0.02     +0.03                 2                  2
+ WR               targets participation 10022     59%  0.115 -0.103   +0.04      -0.29..+0.75                     1          5  -0.38     -0.35                 1                  4
+ WR               targets       vacancy 10022     65%  0.666 +0.328   +1.17      +1.06..+1.37                     5          5  +9.87     -0.17                 5                  4
+ WR               targets pass_capacity 10022     97%  0.658 -0.468   +0.83      +0.75..+0.89                     5          5  +6.90     -0.29                 5                  5
+ WR               targets   own_history 10022     66%  0.505 +0.061   +0.97      +0.78..+1.20                     5          5  +2.65     +0.03                 5                  2
+ WR            receptions       matchup 10022     97%  0.213 -0.002   +0.99      +0.76..+1.86                     5          5  +1.22     +0.07                 5                  0
+ WR            receptions          pace 10022     93%  0.029 +0.000   +1.22      -3.25..+3.84                     3          5  +0.03     +0.06                 3                  1
+ WR            receptions   environment 10022     95%  0.057 -0.000   +1.08      -0.63..+1.59                     4          5  +0.10     +0.02                 4                  1
+ WR            receptions participation 10022     58%  0.078 -0.065   +0.19      -0.25..+0.88                     1          5  -0.19     -0.17                 1                  4
+ WR            receptions       vacancy 10022     64%  0.422 +0.205   +1.15      +1.06..+1.38                     5          5  +6.71     -0.09                 5                  4
+ WR            receptions pass_capacity 10022     97%  0.429 -0.299   +0.88      +0.76..+1.06                     5          5  +5.93     -0.05                 5                  3
+ WR            receptions   own_history 10022     66%  0.333 +0.010   +0.95      +0.74..+1.15                     5          5  +1.90     +0.02                 5                  2
+ WR       receiving_yards       matchup 10022     97%  2.990 -0.017   +0.97      +0.41..+1.80                     4          5  +0.99     +0.09                 4                  0
+ WR       receiving_yards          pace 10022     93%  0.365 +0.002   +1.98      +0.74..+3.52                     5          5  +0.04     -0.01                 5                  4
+ WR       receiving_yards   environment 10022     96%  0.951 +0.015   +1.78      -0.21..+2.92                     4          5  +0.27     -0.02                 4                  4
+ WR       receiving_yards participation 10022     59%  1.017 -0.774   +0.77      +0.20..+1.39                     4          5  +0.11     +0.01                 4                  4
+ WR       receiving_yards       vacancy 10022     65%  5.434 +2.565   +1.06      +0.87..+1.23                     5          5  +3.97     +0.05                 5                  3
+ WR       receiving_yards pass_capacity 10022     97%  5.540 -3.773   +0.94      +0.79..+1.21                     5          5  +4.78     +0.06                 5                  3
+ WR       receiving_yards       top_end 10022     16%  5.454 -0.966   +0.97      +0.76..+1.16                     5          5  +1.21     +0.01                 5                  1
+ WR       receiving_yards   own_history 10022     67%  3.789 +0.825   +0.98      +0.77..+1.22                     5          5  +1.23     +0.02                 5                  1
+ WR         receiving_tds       matchup 10022     90%  0.014 -0.000   -0.10      -2.13..+1.43                     2          5  -0.11     -0.03                 2                  3
+ WR         receiving_tds          pace 10022     87%  0.003 +0.000   -2.13     -11.99..+3.52                     2          5  -0.01     +0.02                 2                  2
+ WR         receiving_tds   environment 10022     91%  0.015 +0.001   +1.67      -0.18..+2.62                     4          5  +0.26     +0.00                 4                  4
+ WR         receiving_tds participation 10022     52%  0.007 -0.005   +2.18      +0.99..+3.73                     5          5  +0.13     -0.03                 5                  4
+ WR         receiving_tds       vacancy 10022     40%  0.046 +0.016   +0.23      -0.46..+1.16                     2          5  -0.40     -0.31                 2                  4
+ WR         receiving_tds pass_capacity 10022     88%  0.003 -0.000   +2.90      +0.37..+6.98                     4          5  +0.02     +0.01                 4                  2
+ TE               targets       matchup  5038     99%  0.221 +0.002   +1.11      +0.10..+1.33                     4          5  +1.43     +0.07                 4                  2
+ TE               targets          pace  5038     95%  0.032 -0.000   +2.51      -0.71..+6.27                     4          5  +0.10     +0.04                 4                  3
+ TE               targets   environment  5038     93%  0.022 -0.001   +1.33      -6.99..+9.30                     3          5  +0.02     +0.22                 3                  0
+ TE               targets participation  5038     74%  0.099 -0.097   -0.28      -1.32..+0.41                     0          5  -0.76     -0.69                 0                  4
+ TE               targets       weather  5038     25%  0.046 -0.009   +0.30      -9.24..+5.49                     2          5  -0.01     +0.18                 2                  1
+ TE               targets       vacancy  5038     86%  0.388 +0.111   +1.21      +0.84..+1.66                     5          5  +4.96     +0.08                 5                  3
+ TE               targets pass_capacity  5038     99%  0.479 -0.310   +0.63      +0.46..+0.87                     3          5  +2.05     -1.01                 3                  4
+ TE               targets   own_history  5038     57%  0.384 +0.229   +1.15      +1.02..+1.34                     5          5  +5.55     -0.06                 5                  3
+ TE            receptions       matchup  5038     98%  0.172 +0.000   +0.97      -0.02..+1.29                     4          5  +0.98     +0.10                 4                  0
+ TE            receptions          pace  5038     94%  0.023 -0.000   +3.55      -0.31..+6.14                     4          5  +0.11     -0.05                 4                  3
+ TE            receptions   environment  5038     96%  0.038 -0.001   +1.02      -2.07..+2.42                     3          5  +0.05     +0.09                 3                  0
+ TE            receptions participation  5038     73%  0.072 -0.069   -0.05      -1.04..+0.67                     2          5  -0.40     -0.31                 2                  3
+ TE            receptions       weather  5038     25%  0.059 -0.011   +1.10      -4.95..+4.03                     3          5  +0.06     +0.16                 3                  0
+ TE            receptions       vacancy  5038     85%  0.274 +0.078   +1.22      +0.77..+1.75                     5          5  +3.60     +0.04                 5                  3
+ TE            receptions pass_capacity  5038     98%  0.337 -0.218   +0.60      +0.43..+0.89                     3          5  +1.19     -0.81                 3                  4
+ TE            receptions   own_history  5038     57%  0.305 +0.162   +1.17      +1.03..+1.33                     5          5  +4.70     -0.07                 5                  4
+ TE       receiving_yards       matchup  5038     99%  2.082 -0.025   +0.98      +0.03..+1.40                     4          5  +0.93     +0.08                 4                  0
+ TE       receiving_yards          pace  5038     94%  0.244 -0.001   +4.24      -1.43..+8.19                     4          5  +0.10     -0.05                 4                  3
+ TE       receiving_yards   environment  5038     97%  0.847 -0.010   +1.37      +0.19..+2.27                     4          5  +0.28     +0.04                 4                  3
+ TE       receiving_yards participation  5038     73%  0.762 -0.686   +0.10      -0.93..+1.45                     1          5  -0.20     -0.12                 1                  4
+ TE       receiving_yards       weather  5038     25%  1.019 -0.182   +1.18      -2.54..+2.31                     3          5  +0.12     +0.15                 3                  1
+ TE       receiving_yards       vacancy  5038     85%  2.805 +0.809   +1.21      +0.53..+2.11                     5          5  +2.43     +0.13                 5                  3
+ TE       receiving_yards pass_capacity  5038     98%  3.567 -2.245   +0.58      +0.41..+0.92                     3          5  +0.61     -0.67                 3                  4
+ TE       receiving_yards       top_end  5038      3%  4.080 -0.129   +1.97      -2.74..+2.67                     4          5  +0.71     -0.06                 4                  3
+ TE       receiving_yards   own_history  5038     57%  3.256 +1.844   +1.17      +1.03..+1.49                     5          5  +3.66     -0.03                 5                  2
+ TE         receiving_tds       matchup  5038     90%  0.013 -0.000   +0.17      -1.43..+1.59                     2          5  -0.06     -0.00                 2                  4
+ TE         receiving_tds          pace  5038     86%  0.002 +0.000   +5.47    -23.99..+19.19                     4          5  +0.02     +0.15                 4                  3
+ TE         receiving_tds   environment  5038     90%  0.014 +0.001   +1.02      -0.75..+3.09                     3          5  +0.11     +0.10                 3                  0
+ TE         receiving_tds participation  5038     65%  0.006 -0.005   +0.34      -0.83..+1.63                     3          5  -0.01     -0.01                 3                  4
+ TE         receiving_tds       weather  5038     23%  0.008 -0.001   +3.27      -7.86..+5.73                     4          5  +0.07     -0.03                 4                  4
+ TE         receiving_tds       vacancy  5038     68%  0.026 +0.005   +0.48      -0.46..+1.15                     3          5  -0.01     +0.01                 3                  2
+ TE         receiving_tds pass_capacity  5038     87%  0.003 -0.000   -1.08      -2.02..+1.65                     1          5  -0.02     -0.02                 1                  4
+
+POINTS CHAIN (every played row; chain check max |diff| 0.000)
+pos         stage     n touched  sd_c mean_c  beta   beta_lo_hi  seasons_beta_gt_half  n_seasons rm_pct scale_pct  rm_seasons_worse  sc_seasons_better
+ QB          line  2338     89% 1.238 -0.130 +0.94 +0.67..+1.47                     5          5  +2.00     +0.15                 5                  3
+ QB          luck  2338     87% 0.305 +0.023 +0.43 -1.69..+3.19                     3          5  -0.02     +0.15                 3                  1
+ RB          line  6246     95% 0.410 +0.078 +1.44 +1.08..+2.26                     5          5  +0.83     -0.03                 5                  2
+ RB season_anchor  6246     89% 0.293 +0.015 +0.61 -0.48..+2.07                     2          5  +0.04     +0.07                 2                  4
+ WR          line 10022     96% 0.496 +0.266 +0.54 +0.23..+1.34                     1          5  +0.07     -0.11                 1                  4
+ WR season_anchor 10022     86% 0.435 +0.028 +1.30 +0.94..+1.76                     5          5  +0.72     -0.01                 5                  2
+ WR  questionable 10022      5% 0.864 -0.084 +1.04 +0.32..+1.48                     4          5  +0.52     +0.04                 4                  0
+ WR          luck 10022     84% 0.382 -0.001 +0.84 +0.34..+1.58                     4          5  +0.23     +0.02                 4                  4
+ TE          line  5038     97% 0.402 +0.493 +1.68 +1.28..+2.05                     5          5  +3.79     -0.66                 5                  4
+ TE          luck  5038     91% 0.541 -0.009 +0.35 -0.11..+0.85                     1          5  -0.32     -0.40                 1                  4
+ALL          line 23644     95% 0.601 +0.225 +1.03 +0.80..+1.28                     5          5  +1.14     +0.02                 5                  0
+ALL season_anchor 23644     60% 0.385 +0.016 +1.15 +0.78..+1.75                     5          5  +0.31     +0.02                 5                  2
+ALL  questionable 23644      2% 0.864 -0.036 +1.04 +0.32..+1.48                     4          5  +0.22     +0.02                 4                  0
+ALL          luck 23644     64% 0.429 +0.000 +0.57 +0.46..+0.68                     4          5  +0.05     -0.06                 4                  5
+
+POINTS CHAIN (START pool; chain check max |diff| 0.000)
+pos         stage     n touched  sd_c mean_c  beta   beta_lo_hi  seasons_beta_gt_half  n_seasons rm_pct scale_pct  rm_seasons_worse  sc_seasons_better
+ QB          line  1800    100% 1.123 -0.393 +1.05 +0.64..+1.49                     5          5  +2.73     +0.18                 5                  1
+ QB          luck  1800     98% 0.309 +0.012 +0.72 -1.53..+4.04                     3          5  +0.07     +0.31                 3                  1
+ RB          line  3000     99% 0.463 -0.128 +1.07 +0.70..+1.55                     5          5  +0.46     +0.03                 5                  0
+ RB season_anchor  3000     98% 0.359 +0.021 +0.57 -1.11..+2.03                     3          5  +0.03     +0.12                 3                  4
+ WR          line  4125    100% 0.486 +0.523 +0.70 +0.30..+1.52                     3          5  +0.35     +0.00                 3                  4
+ WR season_anchor  4125     98% 0.531 +0.032 +1.18 +0.74..+1.95                     5          5  +0.65     +0.04                 5                  2
+ WR  questionable  4125      7% 0.486 -0.151 +1.11 +0.30..+1.54                     4          5  +0.77     +0.05                 4                  3
+ WR          luck  4125     96% 0.426 -0.043 +0.73 +0.19..+1.65                     4          5  +0.14     +0.01                 4                  4
+ TE          line  1500    100% 0.564 +0.514 +1.30 +0.36..+2.21                     4          5  +2.06     +0.14                 4                  3
+ TE          luck  1500     99% 0.615 -0.035 +0.62 +0.23..+1.08                     2          5  +0.19     -0.08                 2                  3
+ALL          line 10425    100% 0.752 +0.176 +0.97 +0.66..+1.23                     5          5  +1.00     +0.02                 5                  2
+ALL season_anchor 10425     67% 0.467 +0.019 +1.03 +0.36..+1.64                     4          5  +0.28     +0.04                 4                  0
+ALL  questionable 10425      3% 0.486 -0.060 +1.11 +0.30..+1.54                     4          5  +0.32     +0.02                 4                  3
+ALL          luck 10425     69% 0.449 -0.020 +0.68 +0.61..+0.85                     5          5  +0.09     -0.02                 5                  4
+
+POINTS FROM THE DISPLAYED STAT LINE (forward-chained line), pooled RMSE over the held-out seasons
+variant  from_stats  from_stats_line    raw  shipped
+pos                                                 
+QB            7.678            7.470  7.808    7.752
+RB            6.049            6.033  6.064    6.044
+TE            5.037            4.946  5.110    5.021
+WR            6.025            5.996  6.042    6.024
+
+ERROR MAP (START pool, played, weeks 3-17; resid = actual - final). err_share vs row_share = where the error sits
+pos           segment                  value    n row_share err_share  proj  bias rmse slope seasons_same_sign
+ QB              tier                 q1 low  360       20%       19% 13.93 -0.78 7.31  0.58               3/5
+ QB              tier                     q2  360       20%       19% 15.60 -0.51 7.36  0.52               4/5
+ QB              tier                     q3  363       20%       20% 16.77 -0.17 7.57  1.82               3/5
+ QB              tier                     q4  358       20%       20% 18.34 -0.63 7.63  1.59               5/5
+ QB              tier                q5 high  359       20%       22% 21.52 -0.33 7.95  0.78               3/5
+ QB            window                  wk3-5  360       20%       19% 17.66 -0.14 7.35  1.19               2/5
+ QB            window                  wk6-9  480       27%       26% 17.11 -0.42 7.41  0.81               3/5
+ QB            window                wk10-13  480       27%       25% 17.07 -0.81 7.34  0.98               3/5
+ QB            window                wk14-17  480       27%       31% 17.19 -0.48 8.10  1.12               3/5
+ QB          evidence                    1-2  182       10%        8% 16.78 -1.05 6.58  1.31               5/5
+ QB          evidence                    3-5  488       27%       27% 17.00 -0.62 7.59  0.97               4/5
+ QB          evidence                     6+ 1129       63%       65% 17.40 -0.33 7.71  0.95               4/5
+ QB             prior        no prior season  183       10%        9% 14.94 -0.01 7.24  1.39               3/5
+ QB             prior       own prior season 1617       90%       91% 17.49 -0.54 7.60  1.00               4/5
+ QB            rookie            rookie-like  182       10%        9% 14.93 +0.02 7.25  1.40               2/5
+ QB            rookie                veteran 1618       90%       91% 17.49 -0.54 7.60  1.00               4/5
+ QB          spread_b               dog 7.5+  136        8%        8% 14.81 -1.19 7.81  0.57               3/5
+ QB          spread_b              dog 3-7.5  415       23%       22% 15.78 -0.94 7.40  0.96               5/5
+ QB          spread_b                   pick  604       34%       34% 16.99 -0.37 7.64  1.06               3/5
+ QB          spread_b              fav 3-7.5  446       25%       25% 18.44 -0.15 7.67  1.05               4/5
+ QB          spread_b               fav 7.5+  198       11%       10% 19.93 -0.13 7.32  0.53               2/5
+ QB     teammates_out                   none  744       41%       43% 17.44 +0.11 7.76  1.01               3/5
+ QB     teammates_out                 <8 pts  195       11%       10% 17.10 -0.97 7.15  0.85               4/5
+ QB     teammates_out                   8-16  415       23%       22% 17.47 -1.08 7.37  1.14               5/5
+ QB     teammates_out                    16+  446       25%       25% 16.70 -0.70 7.60  0.89               3/5
+ QB       earner_rank                      1 1768       98%       98% 17.28 -0.44 7.55  1.00               4/5
+ QB              form proj far below own avg  316       18%       19% 17.77 -0.77 7.89  0.87               4/5
+ QB              form                  below  351       20%       21% 17.89 -0.19 7.78  1.02               2/5
+ QB              form                   near  318       18%       18% 17.40 -0.23 7.72  0.84               3/5
+ QB              form                  above  341       19%       19% 17.10 -0.57 7.55  1.27               5/5
+ QB              form proj far above own avg  473       26%       23% 16.35 -0.61 7.09  1.04               4/5
+ QB vacancy_recipient             no vacancy 1800      100%      100% 17.23 -0.48 7.57  1.01               4/5
+ QB      capacity_cut             about none 1800      100%      100% 17.23 -0.48 7.57  1.01               4/5
+ QB       recal_moved                  0.5-3   69        4%        4% 16.62 +0.99 7.30  0.70               3/5
+ QB       recal_moved                     3+ 1694       94%       94% 17.33 -0.52 7.58  1.03               4/5
+ RB              tier                 q1 low  601       20%       14%  7.89 -0.06 6.36  0.94               2/5
+ RB              tier                     q2  600       20%       18% 10.14 +0.43 7.18  0.89               3/5
+ RB              tier                     q3  600       20%       19% 12.31 -0.14 7.34  1.17               3/5
+ RB              tier                     q4  600       20%       20% 14.54 +0.11 7.64  0.97               2/5
+ RB              tier                q5 high  599       20%       28% 18.21 -0.07 8.97  0.90               2/5
+ RB            window                  wk3-5  600       20%       22% 12.91 +0.20 7.93  0.88               4/5
+ RB            window                  wk6-9  800       27%       26% 12.48 +0.05 7.47  1.07               4/5
+ RB            window                wk10-13  800       27%       25% 12.56 -0.08 7.26  1.05               3/5
+ RB            window                wk14-17  800       27%       27% 12.58 +0.08 7.60  0.88               3/5
+ RB          evidence                    1-2  269        9%       10% 12.43 -0.38 7.79  0.67               3/5
+ RB          evidence                    3-5  746       25%       25% 12.57 +0.25 7.56  1.04               4/5
+ RB          evidence                     6+ 1971       66%       65% 12.68 +0.05 7.52  0.99               3/5
+ RB             prior        no prior season  371       12%       12% 10.53 +1.28 7.31  1.13               5/5
+ RB             prior       own prior season 2629       88%       88% 12.91 -0.12 7.58  1.00               4/5
+ RB            rookie            rookie-like  363       12%       11% 10.56 +1.34 7.35  1.10               5/5
+ RB            rookie                veteran 2637       88%       89% 12.90 -0.12 7.57  1.00               4/5
+ RB          spread_b               dog 7.5+  320       11%        9% 11.50 -0.09 7.06  1.18               2/5
+ RB          spread_b              dog 3-7.5  770       26%       24% 12.01 -0.34 7.28  0.76               4/5
+ RB          spread_b                   pick  958       32%       32% 12.64 +0.02 7.59  0.89               4/5
+ RB          spread_b              fav 3-7.5  649       22%       23% 13.36 +0.52 7.79  1.15               4/5
+ RB          spread_b               fav 7.5+  295       10%       11% 13.79 +0.38 8.09  1.01               4/5
+ RB     teammates_out                   none 1259       42%       40% 12.49 -0.05 7.38  0.90               4/5
+ RB     teammates_out                 <8 pts  317       11%        9% 13.29 -0.23 6.92  1.01               3/5
+ RB     teammates_out                   8-16  676       23%       23% 12.78 +0.28 7.67  1.16               4/5
+ RB     teammates_out                    16+  748       25%       28% 12.38 +0.14 7.95  0.92               2/5
+ RB       earner_rank                      1 1713       57%       61% 14.02 -0.00 7.82  0.98               2/5
+ RB       earner_rank                      2  936       31%       29% 11.12 +0.16 7.23  1.01               2/5
+ RB       earner_rank                      3  233        8%        6%  9.67 -0.35 6.78  0.88               3/5
+ RB       earner_rank                      4   99        3%        3%  9.94 +1.23 7.49  0.87               4/5
+ RB              form proj far below own avg  583       19%       22% 14.02 +0.01 8.04  0.95               2/5
+ RB              form                  below  593       20%       21% 12.87 -0.07 7.82  0.89               3/5
+ RB              form                   near  675       22%       19% 11.98 -0.39 6.97  0.98               3/5
+ RB              form                  above  600       20%       19% 11.97 -0.05 7.41  1.06               2/5
+ RB              form proj far above own avg  535       18%       18% 12.42 +0.96 7.57  0.98               4/5
+ RB vacancy_recipient             no vacancy 2027       68%       68% 12.83 -0.16 7.60  1.00               4/5
+ RB vacancy_recipient      vacancy moved him  973       32%       32% 12.15 +0.50 7.44  0.97               5/5
+ RB      capacity_cut                 cut 2+ 1375       46%       46% 12.85 +0.30 7.57  0.97               3/5
+ RB      capacity_cut              cut 0.5-2  222        7%        6%  9.52 +0.17 6.76  0.88               2/5
+ RB      capacity_cut             about none 1026       34%       35% 12.85 -0.31 7.60  0.91               3/5
+ RB      capacity_cut                 raised  377       13%       13% 12.94 +0.06 7.75  1.20               2/5
+ RB       recal_moved                  0.5-3  599       20%       17% 11.23 -0.05 6.96  1.03               2/5
+ RB       recal_moved                     3+ 2362       79%       82% 13.01 +0.07 7.69  0.98               3/5
+ WR              tier                 q1 low  828       20%       13%  8.49 -0.34 6.18  0.85               3/5
+ WR              tier                     q2  824       20%       16% 10.30 -0.37 6.82  1.64               4/5
+ WR              tier                     q3  826       20%       18% 11.99 +0.02 7.32  1.92               2/5
+ WR              tier                     q4  824       20%       24% 13.82 +0.23 8.45  0.71               2/5
+ WR              tier                q5 high  823       20%       28% 17.17 -0.25 9.06  0.96               3/5
+ WR            window                  wk3-5  825       20%       22% 12.50 +0.21 7.95  1.04               2/5
+ WR            window                  wk6-9 1100       27%       24% 12.40 -0.47 7.21  0.95               5/5
+ WR            window                wk10-13 1100       27%       26% 12.13 -0.24 7.47  1.06               3/5
+ WR            window                wk14-17 1100       27%       29% 12.41 +0.02 7.97  1.05               1/5
+ WR          evidence                    1-2  348        8%        8% 12.14 +0.36 7.65  0.95               3/5
+ WR          evidence                    3-5 1031       25%       24% 12.38 -0.47 7.54  1.03               4/5
+ WR          evidence                     6+ 2739       66%       67% 12.37 -0.09 7.68  1.03               3/5
+ WR             prior        no prior season  456       11%       11% 10.79 +0.91 7.67  1.01               4/5
+ WR             prior       own prior season 3669       89%       89% 12.54 -0.27 7.63  1.05               3/5
+ WR            rookie            rookie-like  454       11%       11% 10.80 +0.91 7.69  1.01               4/5
+ WR            rookie                veteran 3671       89%       89% 12.54 -0.27 7.63  1.05               3/5
+ WR          spread_b               dog 7.5+  386        9%        8% 11.18 -0.28 7.23  0.99               3/5
+ WR          spread_b              dog 3-7.5 1044       25%       26% 11.86 -0.25 7.73  1.07               3/5
+ WR          spread_b                   pick 1324       32%       31% 12.39 -0.23 7.50  1.05               3/5
+ WR          spread_b              fav 3-7.5  952       23%       25% 12.91 +0.11 7.88  0.98               3/5
+ WR          spread_b               fav 7.5+  417       10%       10% 13.27 -0.05 7.69  0.96               3/5
+ WR     teammates_out                   none 1728       42%       41% 12.29 +0.02 7.60  0.99               2/5
+ WR     teammates_out                 <8 pts  452       11%       12% 12.83 -0.01 7.89  0.99               3/5
+ WR     teammates_out                   8-16  892       22%       20% 12.47 -0.55 7.42  1.09               4/5
+ WR     teammates_out                    16+ 1053       26%       27% 12.14 -0.12 7.79  1.04               2/5
+ WR       earner_rank                      1 1844       45%       50% 14.02 +0.27 8.10  0.91               3/5
+ WR       earner_rank                      2 1438       35%       34% 11.62 -0.30 7.53  1.04               4/5
+ WR       earner_rank                      3  648       16%       12% 10.11 -0.83 6.75  0.84               5/5
+ WR       earner_rank                      4  184        4%        3%  9.25 -0.73 6.75  0.99               5/5
+ WR              form proj far below own avg  955       23%       25% 13.35 +0.04 7.95  0.97               3/5
+ WR              form                  below  836       20%       20% 12.30 +0.04 7.58  0.97               3/5
+ WR              form                   near  779       19%       17% 11.99 +0.09 7.33  1.09               3/5
+ WR              form                  above  805       20%       19% 11.88 -0.50 7.62  1.12               4/5
+ WR              form proj far above own avg  743       18%       18% 12.01 -0.45 7.67  0.92               3/5
+ WR vacancy_recipient             no vacancy 1461       35%       34% 12.16 -0.13 7.44  0.93               4/5
+ WR vacancy_recipient      vacancy moved him 2664       65%       66% 12.45 -0.15 7.75  1.06               3/5
+ WR      capacity_cut                 cut 2+ 3241       79%       80% 12.42 -0.09 7.69  1.06               3/5
+ WR      capacity_cut              cut 0.5-2  133        3%        2% 10.53 -0.49 6.72  1.07               3/5
+ WR      capacity_cut             about none  275        7%        7% 12.37 -0.23 7.76  0.83               4/5
+ WR      capacity_cut                 raised  476       12%       11% 12.37 -0.35 7.49  0.90               3/5
+ WR       recal_moved                   <0.5  177        4%        4% 11.37 +0.31 7.14  0.76               3/5
+ WR       recal_moved                  0.5-3 1809       44%       41% 12.15 -0.44 7.40  1.07               4/5
+ WR       recal_moved                     3+ 2139       52%       55% 12.60 +0.07 7.87  1.00               2/5
+ TE              tier                 q1 low  302       20%       15%  7.14 +0.26 5.84 -0.13               3/5
+ TE              tier                     q2  301       20%       15%  8.37 +0.46 5.90 -0.22               4/5
+ TE              tier                     q3  298       20%       17%  9.44 -0.02 6.23  1.04               2/5
+ TE              tier                     q4  299       20%       26% 10.78 +0.67 7.67  0.15               4/5
+ TE              tier                q5 high  300       20%       26% 13.94 -0.02 7.73  0.65               3/5
+ TE            window                  wk3-5  300       20%       20%  9.56 +0.44 6.78  1.06               5/5
+ TE            window                  wk6-9  400       27%       26% 10.01 +0.55 6.60  0.82               4/5
+ TE            window                wk10-13  400       27%       25% 10.02 -0.32 6.55  0.90               3/5
+ TE            window                wk14-17  400       27%       29% 10.05 +0.45 6.98  0.91               4/5
+ TE          evidence                    1-2  121        8%        8%  9.40 +0.39 6.63  0.87               3/5
+ TE          evidence                    3-5  366       24%       24%  9.73 +0.47 6.62  1.16               5/5
+ TE          evidence                     6+ 1007       67%       68% 10.08 +0.20 6.79  0.82               3/5
+ TE             prior        no prior season  141        9%        9%  9.65 +0.56 6.42  0.88               4/5
+ TE             prior       own prior season 1359       91%       91%  9.96 +0.24 6.76  0.91               3/5
+ TE            rookie            rookie-like  137        9%        8%  9.70 +0.68 6.46  0.84               5/5
+ TE            rookie                veteran 1363       91%       92%  9.96 +0.23 6.75  0.91               3/5
+ TE          spread_b               dog 7.5+  139        9%        8%  9.46 -0.64 6.20  1.34               3/5
+ TE          spread_b              dog 3-7.5  329       22%       21%  9.49 +0.27 6.52  1.10               3/5
+ TE          spread_b                   pick  494       33%       34%  9.89 +0.25 6.82  0.90               4/5
+ TE          spread_b              fav 3-7.5  365       24%       26% 10.20 +0.75 6.97  0.78               5/5
+ TE          spread_b               fav 7.5+  169       11%       11% 10.77 +0.10 6.78  0.60               3/5
+ TE     teammates_out                   none  626       42%       42%  9.72 +0.56 6.71  0.86               5/5
+ TE     teammates_out                 <8 pts  125        8%       10% 10.27 -0.13 7.47  0.60               3/5
+ TE     teammates_out                   8-16  354       24%       22%  9.86 +0.09 6.49  0.76               4/5
+ TE     teammates_out                    16+  395       26%       26% 10.22 +0.09 6.71  1.15               3/5
+ TE       earner_rank                      1 1360       91%       92% 10.13 +0.34 6.78  0.88               4/5
+ TE       earner_rank                      2  130        9%        8%  8.00 -0.21 6.30  0.72               2/5
+ TE              form proj far below own avg  226       15%       17% 10.18 +0.86 7.11  0.92               5/5
+ TE              form                  below  299       20%       19%  9.91 +0.43 6.65  0.94               3/5
+ TE              form                   near  307       20%       19%  9.66 -0.07 6.53  0.78               3/5
+ TE              form                  above  333       22%       24%  9.86 +0.31 7.05  0.78               4/5
+ TE              form proj far above own avg  329       22%       20% 10.13 +0.04 6.40  1.05               3/5
+ TE vacancy_recipient             no vacancy  492       33%       36%  9.86 +0.28 7.03  0.86               4/5
+ TE vacancy_recipient      vacancy moved him 1008       67%       64%  9.96 +0.26 6.58  0.92               4/5
+ TE      capacity_cut                 cut 2+ 1099       73%       77%  9.90 +0.45 6.89  0.94               4/5
+ TE      capacity_cut              cut 0.5-2  108        7%        5%  8.92 -0.65 5.66  0.80               3/5
+ TE      capacity_cut             about none  102        7%        4%  9.79 -0.42 5.47  0.79               3/5
+ TE      capacity_cut                 raised  191       13%       13% 10.79 +0.10 6.92  0.79               3/5
+ TE       recal_moved                  0.5-3  597       40%       42% 10.15 +0.43 6.92  1.09               4/5
+ TE       recal_moved                     3+  853       57%       56%  9.80 +0.21 6.66  0.78               4/5

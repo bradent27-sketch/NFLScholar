@@ -1,0 +1,115 @@
+=== v2_no_td_matchup (switched off) - 29290 player-weeks
+  points: 40.1% of players move by more than 0.05; among them mean |change| 0.18, largest 1.63; mean change +0.002
+    QB: 55.7% moved, mean |change| 0.32, mean change +0.005
+    RB: 42.6% moved, mean |change| 0.18, mean change +0.001
+    TE: 35.4% moved, mean |change| 0.15, mean change +0.002
+    WR: 37.3% moved, mean |change| 0.13, mean change +0.001
+  stats moved (mean |change| / mean): passing_tds 6.24%, rushing_attempts 0.00%, rushing_yards 0.00%, rushing_tds 11.03%, targets 0.06%, receptions 0.06%, receiving_yards 0.05%, receiving_tds 9.65%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    QB points           n= 1501  RMSE 7.521 -> 7.515 (-0.0056, -0.07%)
+    QB passing_tds      n= 1580  RMSE 1.103 -> 1.095 (-0.0078, -0.70%)
+    QB rushing_tds      n= 1185  RMSE 0.460 -> 0.460 (-0.0002, -0.05%)
+    RB points           n= 2900  RMSE 7.042 -> 7.050 (+0.0086, +0.12%)
+    RB rushing_tds      n= 3118  RMSE 0.582 -> 0.582 (-0.0002, -0.04%)
+    RB receiving_tds    n= 2242  RMSE 0.313 -> 0.313 (-0.0004, -0.13%)
+    TE points           n= 2008  RMSE 5.903 -> 5.903 (+0.0001, +0.00%)
+    TE receiving_yards  n=  225  RMSE 21.669 -> 21.652 (-0.0174, -0.08%)
+    TE receiving_tds    n= 2491  RMSE 0.482 -> 0.480 (-0.0012, -0.25%)
+    WR points           n= 4030  RMSE 7.007 -> 7.006 (-0.0018, -0.03%)
+    WR targets          n=  340  RMSE 3.060 -> 3.057 (-0.0026, -0.09%)
+    WR receptions       n=  350  RMSE 2.376 -> 2.372 (-0.0040, -0.17%)
+    WR receiving_yards  n=  427  RMSE 30.436 -> 30.405 (-0.0311, -0.10%)
+    WR receiving_tds    n= 4816  RMSE 0.506 -> 0.505 (-0.0009, -0.17%)
+  touchdowns as a prop reads them (P(1 or more) = 1 - exp(-projection); positive = worse):
+    QB passing_tds    n= 1580  anytime-TD Brier 0.1712 -> 0.1699 (-0.00123, -0.72%)
+    QB rushing_tds    n= 1185  anytime-TD Brier 0.1313 -> 0.1305 (-0.00074, -0.56%)
+    RB rushing_tds    n= 3118  anytime-TD Brier 0.1787 -> 0.1787 (-0.00000, -0.00%)
+    RB receiving_tds  n= 2242  anytime-TD Brier 0.0750 -> 0.0748 (-0.00020, -0.27%)
+    TE receiving_tds  n= 2491  anytime-TD Brier 0.1441 -> 0.1436 (-0.00045, -0.31%)
+    WR receiving_tds  n= 4816  anytime-TD Brier 0.1670 -> 0.1665 (-0.00059, -0.35%)
+
+=== v2_td_matchup_audit (switched off) - 29290 player-weeks
+  points: 38.2% of players move by more than 0.05; among them mean |change| 0.16, largest 1.70; mean change +0.001
+    QB: 55.8% moved, mean |change| 0.30, mean change +0.002
+    RB: 35.7% moved, mean |change| 0.13, mean change +0.000
+    TE: 35.4% moved, mean |change| 0.15, mean change +0.002
+    WR: 37.3% moved, mean |change| 0.13, mean change +0.001
+  stats moved (mean |change| / mean): passing_tds 6.24%, rushing_attempts 0.00%, rushing_yards 0.00%, rushing_tds 5.55%, targets 0.06%, receptions 0.06%, receiving_yards 0.05%, receiving_tds 9.66%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    QB points           n= 1506  RMSE 7.493 -> 7.487 (-0.0064, -0.09%)
+    QB passing_tds      n= 1580  RMSE 1.103 -> 1.095 (-0.0078, -0.70%)
+    QB rushing_tds      n=  968  RMSE 0.484 -> 0.483 (-0.0010, -0.21%)
+    RB points           n= 2461  RMSE 7.097 -> 7.105 (+0.0074, +0.10%)
+    RB rushing_tds      n= 2588  RMSE 0.596 -> 0.595 (-0.0009, -0.15%)
+    RB receiving_tds    n= 2244  RMSE 0.313 -> 0.313 (-0.0004, -0.13%)
+    TE points           n= 2009  RMSE 5.955 -> 5.955 (-0.0001, -0.00%)
+    TE receiving_yards  n=  216  RMSE 22.434 -> 22.421 (-0.0134, -0.06%)
+    TE receiving_tds    n= 2493  RMSE 0.481 -> 0.480 (-0.0013, -0.26%)
+    WR points           n= 4027  RMSE 7.006 -> 7.004 (-0.0020, -0.03%)
+    WR targets          n=  342  RMSE 3.048 -> 3.047 (-0.0010, -0.03%)
+    WR receptions       n=  362  RMSE 2.289 -> 2.285 (-0.0042, -0.18%)
+    WR receiving_yards  n=  431  RMSE 30.148 -> 30.099 (-0.0482, -0.16%)
+    WR receiving_tds    n= 4817  RMSE 0.506 -> 0.505 (-0.0009, -0.18%)
+  touchdowns as a prop reads them (P(1 or more) = 1 - exp(-projection); positive = worse):
+    QB passing_tds    n= 1580  anytime-TD Brier 0.1712 -> 0.1699 (-0.00123, -0.72%)
+    QB rushing_tds    n=  968  anytime-TD Brier 0.1409 -> 0.1401 (-0.00080, -0.57%)
+    RB rushing_tds    n= 2588  anytime-TD Brier 0.1879 -> 0.1877 (-0.00026, -0.14%)
+    RB receiving_tds  n= 2244  anytime-TD Brier 0.0750 -> 0.0748 (-0.00020, -0.26%)
+    TE receiving_tds  n= 2493  anytime-TD Brier 0.1440 -> 0.1435 (-0.00049, -0.34%)
+    WR receiving_tds  n= 4817  anytime-TD Brier 0.1670 -> 0.1664 (-0.00060, -0.36%)
+
+=== v2_td_matchup_pass_rec_off (switched off) - 29290 player-weeks
+  points: 35.2% of players move by more than 0.05; among them mean |change| 0.15, largest 1.70; mean change +0.002
+    QB: 55.0% moved, mean |change| 0.29, mean change +0.001
+    RB: 24.5% moved, mean |change| 0.10, mean change +0.002
+    TE: 35.4% moved, mean |change| 0.15, mean change +0.002
+    WR: 37.2% moved, mean |change| 0.13, mean change +0.001
+  stats moved (mean |change| / mean): passing_tds 6.24%, rushing_attempts 0.00%, rushing_yards 0.00%, rushing_tds 0.01%, targets 0.05%, receptions 0.05%, receiving_yards 0.04%, receiving_tds 9.65%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    QB points           n= 1482  RMSE 7.552 -> 7.548 (-0.0046, -0.06%)
+    QB passing_tds      n= 1580  RMSE 1.103 -> 1.095 (-0.0078, -0.70%)
+    RB points           n= 1720  RMSE 7.279 -> 7.284 (+0.0050, +0.07%)
+    RB receiving_tds    n= 2244  RMSE 0.313 -> 0.313 (-0.0004, -0.13%)
+    TE points           n= 2008  RMSE 5.902 -> 5.902 (+0.0002, +0.00%)
+    TE receiving_yards  n=  212  RMSE 22.492 -> 22.481 (-0.0110, -0.05%)
+    TE receiving_tds    n= 2492  RMSE 0.482 -> 0.480 (-0.0012, -0.25%)
+    WR points           n= 4018  RMSE 7.006 -> 7.004 (-0.0018, -0.03%)
+    WR targets          n=  318  RMSE 2.964 -> 2.960 (-0.0039, -0.13%)
+    WR receptions       n=  329  RMSE 2.280 -> 2.276 (-0.0044, -0.19%)
+    WR receiving_yards  n=  415  RMSE 30.660 -> 30.630 (-0.0298, -0.10%)
+    WR receiving_tds    n= 4816  RMSE 0.506 -> 0.505 (-0.0009, -0.18%)
+  touchdowns as a prop reads them (P(1 or more) = 1 - exp(-projection); positive = worse):
+    QB passing_tds    n= 1580  anytime-TD Brier 0.1712 -> 0.1699 (-0.00123, -0.72%)
+    RB receiving_tds  n= 2244  anytime-TD Brier 0.0750 -> 0.0748 (-0.00020, -0.27%)
+    TE receiving_tds  n= 2492  anytime-TD Brier 0.1441 -> 0.1436 (-0.00045, -0.31%)
+    WR receiving_tds  n= 4816  anytime-TD Brier 0.1671 -> 0.1665 (-0.00059, -0.35%)
+
+=== v2_td_matchup_half (switched off) - 29290 player-weeks
+  points: 29.9% of players move by more than 0.05; among them mean |change| 0.12, largest 0.81; mean change -0.000
+    QB: 51.5% moved, mean |change| 0.17, mean change -0.000
+    RB: 32.5% moved, mean |change| 0.12, mean change -0.001
+    TE: 24.2% moved, mean |change| 0.11, mean change +0.000
+    WR: 26.1% moved, mean |change| 0.10, mean change -0.000
+  stats moved (mean |change| / mean): passing_tds 3.12%, rushing_attempts 0.00%, rushing_yards 0.00%, rushing_tds 5.54%, targets 0.04%, receptions 0.05%, receiving_yards 0.04%, receiving_tds 4.86%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    QB points           n= 1386  RMSE 7.567 -> 7.559 (-0.0072, -0.10%)
+    QB passing_tds      n= 1527  RMSE 1.106 -> 1.100 (-0.0059, -0.54%)
+    QB rushing_tds      n=  968  RMSE 0.484 -> 0.483 (-0.0010, -0.21%)
+    RB points           n= 2272  RMSE 7.247 -> 7.253 (+0.0054, +0.08%)
+    RB rushing_tds      n= 2584  RMSE 0.596 -> 0.596 (-0.0009, -0.15%)
+    RB receiving_tds    n= 1519  RMSE 0.337 -> 0.336 (-0.0007, -0.19%)
+    TE points           n= 1411  RMSE 6.115 -> 6.111 (-0.0040, -0.07%)
+    TE receiving_tds    n= 1907  RMSE 0.508 -> 0.507 (-0.0011, -0.22%)
+    WR points           n= 2864  RMSE 7.205 -> 7.203 (-0.0029, -0.04%)
+    WR targets          n=  276  RMSE 2.913 -> 2.918 (+0.0051, +0.18%)
+    WR receptions       n=  294  RMSE 2.064 -> 2.064 (+0.0004, +0.02%)
+    WR receiving_yards  n=  360  RMSE 29.366 -> 29.347 (-0.0195, -0.07%)
+    WR receiving_tds    n= 3738  RMSE 0.520 -> 0.519 (-0.0009, -0.18%)
+  touchdowns as a prop reads them (P(1 or more) = 1 - exp(-projection); positive = worse):
+    QB passing_tds    n= 1527  anytime-TD Brier 0.1702 -> 0.1694 (-0.00080, -0.47%)
+    QB rushing_tds    n=  968  anytime-TD Brier 0.1409 -> 0.1401 (-0.00080, -0.57%)
+    RB rushing_tds    n= 2584  anytime-TD Brier 0.1879 -> 0.1877 (-0.00026, -0.14%)
+    RB receiving_tds  n= 1519  anytime-TD Brier 0.0853 -> 0.0849 (-0.00033, -0.39%)
+    TE receiving_tds  n= 1907  anytime-TD Brier 0.1581 -> 0.1576 (-0.00051, -0.32%)
+    WR receiving_tds  n= 3738  anytime-TD Brier 0.1741 -> 0.1735 (-0.00057, -0.32%)
+

@@ -1,0 +1,95 @@
+2026 ledger: 20 files, scoring Full PPR; pre-kickoff START pool paired with Market: 574 player-weeks, weeks [np.int64(3), np.int64(4), np.int64(5), np.int64(6)]
+
+1. Points (info slope: actual - model on benchmark - model; CI by week):
+       n  model RMSE  mkt RMSE  model bias  mkt bias  info slope        slope CI
+pos                                                                             
+QB    99       6.651     6.619       0.003     0.121       0.544  [+0.40, +1.12]
+RB   145       7.068     6.973       0.471     0.307       0.643  [+0.37, +0.91]
+WR   239       7.799     7.332      -0.623    -0.640       1.044  [+0.76, +1.41]
+TE    91       7.537     7.331      -0.421    -0.222       0.949  [+0.57, +1.26]
+ALL  574       7.388     7.123      -0.207    -0.203       0.865  [+0.85, +0.90]
+
+2. By stat (same START rows; swap = model points with this stat taken from the benchmark):
+pos                  stat   n  model RMSE  bench RMSE  model bias  bench bias  info slope       slope CI  pts swap dRMSE
+ QB      passing_attempts  99       9.874       8.638      -2.530      -1.483       0.948 [+0.71, +1.76]             NaN
+ QB         passing_yards  99      75.042      66.367      -9.047      -6.179       0.971 [+0.63, +1.71]          -0.033
+ QB           passing_tds  99       1.002       0.995       0.110       0.106       0.567 [+0.28, +0.86]          -0.012
+ QB passing_interceptions  97       0.782       0.755       0.020       0.032       0.942 [+0.28, +1.56]           0.021
+ QB      rushing_attempts  60       2.313       2.075       0.239       0.295       0.927 [+0.71, +1.39]             NaN
+ QB         rushing_yards  98      18.788      16.923       1.749      -0.418       1.152 [+0.60, +1.59]          -0.046
+ QB           rushing_tds  99       0.433       0.410       0.024       0.005       1.086 [+0.13, +1.88]           0.000
+ RB      rushing_attempts 123       4.820       4.560       0.520       0.232       0.736 [+0.26, +1.17]             NaN
+ RB         rushing_yards 145      28.072      28.439       2.288      -0.885       0.396 [-0.15, +1.06]           0.044
+ RB           rushing_tds 145       0.633       0.625      -0.029       0.103       0.579 [+0.25, +0.94]           0.010
+ RB            receptions 145       1.980       1.940       0.061       0.065       0.796 [+0.20, +1.48]          -0.087
+ RB       receiving_yards 145      17.626      17.143       1.356      -0.656       0.675 [+0.16, +1.21]          -0.078
+ WR            receptions 239       2.639       2.442      -0.375      -0.167       1.110 [+0.96, +1.52]          -0.252
+ WR       receiving_yards 239      36.088      33.961      -3.533      -5.997       0.924 [+0.72, +1.03]          -0.232
+ WR         receiving_tds 239       0.536       0.538       0.011       0.046       0.463 [+0.06, +0.81]          -0.131
+ TE            receptions  91       2.651       2.591      -0.178       0.018       0.894 [+0.30, +1.52]          -0.060
+ TE       receiving_yards  91      30.633      29.341       0.004      -0.383       1.107 [+0.77, +1.52]          -0.107
+ TE         receiving_tds  91       0.586       0.582      -0.040      -0.038       0.592 [+0.16, +1.19]          -0.052
+
+3./4. By situation:
+     segment           value pos   n  model RMSE  mkt RMSE  model bias  mkt bias  info slope
+      injury    Questionable ALL  33       7.926     7.178      -0.017     1.200       1.091
+      injury    Questionable  WR  15       9.073     7.926      -1.177     1.067         NaN
+      injury            none ALL 541       7.354     7.120      -0.218    -0.289       0.839
+      injury            none  WR 224       7.706     7.290      -0.586    -0.754       1.032
+       games       0-1 games ALL  34       8.882     7.748      -2.395    -1.679       1.228
+       games       2-3 games ALL 311       7.208     7.032      -0.415    -0.118       0.717
+       games       2-3 games  WR 133       7.799     7.388      -0.851    -0.497       0.946
+       games        4+ games ALL 229       7.385     7.150       0.402    -0.100       1.002
+       games        4+ games  WR  93       7.380     7.036       0.313    -0.458       1.054
+teammate_out        none out ALL 572       7.390     7.124      -0.226    -0.225       0.866
+teammate_out        none out  WR 237       7.807     7.334      -0.672    -0.696       1.047
+         gap model >=3 above ALL  41       7.764     6.897       3.376    -0.520       0.904
+         gap model >=3 above  WR  20       8.402     7.439       3.620    -0.520       0.924
+         gap model >=3 below ALL  36       8.529     6.994      -4.639     0.672       0.799
+         gap model >=3 below  WR  16       8.731     5.009      -5.731     0.069         NaN
+         gap        within 3 ALL 497       7.266     7.151      -0.181    -0.241       0.939
+         gap        within 3  WR 203       7.658     7.474      -0.638    -0.708       1.183
+
+5. Largest disagreements per week (model - mkt):
+ week              Player Pos Team Opponent  model_pts  market_pts  actual_pts    gap closer   seg_injury seg_games seg_teammate_out
+    3       Derrick Henry  RB  BAL      DAL      22.34        17.7   21.900000   4.64  model         none 2-3 games         none out
+    3    Dontayvion Wicks  WR  PHI      CHI      13.72         9.2    5.200000   4.52    mkt         none 2-3 games         none out
+    3  TreVeyon Henderson  RB   NE      JAX      14.09         9.6    3.900000   4.49    mkt         none 0-1 games         none out
+    3 Christian McCaffrey  RB   SF      ARI      16.18        20.5   21.600000  -4.32    mkt         none 2-3 games         none out
+    3       Davante Adams  WR   LA      DEN      12.51        16.8   20.700001  -4.29    mkt         none 2-3 games         none out
+    3     Jonathan Taylor  RB  IND      HOU      22.44        18.4    9.200000   4.04    mkt         none 2-3 games         none out
+    3          DK Metcalf  WR  PIT      CIN       8.20        12.2   12.100000  -4.00    mkt         none 2-3 games         none out
+    3       Jaylen Waddle  WR  DEN       LA       9.32        13.3    6.400000  -3.98  model         none 2-3 games         none out
+    3  Kenneth Walker III  RB   KC      MIA      24.16        20.3   21.299999   3.86    mkt         none 2-3 games         none out
+    3        Jahmyr Gibbs  RB  DET      NYJ      26.43        22.9   41.400002   3.53  model         none 2-3 games         none out
+    4        Tyson Bagent  QB  CHI      NYJ       4.15        14.8    8.820000 -10.65  model         none 0-1 games         none out
+    4         Zay Flowers  WR  BAL      TEN       9.66        15.9   25.799999  -6.24    mkt Questionable 0-1 games         none out
+    4      Jeremiyah Love  RB  ARI      NYG      10.64        16.6    6.500000  -5.96  model         none 2-3 games         none out
+    4        Alvin Kamara  RB   NO      ATL       7.02        12.8   22.799999  -5.78    mkt         none 2-3 games         none out
+    4        Isaiah Davis  RB  NYJ      CHI       1.03         6.5    0.000000  -5.47  model         none 2-3 games         none out
+    4  Jaxon Smith-Njigba  WR  SEA      LAC      25.71        20.4   12.600000   5.31    mkt         none 2-3 games         none out
+    4      Jordan Addison  WR  MIN      MIA       9.49        14.2    9.100000  -4.71  model         none 2-3 games         none out
+    4        Malik Nabers  WR  NYG      ARI       8.54        13.1   23.200001  -4.56    mkt         none 2-3 games         none out
+    4      T.J. Hockenson  TE  MIN      MIA       6.79        11.2   24.900000  -4.41    mkt         none 2-3 games         none out
+    4       Jaylen Wright  RB  MIA      MIN       2.03         6.1    0.700000  -4.07  model         none 2-3 games         none out
+    5       Ja'Marr Chase  WR  CIN      MIA       0.00        18.0   19.700001 -18.00    mkt         none 2-3 games         none out
+    5        Tyson Bagent  QB  CHI       GB       0.00        15.4    1.180000 -15.40  model         none 2-3 games         none out
+    5      Terry McLaurin  WR  WAS      NYG       0.00         9.8   12.200000  -9.80    mkt         none 2-3 games         none out
+    5        Keon Coleman  WR  BUF       LA      14.28         8.0    7.700000   6.28    mkt         none  4+ games         none out
+    5    Justin Jefferson  WR  MIN       NO      11.13        17.2   18.799999  -6.07    mkt Questionable 2-3 games         none out
+    5  Jaxon Smith-Njigba  WR  SEA       SF      26.51        20.9   22.799999   5.61    mkt         none  4+ games         none out
+    5         CeeDee Lamb  WR  DAL       TB      23.93        18.5    2.900000   5.43    mkt         none  4+ games         none out
+    5       Davante Adams  WR   LA      BUF      18.99        14.3   22.100000   4.69  model         none  4+ games         none out
+    5    Christian Watson  WR   GB      CHI      17.55        12.9   32.299999   4.65  model         none  4+ games         none out
+    5       Kalif Raymond  WR  CHI       GB      10.57         6.7    3.400000   3.87    mkt         none  4+ games         none out
+    6          A.J. Brown  WR   NE      NYJ       1.39        12.4    5.700000 -11.01  model Questionable 0-1 games         none out
+    6   Tetairoa McMillan  WR  CAR      PHI      17.38        12.9   14.600000   4.48    mkt         none  4+ games         none out
+    6       Jaylen Warren  RB  PIT       TB      19.33        15.0    9.800000   4.33    mkt         none  4+ games         none out
+    6          Mike Evans  WR   SF      WAS      12.39        16.5   12.400000  -4.11  model Questionable  4+ games         none out
+    6         Jalen Coker  WR  CAR      PHI      16.24        12.3   15.700000   3.94  model         none 2-3 games         none out
+    6      Pat Freiermuth  TE  PIT       TB      11.66         7.8    3.100000   3.86    mkt Questionable  4+ games         none out
+    6       Kyle Williams  WR   NE      NYJ       4.94         1.1    2.200000   3.84    mkt         none  4+ games         none out
+    6      MarShawn Lloyd  RB   GB      DAL       8.79        12.6    1.000000  -3.81  model         none  4+ games         none out
+    6         Tim Patrick  WR  NYJ       NE       7.58         3.8    2.500000   3.78    mkt         none 0-1 games         none out
+    6       Dameon Pierce  RB  PHI      CAR       7.38        11.1   15.000000  -3.72    mkt         none 0-1 games         none out
+   closer on these: {'mkt': 25, 'model': 15}

@@ -1,0 +1,36 @@
+Is the Questionable WR cut worth having? (user 2026-12-01: "i wonder if the cases in which it helps are if the receiver
+doesn't play or if they do play and get reinjured...generally we should be assuming health"). Run from the repo root.
+
+Played rows in the fit: 433 Q WRs (271 START); untagged 6,170. Did-not-play rows are not in the fit or in any scoring (the harness and the ledger score players who played).
+
+== WHERE THE SHORTFALL IS (factor 1.00 = like a healthy WR at that projection)
+                         Q WRs who played  rows  START rows  factor  factor START  share of the shortfall
+                    all played, 2022-2025   376         235   0.860         0.853                   1.000
+left early (under half of expected snaps)    34          18   0.236         0.243                   0.424
+                                full game   293         216   0.867         0.884                   0.849
+                     missed the next game    51          31   0.661         0.697                   0.311
+                     played the next game   325         204   0.873         0.863                   0.790
+     clean: full game and played the next   260         193   0.863         0.879                   0.785
+  2026 live, all played (FantasyPros tag)    57          36   0.990         0.953                     NaN
+          2026 live, played the next game    45          27   1.094         1.089                     NaN
+early-exit rate: Q 0.104 vs untagged 0.075; next game missed: Q 0.136 vs untagged 0.084
+
+== CLEAN GAMES: snap share against expected, Q relative to untagged (median) 0.975; points per expected-adjusted snap 0.921
+   targets: 0.940
+   receptions: 0.902
+   receiving_yards: 0.894
+   receiving_tds: 0.824
+
+== WORTH HAVING? held out by season, points MSE on Questionable START WRs who played
+                   rows  season  n  no cut  shipped 0.83  refit held out  refit factor
+      START, all played    2022 78  46.537        41.867          42.817         0.905
+      START, all played    2023 63  45.285        43.375          42.943         0.884
+      START, all played    2024 47  59.026        64.167          62.706         0.857
+      START, all played    2025 47  53.317        47.529          48.766         0.899
+      START, all played    2026 36  47.139        48.488          47.218         0.875
+START, clean games only    2022 65  42.783        42.333          41.422         0.922
+START, clean games only    2023 51  50.116        48.309          48.124         0.930
+START, clean games only    2024 44  57.953        65.326          62.174         0.880
+START, clean games only    2025 33  46.462        41.053          43.346         0.937
+START, all played: pooled MSE no cut 49.67, 0.83 47.95, held-out refit 47.91; 0.83 better than no cut in 3 of 5 seasons
+START, clean games only: pooled MSE no cut 48.81, 0.83 48.94, held-out refit 48.25; 0.83 better than no cut in 3 of 4 seasons

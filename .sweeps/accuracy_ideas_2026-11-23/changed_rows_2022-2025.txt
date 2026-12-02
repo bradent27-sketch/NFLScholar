@@ -1,0 +1,61 @@
+.sweeps/harness_boards/pass_snap_trend_2022-2025_wk3-17.parquet [variant:pst]: 8,098 player-weeks the variant moved by more than 0.05 pts (551 players)
+
+every: n = 8,098
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+8098.000 8.656 8.697   8.445      6.397     6.376 -0.021 -0.029 -0.013
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+RB  lowered    988.000  9.906  9.709   8.877      6.489     6.455 -0.034 -0.051 -0.018
+    raised    1210.000 10.735 10.982  10.918      7.001     6.993 -0.008 -0.027  0.011
+TE  lowered   1011.000  6.421  6.201   5.996      5.456     5.435 -0.021 -0.039 -0.005
+    raised    1047.000  7.061  7.317   7.335      5.735     5.728 -0.007 -0.026  0.012
+WR  lowered   1668.000  7.852  7.568   7.006      6.064     6.018 -0.046 -0.066 -0.026
+    raised    2174.000  9.357  9.655   9.649      6.936     6.924 -0.012 -0.029  0.004
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered    988.000         9.514        9.514           8.861      0.652     0.652
+raised    1210.000        10.202       10.202          10.441     -0.239    -0.239
+
+played: n = 7,923
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+7923.000 8.709 8.753   8.631      6.382     6.364 -0.018 -0.025 -0.010
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+RB  lowered    947.000 10.014  9.818   9.261      6.406     6.382 -0.024 -0.041 -0.008
+    raised    1193.000 10.797 11.044  11.074      6.997     6.984 -0.012 -0.032  0.007
+TE  lowered    991.000  6.435  6.215   6.117      5.425     5.411 -0.015 -0.031  0.001
+    raised    1037.000  7.086  7.343   7.405      5.743     5.734 -0.009 -0.027  0.011
+WR  lowered   1607.000  7.930  7.650   7.272      6.048     6.017 -0.031 -0.051 -0.012
+    raised    2148.000  9.390  9.689   9.765      6.933     6.918 -0.015 -0.032  0.002
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered    947.000         9.605        9.605           9.245      0.360     0.360
+raised    1193.000        10.266       10.266          10.590     -0.324    -0.324
+
+largest moves:
+ year  week            player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2022    12      Keenan Allen  WR  LAC 14.40 17.30   15.90    True       NaN      NaN        0.00
+ 2022    13      Keenan Allen  WR  LAC 14.50 17.10   20.80    True       NaN      NaN        0.00
+ 2023    15  Justin Jefferson  WR  MIN 14.40 11.90   15.40    True       NaN      NaN        0.00
+ 2025    15       Jayden Reed  WR   GB  7.70 10.10   10.50    True       NaN      NaN        0.00
+ 2025     8       CeeDee Lamb  WR  DAL 15.70 18.00   14.60    True       NaN      NaN        1.00
+ 2023    17 Demarcus Robinson  WR   LA  7.80 10.10   13.20    True       NaN      NaN        0.00
+ 2022     8 Wan'Dale Robinson  WR  NYG  7.80  9.90    3.50    True       NaN      NaN        0.00
+ 2023    15      Nico Collins  WR  HOU 12.10 10.00    0.00   False       NaN      NaN        0.00
+ 2025    14 Amon-Ra St. Brown  WR  DET 15.70 13.60   15.20    True       NaN      NaN        0.00
+ 2022    15       Tee Higgins  WR  CIN 12.30 10.30   16.30    True       NaN      NaN        0.00
+ 2023    15 Demarcus Robinson  WR   LA  5.50  7.40   14.70    True       NaN      NaN        1.00
+ 2023     9   Diontae Johnson  WR  PIT 13.20 15.10   22.00    True       NaN      NaN        0.00
+ 2023    16 Demarcus Robinson  WR   LA  5.70  7.60   20.20    True       NaN      NaN        0.00
+ 2023    16       Rashee Rice  WR   KC 16.60 18.50   11.70    True       NaN      NaN        0.00
+ 2022    17    Rashid Shaheed  WR   NO  7.60  9.40   13.90    True       NaN      NaN        0.00
+ 2023    12       Cooper Kupp  WR   LA 14.90 13.10    4.80    True       NaN      NaN        0.00
+ 2023     8   DeMario Douglas  WR   NE  5.90  7.70    7.90    True       NaN      NaN        1.00
+ 2022     8     Foster Moreau  TE   LV  5.40  7.20    9.10    True       NaN      NaN        0.00
+ 2023     9      Trey McBride  TE  ARI  7.30  9.10    5.20    True       NaN      NaN        0.00
+ 2024    10      Drake London  WR  ATL 11.60  9.80   17.70    True       NaN      NaN        0.00
+ 2022    16    Rashid Shaheed  WR   NO  9.80 11.60    8.10    True       NaN      NaN        0.00
+ 2022    11  Christian Watson  WR   GB  6.60  8.30   21.10    True       NaN      NaN        1.00
+ 2022     8 Amon-Ra St. Brown  WR  DET 11.70 10.00   13.90    True       NaN      NaN        0.00
+ 2022    13  Christian Watson  WR   GB  9.00 10.70   24.40    True       NaN      NaN        1.00
+ 2022    15  Christian Watson  WR   GB  9.50 11.20    8.60    True       NaN      NaN        0.00

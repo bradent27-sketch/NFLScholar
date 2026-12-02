@@ -1,0 +1,25 @@
+.sweeps/calibration_lab_silent.csv: 45,019 rows, years [np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025)]; played 31,579 (silent 3,746); scored on weeks 3-17, held out by season
+reproduction of the shipped pipeline: max |diff| 0.0000
+
+lines on start rows, k=0.5, low end fit on every games, anchor s kept: held-out dRMSE vs today's pipeline (negative = better)   [95% CI over weeks]   bias   weeks better-worse
+   START-QB   +0.0203 [+0.0021,+0.0388]   bias +0.35 -> +0.35   30-45
+   START-RB   -0.0005 [-0.0028,+0.0019]   bias -0.12 -> -0.08   46-29
+   START-WR   +0.0001 [-0.0118,+0.0118]   bias +0.17 -> -0.14   39-36
+   START-TE   +0.0097 [-0.0054,+0.0238]   bias -0.34 -> -0.48   37-38
+   START-ALL  +0.0046 [-0.0016,+0.0106]   bias +0.04 -> -0.09   33-42
+   ALL        +0.0014 [-0.0033,+0.0059]   bias -0.27 -> -0.35   37-38
+   EVERY-ALL  -0.0072 [-0.0109,-0.0038]   bias +0.10 -> +0.04   53-22
+   fit on every season: lines {QB/all: (0.829, 2.549), RB/all: (0.899, 1.216), WR/cold: (0.843, 1.796), WR/rest: (0.983, 0.261), TE/cold: (0.768, 1.752), TE/rest: (0.922, 1.124)}
+   low end {'RB': (8.0, 1.1), 'WR': (8.0, 1.0), 'TE': (6.0, 1.1)}   anchor s {'RB': 0.75, 'WR': 0.69, 'TE': 0.84}
+
+lines on start rows, k=1, low end fit on every games, anchor s kept: held-out dRMSE vs today's pipeline (negative = better)   [95% CI over weeks]   bias   weeks better-worse
+   START-QB   +0.0053 [-0.0215,+0.0321]   bias +0.35 -> -0.14   38-37
+   START-RB   +0.0006 [-0.0118,+0.0129]   bias -0.12 -> -0.15   38-37
+   START-WR   +0.0005 [-0.0121,+0.0140]   bias +0.16 -> -0.13   42-33
+   START-TE   +0.0021 [-0.0149,+0.0197]   bias -0.33 -> -0.30   35-40
+   START-ALL  +0.0015 [-0.0080,+0.0116]   bias +0.04 -> -0.16   35-40
+   ALL        +0.0025 [-0.0035,+0.0086]   bias -0.27 -> -0.37   29-46
+   EVERY-ALL  -0.0043 [-0.0095,+0.0010]   bias +0.10 -> +0.02   39-36
+   fit on every season: lines {QB/all: (0.657, 5.099), RB/all: (0.797, 2.433), WR/cold: (0.686, 3.593), WR/rest: (0.967, 0.522), TE/cold: (0.537, 3.504), TE/rest: (0.845, 2.248)}
+   low end {'RB': (8.0, 1.2), 'WR': (8.0, 1.1), 'TE': (8.0, 1.1)}   anchor s {'RB': 0.75, 'WR': 0.69, 'TE': 0.84}
+

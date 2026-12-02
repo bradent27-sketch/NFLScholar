@@ -1,0 +1,43 @@
+.sweeps/harness_boards/role_drift_v2_2024-2025_wk3-17.parquet [variant:trr]: 248 player-weeks the variant moved by more than 0.05 pts (79 players)
+
+every: n = 248
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+248.000 6.054 6.633   6.842      6.121     6.059 -0.061 -0.135 0.022
+                    n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                     
+TE  raised    248.000 6.054 6.633   6.842      6.121     6.059 -0.061 -0.142 0.025
+
+played: n = 247
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+247.000 6.029 6.607   6.870      6.083     6.016 -0.067 -0.143 0.022
+                    n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                     
+TE  raised    247.000 6.029 6.607   6.870      6.083     6.016 -0.067 -0.147 0.023
+
+largest moves:
+ year  week            player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2024    11         AJ Barner  TE  SEA  5.10  6.70    3.50    True       NaN      NaN        0.00
+ 2025    15   Colby Parkinson  TE   LA  7.80  9.40   24.50    True       NaN      NaN        0.00
+ 2025     5    Mitchell Evans  TE  CAR  4.20  5.80    7.40    True       NaN      NaN        0.00
+ 2025    16   Colby Parkinson  TE   LA  9.90 11.30    4.10    True       NaN      NaN        0.00
+ 2025     7 Oronde Gadsden II  TE  LAC  8.10  9.40   29.40    True       NaN      NaN        0.00
+ 2025     9     George Kittle  TE   SF 12.60 13.90    6.90    True       NaN      NaN        1.00
+ 2024    17      Payne Durham  TE   TB  3.10  4.40   11.60    True       NaN      NaN        0.00
+ 2025    17   Colby Parkinson  TE   LA  9.80 11.10   11.30    True       NaN      NaN        0.00
+ 2024     8       David Njoku  TE  CLE 12.10 13.30   17.10    True       NaN      NaN        0.00
+ 2024     7  Grant Calcaterra  TE  PHI  5.10  6.30    1.50    True       NaN      NaN        0.00
+ 2024    16      Stone Smartt  TE  LAC  4.30  5.50    6.70    True       NaN      NaN        0.00
+ 2025     6       Hunter Long  TE  JAX  3.90  5.10    3.90    True       NaN      NaN        0.00
+ 2024     7       David Njoku  TE  CLE 12.30 13.50   23.60    True       NaN      NaN        0.00
+ 2025     9 Oronde Gadsden II  TE  LAC 11.70 12.80   11.80    True       NaN      NaN        0.00
+ 2024    12         AJ Barner  TE  SEA  4.60  5.70    4.90    True       NaN      NaN        0.00
+ 2025    11     Luke Musgrave  TE   GB  3.80  4.90    0.90    True       NaN      NaN        0.00
+ 2025     7     Michael Mayer  TE   LV  5.70  6.80    2.00    True       NaN      NaN        0.00
+ 2025     8         Noah Fant  TE  CIN  7.90  9.00    7.10    True       NaN      NaN        0.00
+ 2025    13   Colby Parkinson  TE   LA  7.50  8.60    6.70    True       NaN      NaN        0.00
+ 2024     5    Elijah Higgins  TE  ARI  3.90  4.90    7.20    True       NaN      NaN        0.00
+ 2024    11       Davis Allen  TE   LA  2.70  3.70    0.00    True       NaN      NaN        0.00
+ 2024     8       Will Dissly  TE  LAC  6.90  7.90    9.10    True       NaN      NaN        0.00
+ 2024     7       Will Dissly  TE  LAC  5.70  6.70   16.10    True       NaN      NaN        0.00
+ 2024    16   Brenton Strange  TE  JAX  9.30 10.30    2.20    True       NaN      NaN        0.00
+ 2025    10 Oronde Gadsden II  TE  LAC 12.40 13.40    4.30    True       NaN      NaN        0.00

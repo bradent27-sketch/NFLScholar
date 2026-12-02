@@ -1,0 +1,49 @@
+.sweeps\harness_boards\questionable_rb_2022-2025_wk3-17.parquet [variant:qrb]: 284 player-weeks the variant moved by more than 0.05 pts (109 players)
+
+every: n = 284
+  all:       n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+284.000 9.504 8.878   6.657      7.238     6.972 -0.266 -0.361 -0.164
+                    n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                      
+RB  lowered   284.000 9.504 8.878   6.657      7.238     6.972 -0.266 -0.363 -0.166
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered   284.000         9.302        8.623           6.405      2.897     2.218
+
+played: n = 203
+  all:       n   base   var  actual  rmse_base  rmse_var  delta     lo    hi
+203.000 10.056 9.397   9.313      6.214     6.149 -0.065 -0.193 0.056
+                    n   base   var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                      
+RB  lowered   203.000 10.056 9.397   9.313      6.214     6.149 -0.065 -0.197 0.063
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered   203.000         9.829        9.112           8.961      0.869     0.151
+
+largest moves:
+ year  week                player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2022    13           Josh Jacobs  RB   LV 23.70 21.90   21.00    True     22.28    20.65       26.00
+ 2025     7           Josh Jacobs  RB   GB 20.50 18.90   18.80    True     18.86    17.48       13.00
+ 2022    15           Josh Jacobs  RB   LV 20.30 18.70   13.00    True     22.37    20.74       22.00
+ 2022    14           Josh Jacobs  RB   LV 21.50 19.90   19.40    True     22.06    20.45       27.00
+ 2024     9          Tony Pollard  RB  TEN 17.10 15.80   18.40    True     19.65    18.21       28.00
+ 2024    17          J.K. Dobbins  RB  LAC 16.60 15.30   15.30    True     13.61    12.61       19.00
+ 2022    12           Josh Jacobs  RB   LV 19.30 18.00   48.30    True     19.54    18.11       33.00
+ 2025    16           Josh Jacobs  RB   GB 15.90 14.70    4.80    True     15.65    14.51       12.00
+ 2024    13      David Montgomery  RB  DET 16.10 14.90   15.40    True     11.99    11.11       21.00
+ 2022     6       Jonathan Taylor  RB  IND 14.90 13.70    0.00   False     14.67    13.60        0.00
+ 2023    11         De'Von Achane  RB  MIA 15.20 14.00    1.50    True      9.23     8.56        1.00
+ 2024     9           Josh Jacobs  RB   GB 15.10 13.90   12.80    True     16.01    14.84       13.00
+ 2024     4          Alvin Kamara  RB   NO 18.30 17.10   24.90    True     17.61    16.32       19.00
+ 2025    12           Josh Jacobs  RB   GB 16.00 14.80    0.00   False     15.67    14.52        0.00
+ 2023     7   Christian McCaffrey  RB   SF 20.50 19.30   22.60    True     15.28    14.16       15.00
+ 2023     9             Joe Mixon  RB  CIN 17.50 16.30   17.80    True     16.63    15.42       14.00
+ 2024    17          James Conner  RB  ARI 17.50 16.30    2.80    True     15.51    14.37        4.00
+ 2023     8        Raheem Mostert  RB  MIA 14.30 13.20   10.60    True     12.04    11.16       13.00
+ 2024    14          Bucky Irving  RB   TB 16.10 15.00    2.80    True     13.97    12.95        4.00
+ 2023    17         Isiah Pacheco  RB   KC 15.30 14.20   29.50    True     12.90    11.95       18.00
+ 2023    13        Travis Etienne  RB  JAX 15.70 14.60   17.90    True     15.95    14.78       11.00
+ 2022    13        Travis Etienne  RB  JAX 13.50 12.40    7.60    True     13.36    12.38       13.00
+ 2023    15           Josh Jacobs  RB   LV 15.50 14.40    0.00   False     18.08    16.76        0.00
+ 2022     4 Cordarrelle Patterson  RB  ATL 15.40 14.30    9.80    True     14.00    12.98        9.00
+ 2023     3         Isiah Pacheco  RB   KC 13.70 12.60   15.80    True     12.64    11.72       15.00

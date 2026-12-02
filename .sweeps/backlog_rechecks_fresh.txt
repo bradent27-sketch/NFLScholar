@@ -1,0 +1,118 @@
+board .sweeps/stat_blend_traces.parquet.board.csv: 36,865 player-weeks, START pool played rows 10,043, years [np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025)]
+
+=== M3: TD levels, projected vs actual per game (START pool, played) ===
+pos year    n  proj   act   bias%
+ QB 2021  346 1.690 1.566   7.865
+ QB 2022  337 1.500 1.377   8.950
+ QB 2023  345 1.474 1.443   2.127
+ QB 2024  348 1.531 1.578  -2.925
+ QB 2025  348 1.562 1.589  -1.731
+ QB  all 1724 1.552 1.512   2.652
+ RB 2021  567 0.435 0.411   5.811
+ RB 2022  572 0.409 0.413  -0.839
+ RB 2023  577 0.377 0.402  -6.216
+ RB 2024  585 0.445 0.438   1.688
+ RB 2025  590 0.437 0.441  -0.754
+ RB  all 2891 0.421 0.421  -0.041
+ WR 2021  786 0.389 0.338  14.981
+ WR 2022  800 0.367 0.302  21.302
+ WR 2023  799 0.358 0.362  -1.010
+ WR 2024  794 0.361 0.399  -9.517
+ WR 2025  792 0.353 0.343   2.765
+ WR  all 3971 0.366 0.349   4.750
+ TE 2021  296 0.322 0.297   8.227
+ TE 2022  286 0.305 0.273  11.654
+ TE 2023  289 0.287 0.284   1.037
+ TE 2024  293 0.278 0.311 -10.560
+ TE 2025  293 0.293 0.386 -24.080
+ TE  all 1457 0.297 0.310  -4.345
+
+by projection quintile:
+QB
+                 n   proj    act   bias%
+tier                                    
+(0.679, 1.22]  350  1.071  1.174  -8.808
+(1.22, 1.41]   345  1.319  1.345  -1.929
+(1.41, 1.6]    341  1.511  1.475   2.441
+(1.6, 1.87]    350  1.727  1.646   4.950
+(1.87, 2.99]   338  2.146  1.929  11.270
+RB
+                  n   proj    act   bias%
+tier                                     
+(-0.001, 0.21]  605  0.142  0.241 -41.075
+(0.21, 0.32]    571  0.272  0.308 -11.841
+(0.32, 0.44]    572  0.383  0.399  -3.956
+(0.44, 0.61]    577  0.521  0.499   4.441
+(0.61, 1.64]    566  0.805  0.670  20.195
+WR
+                  n   proj    act   bias%
+tier                                     
+(-0.001, 0.24]  851  0.185  0.263 -29.862
+(0.24, 0.31]    839  0.282  0.293  -3.846
+(0.31, 0.38]    786  0.351  0.375  -6.580
+(0.38, 0.48]    754  0.430  0.338  27.122
+(0.48, 1.34]    741  0.619  0.494  25.254
+TE
+                                n   proj    act   bias%
+tier                                                   
+(0.009000000000000001, 0.19]  324  0.144  0.222 -35.236
+(0.19, 0.25]                  307  0.224  0.287 -21.784
+(0.25, 0.31]                  246  0.283  0.354 -20.057
+(0.31, 0.39]                  297  0.352  0.354  -0.362
+(0.39, 0.9]                   283  0.504  0.353  42.730
+
+=== P1: slope of actual on projected, and a leave-one-season-out fitted line ===
+pos             stat    n  mean proj  mean act  slope  rmse base  LOYO dRMSE  LOYO dMAE yrs better
+ QB    passing_yards 1724    240.906   235.260  0.706     73.838      -0.878     -1.016        5/5
+ QB passing_attempts 1724     33.133    32.412  0.734      8.494      -0.077     -0.069        4/5
+ QB    rushing_yards 1713     19.269    18.020  0.797     17.960      -0.319     -0.236        5/5
+ RB    rushing_yards 2891     53.303    54.750  0.953     34.197      -0.029      0.194        4/5
+ RB  receiving_yards 2891     18.920    18.627  0.697     19.123      -0.186     -0.004        4/5
+ RB       receptions 2891      2.502     2.480  0.769      1.873      -0.014     -0.004        4/5
+ WR  receiving_yards 3971     54.230    56.879  0.925     37.712      -0.054      0.296        3/5
+ WR       receptions 3971      4.346     4.425  0.826      2.424      -0.008      0.006        4/5
+ TE  receiving_yards 1457     39.520    43.847  0.755     29.920      -0.442      0.213        5/5
+ TE       receptions 1457      3.731     4.041  0.755      2.325      -0.032     -0.003        5/5
+ QB      passing_tds 1724      1.552     1.512  0.731      1.123      -0.004      0.001        4/5
+ WR    receiving_tds 3960      0.367     0.349  0.465      0.591      -0.006      0.001        5/5
+ RB      rushing_tds 2851      0.426     0.424  0.639      0.662      -0.006      0.014        5/5
+ TE    receiving_tds 1442      0.299     0.311  0.329      0.582      -0.005      0.012        4/5
+
+=== M4: QB passing yards by projection bucket (starters: 15+ projected attempts) ===
+              n   proj    act  bias  bias%  beat the projection %
+b                                                                
+(0, 200]    206  181.5  192.6 -11.1   -5.8                   59.2
+(200, 225]  356  213.4  212.8   0.6    0.3                   51.7
+(225, 250]  491  237.3  234.8   2.5    1.1                   49.5
+(250, 275]  376  261.0  249.3  11.7    4.7                   43.1
+(275, 300]  192  285.0  272.3  12.7    4.7                   38.0
+(300, 400]  103  316.3  280.4  35.8   12.8                   24.3
+  held-out 2021: chosen knot 225 share 0.3 dRMSE -1.761
+  held-out 2022: chosen knot 240 share 0.5 dRMSE -0.290
+  held-out 2023: chosen knot 225 share 0.3 dRMSE -0.855
+  held-out 2024: chosen knot 225 share 0.3 dRMSE -0.615
+  held-out 2025: chosen knot 225 share 0.3 dRMSE -0.672
+  mean -0.839, better in 5 of 5
+
+=== D8: share of actuals below each band edge (target 10/25/50/75/90) ===
+pos           tier             sample    n  <P10  <P25  <P50  <P75  <P90
+ QB        Starter      2021-23 (fit)  999  10.8  29.1  54.2  80.0  93.3
+ QB        Starter 2024-25 (held out)  698  11.5  24.5  46.4  74.8  91.4
+ RB        Starter      2021-23 (fit) 1170  11.3  25.6  50.5  74.6  89.9
+ RB        Starter 2024-25 (held out)  780   8.3  23.3  54.5  76.8  91.5
+ RB Streamer/Bench      2021-23 (fit) 1845  19.1  37.7  64.4  84.1  95.2
+ RB Streamer/Bench 2024-25 (held out) 1256  22.2  41.6  67.8  86.3  96.4
+ TE        Starter      2021-23 (fit) 1170  12.5  27.1  54.4  77.3  91.3
+ TE        Starter 2024-25 (held out)  780   9.7  22.4  47.4  75.9  90.9
+ TE Streamer/Bench      2021-23 (fit) 1290   0.3  33.5  58.4  79.9  90.9
+ TE Streamer/Bench 2024-25 (held out)  933   0.3  36.3  58.7  82.9  91.6
+ WR        Starter      2021-23 (fit) 1170  11.3  25.9  50.1  77.8  92.1
+ WR        Starter 2024-25 (held out)  780  11.2  24.7  47.2  75.0  89.5
+ WR Streamer/Bench      2021-23 (fit) 3785   0.6  34.3  59.3  80.3  91.9
+ WR Streamer/Bench 2024-25 (held out) 2511   0.3  36.1  58.0  81.0  91.2
+
+=== M9: band width, mean pinball loss over P10-P90 (Starter tier) ===
+      scheme  mean pinball   <P10   <P25   <P50   <P75   <P90
+        tier         2.076 10.945 25.586 50.908 76.640 91.281
+   heuristic         2.089 16.338 29.442 50.908 73.128 87.637
+personalized         2.098 15.370 29.137 50.908 73.579 88.008

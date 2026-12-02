@@ -1,0 +1,61 @@
+C:/Users/Admin/AppData/Local/Temp/claude/5bc68b0280ae56c3/a60a57d7-c183-4e2f-a534-1f6eca92f034/scratchpad/pst_2025.parquet [variant:pst]: 2,046 player-weeks the variant moved by more than 0.05 pts (325 players)
+
+every: n = 2,046
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+2046.000 8.638 8.623   8.422      6.484     6.468 -0.016 -0.030 -0.004
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                        
+RB  lowered   247.000 10.537 10.345  10.033      7.124     7.101 -0.024 -0.056  0.005
+    raised    292.000 11.123 11.359  11.515      7.940     7.940  0.000 -0.038  0.039
+TE  lowered   299.000  6.752  6.528   6.373      5.463     5.450 -0.014 -0.050  0.018
+    raised    235.000  7.310  7.506   7.620      6.032     6.031 -0.001 -0.027  0.026
+WR  lowered   502.000  7.465  7.170   6.474      5.714     5.650 -0.064 -0.099 -0.029
+    raised    471.000  9.211  9.462   9.435      6.711     6.722  0.011 -0.014  0.036
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered   247.000        10.200       10.200           9.984      0.216     0.216
+raised    292.000        10.491       10.491          10.712     -0.221    -0.221
+
+played: n = 2,000
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+2000.000 8.706 8.695   8.615      6.483     6.470 -0.013 -0.026 -0.000
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                        
+RB  lowered   241.000 10.611 10.422  10.283      7.085     7.072 -0.013 -0.042  0.014
+    raised    288.000 11.174 11.411  11.675      7.934     7.930 -0.003 -0.039  0.035
+TE  lowered   296.000  6.754  6.530   6.438      5.415     5.405 -0.010 -0.044  0.024
+    raised    233.000  7.355  7.552   7.685      6.055     6.053 -0.001 -0.026  0.028
+WR  lowered   480.000  7.572  7.278   6.770      5.726     5.671 -0.054 -0.090 -0.021
+    raised    462.000  9.284  9.536   9.619      6.722     6.730  0.008 -0.016  0.034
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered   241.000        10.254       10.254          10.232      0.021     0.021
+raised    288.000        10.533       10.533          10.861     -0.328    -0.328
+
+largest moves:
+ year  week              player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2025    15         Jayden Reed  WR   GB  7.70 10.10   10.50    True       NaN      NaN        0.00
+ 2025     8         CeeDee Lamb  WR  DAL 15.70 18.00   14.60    True       NaN      NaN        1.00
+ 2025    14   Amon-Ra St. Brown  WR  DET 15.70 13.60   15.20    True       NaN      NaN        0.00
+ 2025    13     Kendrick Bourne  WR   SF  6.80  5.20    0.00    True       NaN      NaN        0.00
+ 2025    15         CeeDee Lamb  WR  DAL 15.90 14.40   17.10    True       NaN      NaN        0.00
+ 2025    12     Kendrick Bourne  WR   SF  7.10  5.60    0.00    True       NaN      NaN        0.00
+ 2025    16 Lil'Jordan Humphrey  WR  DEN  4.50  6.00    1.90    True       NaN      NaN        0.00
+ 2025     9     Tyquan Thornton  WR   KC  4.50  3.10    0.00    True       NaN      NaN        0.00
+ 2025    17         Jayden Reed  WR   GB  8.80 10.20    8.10    True       NaN      NaN        0.00
+ 2025    15      Dylan Drummond  WR  ATL  4.20  5.50    0.00    True       NaN      NaN        0.00
+ 2025    10       Dylan Sampson  RB  CLE  4.90  6.20    0.90    True      4.10     4.10        2.00
+ 2025    11        Greg Dulcich  TE  MIA  3.30  4.50    3.80    True       NaN      NaN        0.00
+ 2025     8       Van Jefferson  WR  TEN  5.20  6.40    1.60    True       NaN      NaN        0.00
+ 2025     8         Jake Tonges  TE   SF  5.80  4.60    7.20    True       NaN      NaN        0.00
+ 2025    16         Jayden Reed  WR   GB 10.00 11.10    7.10    True       NaN      NaN        1.00
+ 2025     9         Jake Tonges  TE   SF  5.50  4.40    0.00    True       NaN      NaN        0.00
+ 2025    15    Dontayvion Wicks  WR   GB  6.00  4.90    1.60    True       NaN      NaN        0.00
+ 2025    10  TreVeyon Henderson  RB   NE  8.10  9.20   28.00    True      7.80     7.80       14.00
+ 2025    16         CeeDee Lamb  WR  DAL 16.10 17.20   11.10    True       NaN      NaN        0.00
+ 2025    11         CeeDee Lamb  WR  DAL 16.30 17.40   17.60    True       NaN      NaN        0.00
+ 2025    10         Jake Tonges  TE   SF  4.90  3.90    0.00    True       NaN      NaN        0.00
+ 2025    12   Olamide Zaccheaus  WR  CHI  7.10  6.10    1.60    True       NaN      NaN        0.00
+ 2025    15        Keon Coleman  WR  BUF  6.90  5.90    0.00    True       NaN      NaN        0.00
+ 2025     6       Xavier Worthy  WR   KC 11.70 10.70   10.60    True       NaN      NaN        1.00
+ 2025    13          Devin Neal  RB   NO 11.10 12.10    9.90    True     12.45    12.45       14.00

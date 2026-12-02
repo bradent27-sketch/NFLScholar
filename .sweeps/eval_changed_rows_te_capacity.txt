@@ -1,0 +1,49 @@
+.sweeps\harness_boards\te_capacity_2022-2025_wk3-17.parquet [variant:te]: 4,282 player-weeks the variant moved by more than 0.05 pts (433 players)
+
+every: n = 4,282
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+4282.000 5.594 5.820   5.579      5.310     5.305 -0.005 -0.021 0.012
+                     n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                       
+TE  lowered    360.000 6.482 6.286   6.050      5.254     5.260  0.006 -0.025  0.039
+    raised    3142.000 5.155 5.499   5.310      5.158     5.152 -0.006 -0.028  0.015
+WR  lowered    445.000 5.936 5.683   5.196      5.619     5.583 -0.036 -0.073 -0.000
+    raised     335.000 8.305 8.519   8.097      6.271     6.299  0.028 -0.007  0.068
+
+played: n = 3,963
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+3963.000 5.816 6.047   6.028      5.406     5.389 -0.017 -0.034 -0.000
+                     n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                       
+TE  lowered    347.000 6.626 6.429   6.277      5.310     5.320  0.010 -0.023  0.044
+    raised    2916.000 5.349 5.699   5.722      5.249     5.227 -0.023 -0.044 -0.000
+WR  lowered    390.000 6.370 6.109   5.929      5.841     5.816 -0.025 -0.063  0.013
+    raised     310.000 8.610 8.823   8.750      6.319     6.330  0.011 -0.024  0.047
+
+largest moves:
+ year  week            player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2024    15     Foster Moreau  TE   NO  5.32  8.33   13.90    True       NaN      NaN        0.00
+ 2023    17       Evan Engram  TE  JAX  9.08 11.70   12.00    True       NaN      NaN        0.00
+ 2023    16       Josh Palmer  WR  LAC 12.69 15.28    9.70    True       NaN      NaN        0.00
+ 2023     9    T.J. Hockenson  TE  MIN 11.01 13.54   13.90    True       NaN      NaN        0.00
+ 2024    16     Foster Moreau  TE   NO  5.85  8.28    5.30    True       NaN      NaN        0.00
+ 2025     8     DeVonta Smith  WR  PHI 16.95 19.21   14.40    True       NaN      NaN        0.00
+ 2023     6     Darren Waller  TE  NYG  6.37  8.60    9.30    True       NaN      NaN        0.00
+ 2024    14     Foster Moreau  TE   NO  6.47  8.70    6.00    True       NaN      NaN        0.00
+ 2023     8     Darren Waller  TE  NYG  9.87 12.01    1.40    True       NaN      NaN        0.00
+ 2025     8 Harold Fannin Jr.  TE  CLE  6.88  8.82   18.40    True       NaN      NaN        1.00
+ 2022    11    Allen Robinson  WR   LA 11.85 13.76   14.70    True       NaN      NaN        0.00
+ 2025     8      Theo Johnson  TE  NYG  5.34  7.19    5.00    True       NaN      NaN        0.00
+ 2025     6       David Njoku  TE  CLE  7.90  9.75    5.80    True       NaN      NaN        0.00
+ 2025     9    T.J. Hockenson  TE  MIN  8.42 10.27    9.10    True       NaN      NaN        0.00
+ 2024    13      Brock Bowers  TE   LV 10.56 12.41   30.20    True       NaN      NaN        1.00
+ 2025    15      Brock Bowers  TE   LV  7.93  9.78    8.80    True       NaN      NaN        0.00
+ 2025     8       David Njoku  TE  CLE  8.54 10.38   13.70    True       NaN      NaN        0.00
+ 2024    13      Travis Kelce  TE   KC 15.14 16.98   13.80    True       NaN      NaN        0.00
+ 2024    10     Jake Ferguson  TE  DAL  8.35 10.10    4.40    True       NaN      NaN        0.00
+ 2023    16    Dalton Schultz  TE  HOU  8.78 10.53   14.10    True       NaN      NaN        0.00
+ 2022     8        Cade Otton  TE   TB  8.78 10.53    3.50    True       NaN      NaN        0.00
+ 2025    10       David Njoku  TE  CLE  8.28 10.03   10.10    True       NaN      NaN        0.00
+ 2022    10         Zach Ertz  TE  ARI 10.42 12.17    2.20    True       NaN      NaN        0.00
+ 2025    10 Harold Fannin Jr.  TE  CLE  7.86  9.61    8.40    True       NaN      NaN        0.00
+ 2023    15    Dalton Schultz  TE  HOU  9.57 11.23    9.80    True       NaN      NaN        0.00

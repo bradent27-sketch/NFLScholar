@@ -1,0 +1,181 @@
+=== v2_channel_matchups (switched off) - 29290 player-weeks
+  points: 0.0% of players move by more than 0.05; among them mean |change| 0.00, largest 0.00; mean change +0.000
+    QB: 0.0% moved, mean |change| 0.00, mean change +0.000
+    RB: 0.0% moved, mean |change| 0.00, mean change +0.000
+    TE: 0.0% moved, mean |change| 0.00, mean change +0.000
+    WR: 0.0% moved, mean |change| 0.00, mean change +0.000
+  stats moved (mean |change| / mean): none
+
+=== v2_continuous_roles (switched off) - 29290 player-weeks
+  points: 29.7% of players move by more than 0.05; among them mean |change| 0.12, largest 1.64; mean change +0.001
+    QB: 17.4% moved, mean |change| 0.10, mean change -0.000
+    RB: 35.7% moved, mean |change| 0.12, mean change +0.002
+    TE: 25.1% moved, mean |change| 0.12, mean change +0.001
+    WR: 31.2% moved, mean |change| 0.11, mean change +0.001
+  stats moved (mean |change| / mean): rushing_attempts 0.64%, rushing_yards 1.15%, rushing_tds 2.89%, targets 0.77%, receptions 0.90%, receiving_yards 0.99%, receiving_tds 3.56%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    QB points           n=  475  RMSE 7.787 -> 7.782 (-0.0054, -0.07%)
+    QB rushing_attempts n= 1291  RMSE 2.542 -> 2.542 (+0.0003, +0.01%)
+    QB rushing_yards    n= 1421  RMSE 18.099 -> 18.097 (-0.0028, -0.02%)
+    QB rushing_tds      n=  390  RMSE 0.548 -> 0.547 (-0.0004, -0.06%)
+    RB points           n= 2500  RMSE 7.013 -> 7.014 (+0.0014, +0.02%)
+    RB rushing_attempts n= 4203  RMSE 4.807 -> 4.807 (-0.0002, -0.00%)
+    RB rushing_yards    n= 4541  RMSE 28.989 -> 29.004 (+0.0144, +0.05%)
+    RB rushing_tds      n= 1860  RMSE 0.622 -> 0.623 (+0.0001, +0.02%)
+    RB targets          n= 3823  RMSE 1.897 -> 1.896 (-0.0004, -0.02%)
+    RB receptions       n= 3750  RMSE 1.612 -> 1.611 (-0.0010, -0.06%)
+    RB receiving_yards  n= 4404  RMSE 15.759 -> 15.750 (-0.0083, -0.05%)
+    RB receiving_tds    n=  900  RMSE 0.353 -> 0.355 (+0.0014, +0.39%)
+    TE points           n= 1394  RMSE 5.750 -> 5.755 (+0.0049, +0.08%)
+    TE targets          n= 2617  RMSE 2.217 -> 2.218 (+0.0013, +0.06%)
+    TE receptions       n= 2483  RMSE 1.857 -> 1.859 (+0.0019, +0.10%)
+    TE receiving_yards  n= 3316  RMSE 21.950 -> 21.960 (+0.0099, +0.04%)
+    TE receiving_tds    n= 1237  RMSE 0.457 -> 0.457 (+0.0003, +0.06%)
+    WR points           n= 3357  RMSE 6.950 -> 6.947 (-0.0021, -0.03%)
+    WR targets          n= 5271  RMSE 2.707 -> 2.707 (-0.0006, -0.02%)
+    WR receptions       n= 4864  RMSE 2.060 -> 2.060 (-0.0008, -0.04%)
+    WR receiving_yards  n= 6477  RMSE 30.605 -> 30.606 (+0.0015, +0.00%)
+    WR receiving_tds    n= 3261  RMSE 0.521 -> 0.520 (-0.0006, -0.12%)
+
+=== v2_scheme_matchup (switched off) - 29290 player-weeks
+  points: 13.5% of players move by more than 0.05; among them mean |change| 0.17, largest 2.27; mean change +0.000
+    QB: 0.0% moved, mean |change| 0.00, mean change +0.000
+    RB: 5.1% moved, mean |change| 0.10, mean change +0.000
+    TE: 26.7% moved, mean |change| 0.26, mean change +0.000
+    WR: 15.0% moved, mean |change| 0.11, mean change +0.001
+  stats moved (mean |change| / mean): rushing_attempts 0.00%, rushing_yards 0.00%, rushing_tds 0.00%, targets 0.96%, receptions 1.10%, receiving_yards 1.19%, receiving_tds 0.23%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    RB points           n=  380  RMSE 6.783 -> 6.776 (-0.0065, -0.10%)
+    RB targets          n= 1185  RMSE 1.756 -> 1.758 (+0.0014, +0.08%)
+    RB receptions       n= 1143  RMSE 1.505 -> 1.507 (+0.0022, +0.14%)
+    RB receiving_yards  n= 1308  RMSE 15.493 -> 15.476 (-0.0167, -0.11%)
+    TE points           n= 1448  RMSE 5.455 -> 5.464 (+0.0086, +0.16%)
+    TE targets          n= 1877  RMSE 2.187 -> 2.198 (+0.0103, +0.47%)
+    TE receptions       n= 1840  RMSE 1.829 -> 1.837 (+0.0075, +0.41%)
+    TE receiving_yards  n= 1940  RMSE 21.913 -> 21.950 (+0.0373, +0.17%)
+    WR points           n= 1604  RMSE 6.952 -> 6.950 (-0.0018, -0.03%)
+    WR targets          n= 3163  RMSE 2.622 -> 2.623 (+0.0008, +0.03%)
+    WR receptions       n= 2962  RMSE 1.943 -> 1.943 (+0.0005, +0.02%)
+    WR receiving_yards  n= 3529  RMSE 29.229 -> 29.224 (-0.0050, -0.02%)
+    WR receiving_tds    n=  234  RMSE 0.608 -> 0.607 (-0.0007, -0.12%)
+
+=== v2_pff_defense_prior_blend (switched off) - 29290 player-weeks
+  points: 3.9% of players move by more than 0.05; among them mean |change| 0.10, largest 1.07; mean change -0.000
+    QB: 0.0% moved, mean |change| 0.00, mean change +0.000
+    RB: 1.1% moved, mean |change| 0.10, mean change +0.000
+    TE: 5.6% moved, mean |change| 0.13, mean change -0.002
+    WR: 5.6% moved, mean |change| 0.08, mean change +0.000
+  stats moved (mean |change| / mean): rushing_attempts 0.00%, rushing_yards 0.00%, rushing_tds 0.00%, targets 0.15%, receptions 0.19%, receiving_yards 0.21%, receiving_tds 0.04%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    RB targets          n=  512  RMSE 1.753 -> 1.755 (+0.0018, +0.10%)
+    RB receptions       n=  478  RMSE 1.475 -> 1.476 (+0.0010, +0.07%)
+    RB receiving_yards  n=  616  RMSE 15.521 -> 15.516 (-0.0051, -0.03%)
+    TE points           n=  317  RMSE 6.302 -> 6.326 (+0.0243, +0.39%)
+    TE targets          n=  758  RMSE 2.168 -> 2.173 (+0.0051, +0.24%)
+    TE receptions       n=  757  RMSE 1.856 -> 1.866 (+0.0109, +0.59%)
+    TE receiving_yards  n=  921  RMSE 22.003 -> 22.049 (+0.0461, +0.21%)
+    WR points           n=  612  RMSE 6.554 -> 6.557 (+0.0028, +0.04%)
+    WR targets          n= 1468  RMSE 2.573 -> 2.577 (+0.0033, +0.13%)
+    WR receptions       n= 1426  RMSE 1.894 -> 1.897 (+0.0031, +0.16%)
+    WR receiving_yards  n= 1826  RMSE 28.544 -> 28.569 (+0.0249, +0.09%)
+
+=== v2_defense_blowout_discount (switched off) - 29290 player-weeks
+  points: 13.3% of players move by more than 0.05; among them mean |change| 0.09, largest 1.44; mean change +0.000
+    QB: 34.7% moved, mean |change| 0.10, mean change -0.000
+    RB: 17.4% moved, mean |change| 0.09, mean change +0.000
+    TE: 12.0% moved, mean |change| 0.10, mean change +0.001
+    WR: 6.2% moved, mean |change| 0.09, mean change +0.000
+  stats moved (mean |change| / mean): passing_attempts 0.18%, passing_yards 0.25%, passing_tds 0.84%, rushing_attempts 0.16%, rushing_yards 0.33%, rushing_tds 0.97%, targets 0.28%, receptions 0.31%, receiving_yards 0.30%, receiving_tds 0.48%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    QB points           n=  947  RMSE 7.598 -> 7.602 (+0.0035, +0.05%)
+    QB passing_attempts n= 1515  RMSE 8.987 -> 8.984 (-0.0031, -0.03%)
+    QB passing_yards    n= 1623  RMSE 77.083 -> 77.085 (+0.0018, +0.00%)
+    QB passing_tds      n= 1048  RMSE 1.132 -> 1.132 (-0.0003, -0.03%)
+    QB rushing_attempts n= 1235  RMSE 2.560 -> 2.559 (-0.0007, -0.03%)
+    QB rushing_yards    n= 1482  RMSE 18.218 -> 18.189 (-0.0291, -0.16%)
+    RB points           n= 1243  RMSE 7.529 -> 7.531 (+0.0017, +0.02%)
+    RB rushing_attempts n= 3227  RMSE 4.834 -> 4.835 (+0.0004, +0.01%)
+    RB rushing_yards    n= 4378  RMSE 29.191 -> 29.194 (+0.0038, +0.01%)
+    RB rushing_tds      n=  922  RMSE 0.684 -> 0.684 (+0.0002, +0.03%)
+    RB targets          n= 3029  RMSE 1.962 -> 1.961 (-0.0006, -0.03%)
+    RB receptions       n= 2891  RMSE 1.683 -> 1.683 (-0.0005, -0.03%)
+    RB receiving_yards  n= 4141  RMSE 16.121 -> 16.116 (-0.0048, -0.03%)
+    RB receiving_tds    n=  301  RMSE 0.342 -> 0.342 (+0.0003, +0.10%)
+    TE points           n=  689  RMSE 5.692 -> 5.701 (+0.0087, +0.15%)
+    TE targets          n= 2341  RMSE 2.305 -> 2.305 (-0.0000, -0.00%)
+    TE receptions       n= 2211  RMSE 1.896 -> 1.897 (+0.0007, +0.04%)
+    TE receiving_yards  n= 3502  RMSE 22.199 -> 22.203 (+0.0034, +0.02%)
+    TE receiving_tds    n=  533  RMSE 0.521 -> 0.521 (-0.0000, -0.00%)
+    WR points           n=  677  RMSE 7.482 -> 7.477 (-0.0044, -0.06%)
+    WR targets          n= 4173  RMSE 2.763 -> 2.763 (-0.0000, -0.00%)
+    WR receptions       n= 3605  RMSE 2.090 -> 2.090 (+0.0001, +0.01%)
+    WR receiving_yards  n= 6086  RMSE 31.253 -> 31.254 (+0.0008, +0.00%)
+
+=== v2_no_td_matchup (switched off) - 29290 player-weeks
+  points: 40.1% of players move by more than 0.05; among them mean |change| 0.18, largest 1.62; mean change +0.002
+    QB: 55.8% moved, mean |change| 0.32, mean change +0.005
+    RB: 42.6% moved, mean |change| 0.18, mean change +0.001
+    TE: 35.4% moved, mean |change| 0.15, mean change +0.002
+    WR: 37.3% moved, mean |change| 0.13, mean change +0.001
+  stats moved (mean |change| / mean): passing_tds 6.24%, rushing_attempts 0.01%, rushing_yards 0.00%, rushing_tds 11.03%, targets 0.06%, receptions 0.06%, receiving_yards 0.05%, receiving_tds 9.66%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    QB points           n= 1502  RMSE 7.524 -> 7.518 (-0.0055, -0.07%)
+    QB passing_tds      n= 1580  RMSE 1.103 -> 1.095 (-0.0078, -0.70%)
+    QB rushing_tds      n= 1185  RMSE 0.460 -> 0.460 (-0.0002, -0.05%)
+    RB points           n= 2900  RMSE 7.042 -> 7.051 (+0.0087, +0.12%)
+    RB rushing_tds      n= 3117  RMSE 0.582 -> 0.582 (-0.0002, -0.04%)
+    RB receiving_tds    n= 2241  RMSE 0.313 -> 0.313 (-0.0004, -0.13%)
+    TE points           n= 2006  RMSE 5.900 -> 5.901 (+0.0005, +0.01%)
+    TE receiving_yards  n=  228  RMSE 21.989 -> 22.002 (+0.0129, +0.06%)
+    TE receiving_tds    n= 2492  RMSE 0.481 -> 0.480 (-0.0012, -0.25%)
+    WR points           n= 4029  RMSE 7.013 -> 7.012 (-0.0015, -0.02%)
+    WR targets          n=  335  RMSE 3.167 -> 3.163 (-0.0044, -0.14%)
+    WR receptions       n=  360  RMSE 2.350 -> 2.347 (-0.0030, -0.13%)
+    WR receiving_yards  n=  432  RMSE 31.284 -> 31.274 (-0.0098, -0.03%)
+    WR receiving_tds    n= 4819  RMSE 0.507 -> 0.506 (-0.0009, -0.17%)
+
+=== v2_no_qb_rush_script (switched off) - 29290 player-weeks
+  points: 4.6% of players move by more than 0.05; among them mean |change| 0.16, largest 1.18; mean change -0.002
+    QB: 44.3% moved, mean |change| 0.16, mean change -0.017
+    RB: 0.1% moved, mean |change| 0.10, mean change -0.000
+    TE: 0.3% moved, mean |change| 0.22, mean change +0.000
+    WR: 0.4% moved, mean |change| 0.15, mean change -0.000
+  stats moved (mean |change| / mean): rushing_attempts 1.30%, rushing_yards 1.36%, rushing_tds 0.00%, targets 0.02%, receptions 0.02%, receiving_yards 0.01%, receiving_tds 0.02%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    QB points           n= 1201  RMSE 7.418 -> 7.417 (-0.0013, -0.02%)
+    QB rushing_attempts n= 1613  RMSE 2.498 -> 2.438 (-0.0603, -2.41%)
+    QB rushing_yards    n= 1613  RMSE 17.898 -> 17.717 (-0.1804, -1.01%)
+
+=== v2_no_pace (switched off) - 29290 player-weeks
+  points: 23.9% of players move by more than 0.05; among them mean |change| 0.10, largest 1.23; mean change -0.000
+    QB: 41.8% moved, mean |change| 0.12, mean change -0.000
+    RB: 19.2% moved, mean |change| 0.09, mean change -0.001
+    TE: 18.9% moved, mean |change| 0.11, mean change -0.000
+    WR: 25.5% moved, mean |change| 0.09, mean change +0.000
+  stats moved (mean |change| / mean): passing_attempts 0.71%, passing_yards 0.71%, passing_tds 0.70%, rushing_attempts 0.28%, rushing_yards 0.26%, rushing_tds 0.71%, targets 0.75%, receptions 0.76%, receiving_yards 0.69%, receiving_tds 0.85%
+  accuracy on the rows it moves, played games (positive = worse without it):
+    QB points           n= 1132  RMSE 7.582 -> 7.591 (+0.0089, +0.12%)
+    QB passing_attempts n= 1606  RMSE 8.974 -> 8.976 (+0.0019, +0.02%)
+    QB passing_yards    n= 1631  RMSE 77.067 -> 77.170 (+0.1031, +0.13%)
+    QB passing_tds      n= 1077  RMSE 1.123 -> 1.123 (+0.0006, +0.05%)
+    QB rushing_attempts n= 1379  RMSE 2.553 -> 2.552 (-0.0007, -0.03%)
+    QB rushing_yards    n= 1510  RMSE 18.288 -> 18.292 (+0.0042, +0.02%)
+    RB points           n= 1368  RMSE 7.376 -> 7.384 (+0.0079, +0.11%)
+    RB rushing_attempts n= 3322  RMSE 4.722 -> 4.721 (-0.0005, -0.01%)
+    RB rushing_yards    n= 3950  RMSE 28.714 -> 28.717 (+0.0022, +0.01%)
+    RB rushing_tds      n=  735  RMSE 0.660 -> 0.659 (-0.0001, -0.01%)
+    RB targets          n= 3166  RMSE 1.951 -> 1.953 (+0.0014, +0.07%)
+    RB receptions       n= 2905  RMSE 1.686 -> 1.687 (+0.0012, +0.07%)
+    RB receiving_yards  n= 4081  RMSE 16.161 -> 16.168 (+0.0069, +0.04%)
+    RB receiving_tds    n=  207  RMSE 0.344 -> 0.345 (+0.0008, +0.22%)
+    TE points           n= 1090  RMSE 6.115 -> 6.119 (+0.0032, +0.05%)
+    TE targets          n= 2861  RMSE 2.234 -> 2.234 (+0.0003, +0.02%)
+    TE receptions       n= 2579  RMSE 1.897 -> 1.898 (+0.0008, +0.04%)
+    TE receiving_yards  n= 3607  RMSE 22.092 -> 22.100 (+0.0075, +0.03%)
+    TE receiving_tds    n=  413  RMSE 0.557 -> 0.558 (+0.0007, +0.13%)
+    WR points           n= 2793  RMSE 7.019 -> 7.018 (-0.0015, -0.02%)
+    WR targets          n= 5896  RMSE 2.729 -> 2.728 (-0.0009, -0.03%)
+    WR receptions       n= 5327  RMSE 2.090 -> 2.090 (-0.0001, -0.00%)
+    WR receiving_yards  n= 7065  RMSE 30.471 -> 30.476 (+0.0044, +0.01%)
+    WR receiving_tds    n= 1154  RMSE 0.533 -> 0.532 (-0.0005, -0.10%)
+

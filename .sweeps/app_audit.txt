@@ -1,0 +1,81 @@
+=== GAME SLATE | season default | 5.1s
+=== PLAYER SEARCH | season default | 6.3s
+=== PLAYER SEARCH | season 2026 | 4.5s
+  CODE: Traceback (most recent call last):
+  File "E:\NFLScholar\app.py", line 52, in _render_guarded
+    tab_module.render()
+    ~~~~~~~~~~~~~~~~~^^
+  File "E:\NFLScholar\ui\tabs\player_search.py", line 233, in render
+    labels, label_to_name = build_player_search_labels(df_t1_stats, t1_n_col, t1_t_col, bye_weeks, team_filter=team_filter)
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\NFLScholar\ui\components.py", line 149, in build_player_search_labels
+    all_players = all_players.sort_values(n_col)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\frame.py", line 8370, in sort_values
+    indexer = nargsort(
+        k, kind=kind, ascending=ascending, na_position=na_position, key=key
+    )
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\sorting.py", line 442, in nargsort
+    indexer = non_nan_idx[non_nans.argsort(kind=kind)]
+                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'
+  ERROR: The PLAYER SEARCH tab hit an error and couldn't finish rendering. The other tabs are unaffected - this usually means one data file changed shape (a fresh export with different columns) or a network source was unreachable.
+=== NFL DEPTH CHARTS | season default | 4.2s
+=== NFL DEPTH CHARTS | season 2026 | 1.3s
+=== DEFENSIVE YIELD SCHEMES | season default | 12.0s
+=== DEFENSIVE YIELD SCHEMES | season 2026 | 6.9s
+=== LIVE ODDS | season default | 10.0s
+  WARNING: **PrizePicks and DraftKings may refuse a plain request.** Playwright isn't installed, so the browser fallback is off. `pip install playwright` then `playwright install chromium` turns it on. Until then, saving the JSON from your own browser does the same job by hand.
+=== PLAYER COMPARE | season default | 0.5s
+=== PLAYER COMPARE | season 2026 | 0.5s
+  CODE: Traceback (most recent call last):
+  File "E:\NFLScholar\app.py", line 52, in _render_guarded
+    tab_module.render()
+    ~~~~~~~~~~~~~~~~~^^
+  File "E:\NFLScholar\ui\tabs\player_compare.py", line 229, in render
+    labels_1, label_to_name_1 = build_player_search_labels(df_stats, n_col, t_col, bye_weeks)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\NFLScholar\ui\components.py", line 149, in build_player_search_labels
+    all_players = all_players.sort_values(n_col)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\frame.py", line 8370, in sort_values
+    indexer = nargsort(
+        k, kind=kind, ascending=ascending, na_position=na_position, key=key
+    )
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\sorting.py", line 442, in nargsort
+    indexer = non_nan_idx[non_nans.argsort(kind=kind)]
+                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'
+  ERROR: The PLAYER COMPARE tab hit an error and couldn't finish rendering. The other tabs are unaffected - this usually means one data file changed shape (a fresh export with different columns) or a network source was unreachable.
+=== MATCHUP ANALYZER | season default | 0.5s
+=== MATCHUP ANALYZER | season 2026 | 0.5s
+  CODE: Traceback (most recent call last):
+  File "E:\NFLScholar\app.py", line 52, in _render_guarded
+    tab_module.render()
+    ~~~~~~~~~~~~~~~~~^^
+  File "E:\NFLScholar\ui\tabs\matchup_analyzer.py", line 136, in render
+    labels, label_to_name = build_player_search_labels(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        stats_df, name_col, team_col, bye_weeks, team_filter=team_filter, hide_drafted=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\NFLScholar\ui\components.py", line 149, in build_player_search_labels
+    all_players = all_players.sort_values(n_col)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\frame.py", line 8370, in sort_values
+    indexer = nargsort(
+        k, kind=kind, ascending=ascending, na_position=na_position, key=key
+    )
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\sorting.py", line 442, in nargsort
+    indexer = non_nan_idx[non_nans.argsort(kind=kind)]
+                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'
+  ERROR: The MATCHUP ANALYZER tab hit an error and couldn't finish rendering. The other tabs are unaffected - this usually means one data file changed shape (a fresh export with different columns) or a network source was unreachable.
+=== WEEKLY FANTASY / Weekly Rankings | season default | 1.5s
+  WARNING: No unambiguous QB starter. Select the expected QB1 before relying on this room’s projection.
+=== WEEKLY FANTASY / Weekly Rankings | season 2026 | 1.3s
+  WARNING: No unambiguous QB starter. Select the expected QB1 before relying on this room’s projection.
+=== WEEKLY FANTASY / Track Record | season default | 0.8s
+=== WEEKLY FANTASY / Risers / Waiver Wire | season default | 1.0s
+=== WEEKLY FANTASY / Risers / Waiver Wire | season 2026 | 0.8s
+=== WEEKLY FANTASY / Rookie Watch | season default | 2.5s
+=== WEEKLY FANTASY / Rookie Watch | season 2026 | 1.4s
+=== DRAFT HQ | season default | 19.6s

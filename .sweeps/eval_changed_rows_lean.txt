@@ -1,0 +1,65 @@
+.sweeps\harness_boards\vso_lean_2022-2025_wk3-17.parquet [variant:lean]: 21,947 player-weeks the variant moved by more than 0.05 pts (948 players)
+
+every: n = 21,947
+  all:         n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+21947.000 6.440 6.310   6.294      5.612     5.588 -0.024 -0.036 -0.013
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+QB  lowered   1082.000 15.425 14.398  13.510      7.934     7.687 -0.247 -0.319 -0.170
+    raised     625.000 17.787 18.768  17.904      8.226     8.245  0.019 -0.097  0.123
+RB  lowered   3437.000  4.848  4.571   4.565      5.017     5.004 -0.013 -0.028  0.003
+    raised    2058.000  9.847 10.260   9.815      6.750     6.764  0.014 -0.008  0.037
+TE  lowered   3466.000  3.713  3.159   3.544      4.151     4.139 -0.012 -0.036  0.011
+    raised    1621.000  4.958  5.539   5.498      5.268     5.247 -0.021 -0.068  0.027
+WR  lowered   4933.000  8.496  7.908   8.046      6.556     6.548 -0.008 -0.031  0.013
+    raised    4725.000  2.917  3.264   3.292      4.212     4.196 -0.016 -0.034  0.003
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered   3437.000         4.312        4.301           4.210      0.102     0.091
+raised    2058.000        10.570       10.573          10.127      0.443     0.446
+
+played: n = 18,787
+  all:         n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+18787.000 7.175 7.033   7.353      5.855     5.843 -0.012 -0.023 0.000
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+QB  lowered   1004.000 15.553 14.550  14.559      7.266     7.158 -0.108 -0.187 -0.037
+    raised     597.000 18.010 18.982  18.744      7.894     7.830 -0.064 -0.179  0.054
+RB  lowered   2586.000  5.890  5.595   6.068      5.569     5.583  0.014 -0.003  0.032
+    raised    1960.000 10.030 10.444  10.305      6.730     6.725 -0.004 -0.027  0.019
+TE  lowered   3104.000  3.940  3.380   3.957      4.299     4.313  0.014 -0.011  0.039
+    raised    1542.000  5.099  5.687   5.780      5.322     5.285 -0.037 -0.082  0.013
+WR  lowered   4542.000  8.912  8.309   8.739      6.683     6.698  0.015 -0.008  0.040
+    raised    3452.000  3.759  4.126   4.505      4.841     4.798 -0.043 -0.063 -0.021
+                 n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                         
+lowered   2586.000         5.192        5.182           5.596     -0.404    -0.414
+raised    1960.000        10.754       10.757          10.633      0.120     0.124
+
+largest moves:
+ year  week                   player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2025    14               Josh Allen  QB  BUF 22.32 27.00   37.84    True      6.24     6.24        9.00
+ 2023    11              Sam Darnold  QB   SF  8.06 12.40    0.00   False      1.94     1.94        0.00
+ 2024    14        Mitchell Trubisky  QB  BUF  7.50 11.80    0.00   False      2.18     2.18        0.00
+ 2023    11 Dorian Thompson-Robinson  QB  CLE  7.49  3.20    6.60    True      0.94     0.94        3.00
+ 2023    17              Jalen Hurts  QB  PHI 25.30 29.40   19.18    True      9.08     9.08        8.00
+ 2022    13        Teddy Bridgewater  QB  MIA  4.87  8.90    0.00   False      1.21     1.21        0.00
+ 2025     7            George Kittle  TE   SF  8.11 11.90    0.00    True       NaN      NaN        0.00
+ 2025     3              Jalen Hurts  QB  PHI 18.63 22.40   29.04    True      9.71     9.71        9.00
+ 2022     5            Curtis Samuel  WR  WAS 14.35 10.60   12.20    True       NaN      NaN        0.00
+ 2023     7              Jalen Hurts  QB  PHI 24.56 28.30   23.26    True     10.12    10.12       11.00
+ 2024    14               Josh Allen  QB  BUF 14.37 18.10   51.88    True      5.20     5.20       10.00
+ 2024    12              Jalen Hurts  QB  PHI 22.34 26.00   15.06    True      9.49     9.49       12.00
+ 2024     7           Jayden Daniels  QB  WAS 19.75 23.40    5.24    True      9.17     9.17        3.00
+ 2023    15               Jaren Hall  QB  MIN  7.93  4.30    0.00   False      1.17     1.17        0.00
+ 2023    14              Jalen Hurts  QB  PHI 23.57 27.20    8.88    True      9.37     9.37        5.00
+ 2022    14                Tom Brady  QB   TB 16.02 12.40   10.12    True      1.78     1.78        2.00
+ 2023    14               Joe Flacco  QB  CLE 16.79 13.20   20.34    True      0.98     0.98        4.00
+ 2024    14              Jalen Hurts  QB  PHI 20.92 24.50   24.22    True      8.82     8.82        8.00
+ 2022     3        Mitchell Trubisky  QB  PIT 12.63  9.10   14.98    True      4.48     4.48        2.00
+ 2023    17           Trevor Siemian  QB  NYJ 12.23  8.70   13.74    True      2.69     2.69        4.00
+ 2025    13              Max Brosmer  QB  MIN 12.63  9.10   -3.06    True      2.20     2.20        1.00
+ 2022    17            Justin Fields  QB  CHI 20.20 23.70   16.20    True      8.90     8.90       10.00
+ 2022     3            Curtis Samuel  WR  WAS 10.92  7.50   13.10    True       NaN      NaN        3.00
+ 2022     3              Cooper Rush  QB  DAL 14.41 11.00   12.40    True      2.62     2.62        2.00
+ 2023     4              Sam LaPorta  TE  DET  8.50 11.90    9.60    True       NaN      NaN        0.00

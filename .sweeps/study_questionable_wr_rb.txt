@@ -1,0 +1,132 @@
+Questionable players who PLAYED (an offensive snap). factor = actual / projected (sums), relative to untagged players who played, same season; 1.00 = produces like a healthy player at that projection. WR projections are the PRE-cut ones (the shipped cut undone), so the WR factor is the cut itself.
+
+WR 1. THE SHIPPED FIT REPRODUCED (calibration_lab_v7, 2021-2025, START pool, pre-cut model)
+                            join  rows  actual/proj  ls factor  untagged actual/proj  relative
+report, name + week (as shipped)   296        0.831      0.811                 0.986     0.843
+      report, name + team + week   290        0.825      0.805                 0.986     0.837
+    the model's own replayed tag   308        0.823      0.803                 0.986     0.835
+   rows tagged differently by the name-only join: 17
+ year  week          player team     rep_name rep_team
+ 2021     6      A.J. Green  ARI Questionable      NaN
+ 2021     8      A.J. Green  ARI Questionable      NaN
+ 2022     3 Tyrie Cleveland  PHI Questionable      NaN
+ 2022     5 Tyrie Cleveland  PHI Questionable      NaN
+ 2022     6   Robbie Chosen  ARI Questionable      NaN
+ 2022     7   Sammy Watkins  BAL Questionable      NaN
+ 2022    10   Amari Rodgers  HOU Questionable      NaN
+ 2024     4 Diontae Johnson  HOU Questionable      NaN
+ 2024     5     K.J. Osborn  WAS Questionable      NaN
+ 2024     6 Diontae Johnson  HOU Questionable      NaN
+ 2024     6     K.J. Osborn  WAS Questionable      NaN
+ 2024     7 Diontae Johnson  HOU Questionable      NaN
+ 2024     7     Steven Sims  BAL Questionable      NaN
+ 2024    13   Josh Reynolds  JAX Questionable      NaN
+ 2025     7   Jakobi Meyers  JAX Questionable      NaN
+ 2025     9  Rashid Shaheed  SEA Questionable      NaN
+ 2025    11     Jamal Agnew  WAS Questionable      NaN
+
+WR 2. REFIT ON TODAY'S MODEL (harness base boards 2022-2025 + live 2026)
+Check on the replayed cut (Model / the untagged Model at the same Raw level; the cut reads 0.83): replayed cut rows median 0.814, not cut 1.000. Official-Questionable rows the model did not cut (name mismatch): 7; rows cut that are not official Questionable: 0. 2026: FantasyPros-Q 41, points cut 26, stat cut 5.
+                                  cut fit on  rows  factor   low  high
+                          all seasons, START   259   0.858   NaN   NaN
+                      all seasons, every row   414   0.869   NaN   NaN
+                          START, without TDs   259   0.876   NaN   NaN
+                    START, LS through origin   259   0.850   NaN   NaN
+               START, 25%+ of expected snaps   251   0.875   NaN   NaN
+                        START, no early exit   241   0.883   NaN   NaN
+                              projection 10+   194   0.829   NaN   NaN
+                             projection 5-10   131   0.986   NaN   NaN
+                          projection under 5    89   1.168   NaN   NaN
+START, the rows the model cuts (its own tag)   247   0.850   NaN   NaN
+                          season 2022, START    78   0.844   NaN   NaN
+                          season 2023, START    63   0.859   NaN   NaN
+                          season 2024, START    47   0.913   NaN   NaN
+                          season 2025, START    47   0.802   NaN   NaN
+                          season 2026, START    24   0.896   NaN   NaN
+       START, 95% interval (weeks resampled)   259     NaN 0.799 0.913
+
+WR 3. PER STAT (shipped v2_questionable_stat_cut against the refit)
+                                            stat  shipped  refit START  refit all
+                                         targets    0.926        0.914      0.906
+                                      receptions    0.888        0.875      0.881
+                                 receiving_yards    0.862        0.860      0.873
+                                   receiving_tds    0.564        0.764      0.810
+snap share (actual / untagged, not a projection)      NaN        0.905        NaN
+
+WR 4. 2026: THE TAG THE LIVE BOARD READS (FantasyPros) AGAINST THE OFFICIAL REPORT
+                2026 tag  rows  factor vs pre-cut  cut applied share
+   official Questionable    38              0.959              0.658
+FantasyPros Questionable    41              1.006              0.634
+    FP Q, not official Q     5              1.148              0.200
+    official Q, not FP Q     2              0.722              0.000
+
+RB 1. WHERE THE SHORTFALL IS (Questionable RBs who played, against untagged RBs who played)
+                           measure   all  2022  2023  2024  2025  2026 seasons < 1
+                            points 0.922 0.914 0.913 0.932 0.907 0.979         5/5
+                points without TDs 0.933 0.992 0.864 0.926 0.898 1.065         4/5
+                           carries 0.910 0.935 0.927 0.912 0.830 0.959         5/5
+                     rushing yards 0.896 0.930 0.837 0.884 0.836 1.161         4/5
+                           targets 0.990 1.100 0.891 0.977 1.035 0.922         3/5
+                        receptions 1.004 1.127 0.936 0.962 1.044 0.900         3/5
+                   receiving yards 0.987 1.140 0.915 0.943 0.887 1.106         3/5
+                        touchdowns 0.889 0.658 1.095 0.953 0.936 0.662         4/5
+                   yards per carry 0.983 0.994 0.903 0.969 1.007 1.211         3/5
+        receiving yards per target 0.995 1.037 1.028 0.965 0.857 1.199         NaN
+snap share vs expected (2022-2025) 0.918 0.956 0.902 0.917 0.880   NaN         NaN
+
+RB 2. HURT IN THAT GAME OR THE NEXT (early exit = offence share under half of expected; next game missed = no snap, or Out / Doubtful / reserve)
+                          RB group  rows  early exit (2022-25)  missed next game  missed next | early exit  missed next | no early exit
+              Questionable, played   205                 0.079             0.114                     0.222                        0.095
+                  untagged, played  3871                 0.039             0.100                     0.406                        0.042
+listed with no game status, played   627                 0.037             0.084                     0.571                        0.052
+
+RB 3. THE POINTS FACTOR BY WHAT HAPPENED
+                RB subset  rows  points factor  carries factor
+  every Questionable game   205          0.922           0.910
+  no early exit (2022-25)   105          0.939           0.932
+early exit only (2022-25)     9          0.311           0.309
+ played the next game too   179          0.941           0.928
+     missed the next game    23          0.616           0.668
+
+HELD OUT BY SEASON (2022-2026; fit on the other seasons)
+WR points, every Questionable WR who played (414 rows)
+   shipped 0.83                       MSE   38.082   vs shipped 0.83 +0.000   better in 0/5 seasons
+   no cut                             MSE   41.801   vs shipped 0.83 +3.719   better in 1/5 seasons
+   flat, refit                        MSE   38.481   vs shipped 0.83 +0.399   better in 2/5 seasons
+   two factors, split at 7 pts        MSE   38.112   vs shipped 0.83 +0.030   better in 3/5 seasons
+   cut only 7+ pts                    MSE   38.095   vs shipped 0.83 +0.013   better in 3/5 seasons
+WR points, START (259 rows)
+   shipped 0.83                       MSE   46.758   vs shipped 0.83 +0.000   better in 0/5 seasons
+   no cut                             MSE   50.386   vs shipped 0.83 +3.628   better in 1/5 seasons
+   flat, refit                        MSE   46.811   vs shipped 0.83 +0.053   better in 3/5 seasons
+   two factors, split at 7 pts        MSE   47.245   vs shipped 0.83 +0.487   better in 2/5 seasons
+   cut only 7+ pts                    MSE   46.805   vs shipped 0.83 +0.047   better in 3/5 seasons
+WR targets (414 rows)
+   shipped                            MSE    7.446   vs shipped +0.000   better in 0/5 seasons
+   no cut                             MSE    8.067   vs shipped +0.621   better in 0/5 seasons
+   flat, refit                        MSE    7.382   vs shipped -0.064   better in 5/5 seasons
+WR receptions (414 rows)
+   shipped                            MSE    4.216   vs shipped +0.000   better in 0/5 seasons
+   no cut                             MSE    4.642   vs shipped +0.426   better in 0/5 seasons
+   flat, refit                        MSE    4.225   vs shipped +0.009   better in 3/5 seasons
+WR receiving_yards (414 rows)
+   shipped                            MSE  930.787   vs shipped +0.000   better in 0/5 seasons
+   no cut                             MSE 1010.281   vs shipped +79.494   better in 0/5 seasons
+   flat, refit                        MSE  939.001   vs shipped +8.214   better in 2/5 seasons
+WR receiving_tds (414 rows)
+   shipped                            MSE    0.207   vs shipped +0.000   better in 0/5 seasons
+   no cut                             MSE    0.213   vs shipped +0.006   better in 2/5 seasons
+   flat, refit                        MSE    0.207   vs shipped +0.000   better in 3/5 seasons
+RB points, every Questionable RB who played (205 rows)
+   no cut                             MSE   39.718   vs no cut +0.000   better in 0/5 seasons
+   points x factor                    MSE   38.532   vs no cut -1.186   better in 5/5 seasons
+   rushing line only x factor         MSE   38.500   vs no cut -1.218   better in 4/5 seasons
+RB rushing_attempts (205 rows)
+   no cut                             MSE   23.668   vs no cut +0.000   better in 0/5 seasons
+   flat, refit                        MSE   22.485   vs no cut -1.183   better in 5/5 seasons
+RB rushing_yards (205 rows)
+   no cut                             MSE  919.048   vs no cut +0.000   better in 0/5 seasons
+   flat, refit                        MSE  894.692   vs no cut -24.356   better in 4/5 seasons
+RB receptions (205 rows)
+   no cut                             MSE    2.646   vs no cut +0.000   better in 0/5 seasons
+   flat, refit                        MSE    2.672   vs no cut +0.025   better in 1/5 seasons

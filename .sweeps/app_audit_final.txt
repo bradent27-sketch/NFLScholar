@@ -1,0 +1,21 @@
+=== GAME SLATE | season default | 6.0s
+=== PLAYER SEARCH | season default | 2.5s
+=== PLAYER SEARCH | season 2026 | 0.4s
+=== NFL DEPTH CHARTS | season default | 0.8s
+=== NFL DEPTH CHARTS | season 2026 | 0.5s
+=== DEFENSIVE YIELD SCHEMES | season default | 1.3s
+=== DEFENSIVE YIELD SCHEMES | season 2026 | 0.9s
+=== LIVE ODDS | season default | 1.2s
+  WARNING: **PrizePicks and DraftKings may refuse a plain request.** Playwright isn't installed, so the browser fallback is off. `pip install playwright` then `playwright install chromium` turns it on. Until then, saving the JSON from your own browser does the same job by hand.
+=== PLAYER COMPARE | season default | 0.5s
+=== PLAYER COMPARE | season 2026 | 0.5s
+=== MATCHUP ANALYZER | season default | 0.6s
+=== MATCHUP ANALYZER | season 2026 | 0.6s
+=== WEEKLY FANTASY / Weekly Rankings | season default | 1.5s
+=== WEEKLY FANTASY / Weekly Rankings | season 2026 | 1.4s
+=== WEEKLY FANTASY / Track Record | season default | 1.3s
+=== WEEKLY FANTASY / Risers / Waiver Wire | season default | 1.0s
+=== WEEKLY FANTASY / Risers / Waiver Wire | season 2026 | 1.9s
+=== WEEKLY FANTASY / Rookie Watch | season default | 1.3s
+=== WEEKLY FANTASY / Rookie Watch | season 2026 | 0.9s
+=== DRAFT HQ | season default | 19.5s

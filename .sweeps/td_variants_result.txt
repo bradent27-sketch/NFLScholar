@@ -1,0 +1,115 @@
+2026-10-20 20:53:22.195 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.207 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.207 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.207 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.210 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.211 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.211 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.211 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.213 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.213 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.213 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.214 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.214 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.214 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.215 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.215 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.215 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.215 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.216 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.216 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.216 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.217 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.217 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.217 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.228 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.228 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.229 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.229 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.230 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.230 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.231 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.231 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.233 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.261 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.270 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.270 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.270 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.271 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.271 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.272 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.272 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.273 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.280 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-10-20 20:53:22.283 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+TD rows joined 46,715; replay of the shipped settings vs recorded: max gap 1.11e-16
+
+=== one knob at a time per group (others shipped) ===
+           group  own K x  xTD K x  prior TD w  pos START dRMSE                ci yrs better  START-ALL
+  RB rushing_tds      0.5      1.0         0.7           0.0002 [-0.0053,+0.0060]        3/5     0.0001
+  RB rushing_tds      1.0      0.5         0.7           0.0060 [+0.0002,+0.0118]        2/5     0.0018
+  RB rushing_tds      1.0      1.0         0.4          -0.0043 [-0.0073,-0.0015]        3/5    -0.0013
+  RB rushing_tds      1.0      1.0         1.0           0.0030 [+0.0010,+0.0051]        2/5     0.0009
+  RB rushing_tds      1.0      2.0         0.7          -0.0054 [-0.0116,+0.0007]        3/5    -0.0016
+  RB rushing_tds      1.0      4.0         0.7          -0.0095 [-0.0210,+0.0019]        3/5    -0.0028
+  RB rushing_tds      2.0      1.0         0.7           0.0016 [-0.0040,+0.0073]        2/5     0.0005
+  RB rushing_tds      4.0      1.0         0.7           0.0047 [-0.0054,+0.0149]        2/5     0.0013
+RB receiving_tds      0.5      1.0         0.7          -0.0006 [-0.0018,+0.0005]        3/5    -0.0002
+RB receiving_tds      1.0      0.5         0.7           0.0023 [+0.0000,+0.0045]        1/5     0.0007
+RB receiving_tds      1.0      1.0         0.4          -0.0014 [-0.0024,-0.0005]        5/5    -0.0004
+RB receiving_tds      1.0      1.0         1.0           0.0011 [+0.0004,+0.0019]        0/5     0.0003
+RB receiving_tds      1.0      2.0         0.7          -0.0018 [-0.0035,+0.0001]        4/5    -0.0005
+RB receiving_tds      1.0      4.0         0.7          -0.0029 [-0.0059,+0.0002]        4/5    -0.0008
+RB receiving_tds      2.0      1.0         0.7           0.0007 [-0.0004,+0.0019]        2/5     0.0002
+RB receiving_tds      4.0      1.0         0.7           0.0015 [-0.0008,+0.0037]        2/5     0.0004
+WR receiving_tds      0.5      1.0         0.7           0.0015 [-0.0013,+0.0039]        1/5     0.0006
+WR receiving_tds      1.0      0.5         0.7           0.0022 [-0.0008,+0.0056]        1/5     0.0009
+WR receiving_tds      1.0      1.0         0.4          -0.0013 [-0.0031,+0.0003]        4/5    -0.0005
+WR receiving_tds      1.0      1.0         1.0           0.0013 [+0.0001,+0.0026]        1/5     0.0005
+WR receiving_tds      1.0      2.0         0.7          -0.0009 [-0.0042,+0.0023]        2/5    -0.0003
+WR receiving_tds      1.0      4.0         0.7          -0.0006 [-0.0067,+0.0052]        2/5    -0.0002
+WR receiving_tds      2.0      1.0         0.7          -0.0004 [-0.0021,+0.0016]        3/5    -0.0002
+WR receiving_tds      4.0      1.0         0.7          -0.0003 [-0.0031,+0.0029]        3/5    -0.0001
+TE receiving_tds      0.5      1.0         0.7           0.0023 [-0.0020,+0.0071]        2/5     0.0003
+TE receiving_tds      1.0      0.5         0.7          -0.0008 [-0.0059,+0.0042]        4/5    -0.0001
+TE receiving_tds      1.0      1.0         0.4           0.0009 [-0.0011,+0.0031]        1/5     0.0001
+TE receiving_tds      1.0      1.0         1.0          -0.0004 [-0.0021,+0.0011]        4/5    -0.0001
+TE receiving_tds      1.0      2.0         0.7           0.0023 [-0.0025,+0.0069]        1/5     0.0003
+TE receiving_tds      1.0      4.0         0.7           0.0050 [-0.0034,+0.0133]        1/5     0.0007
+TE receiving_tds      2.0      1.0         0.7          -0.0009 [-0.0050,+0.0028]        2/5    -0.0001
+TE receiving_tds      4.0      1.0         0.7          -0.0011 [-0.0080,+0.0054]        2/5    -0.0001
+  QB rushing_tds      0.5      1.0         0.7          -0.0002 [-0.0035,+0.0034]        2/5    -0.0000
+  QB rushing_tds      1.0      0.5         0.7           0.0004 [-0.0037,+0.0052]        2/5     0.0001
+  QB rushing_tds      1.0      1.0         0.4           0.0005 [-0.0010,+0.0019]        1/5     0.0001
+  QB rushing_tds      1.0      1.0         1.0          -0.0003 [-0.0014,+0.0008]        4/5    -0.0001
+  QB rushing_tds      1.0      2.0         0.7           0.0006 [-0.0040,+0.0047]        3/5     0.0001
+  QB rushing_tds      1.0      4.0         0.7           0.0015 [-0.0073,+0.0096]        3/5     0.0003
+  QB rushing_tds      2.0      1.0         0.7           0.0006 [-0.0033,+0.0040]        3/5     0.0001
+  QB rushing_tds      4.0      1.0         0.7           0.0014 [-0.0063,+0.0080]        3/5     0.0002
+
+=== best 3 settings per group ===
+           group  own K x  xTD K x  prior TD w  pos START dRMSE                ci yrs better  START-ALL
+  QB rushing_tds      0.5      1.0         1.0          -0.0005 [-0.0047,+0.0041]        2/5    -0.0001
+  QB rushing_tds      1.0      1.0         1.0          -0.0003 [-0.0014,+0.0008]        4/5    -0.0001
+  QB rushing_tds      0.5      2.0         1.0          -0.0002 [-0.0027,+0.0022]        3/5    -0.0000
+RB receiving_tds      0.5      4.0         0.4          -0.0037 [-0.0070,-0.0003]        3/5    -0.0011
+RB receiving_tds      1.0      4.0         0.4          -0.0035 [-0.0068,-0.0000]        4/5    -0.0010
+RB receiving_tds      2.0      4.0         0.4          -0.0033 [-0.0067,+0.0003]        3/5    -0.0010
+  RB rushing_tds      0.5      4.0         0.4          -0.0127 [-0.0262,+0.0005]        3/5    -0.0037
+  RB rushing_tds      1.0      4.0         0.4          -0.0121 [-0.0256,+0.0011]        3/5    -0.0035
+  RB rushing_tds      2.0      4.0         0.4          -0.0112 [-0.0244,+0.0022]        3/5    -0.0033
+TE receiving_tds      4.0      0.5         1.0          -0.0034 [-0.0142,+0.0067]        3/5    -0.0005
+TE receiving_tds      2.0      0.5         1.0          -0.0032 [-0.0110,+0.0040]        4/5    -0.0004
+TE receiving_tds      4.0      0.5         0.7          -0.0029 [-0.0120,+0.0062]        3/5    -0.0004
+WR receiving_tds      4.0      2.0         0.4          -0.0019 [-0.0066,+0.0026]        3/5    -0.0008
+WR receiving_tds      4.0      1.0         0.4          -0.0018 [-0.0046,+0.0010]        4/5    -0.0007
+WR receiving_tds      2.0      2.0         0.4          -0.0018 [-0.0064,+0.0027]        3/5    -0.0007
+
+=== leave one season out: each group chosen on four seasons (per-row error), applied together to the fifth ===
+ held-out  START-ALL                                                                                                                  chosen
+     2021    -0.0130 RB.rush=(0.5, 4.0, 0.4) RB.rece=(0.5, 4.0, 0.4) WR.rece=(2.0, 0.5, 0.4) TE.rece=(2.0, 0.5, 1.0) QB.rush=(0.5, 0.5, 1.0)
+     2022     0.0053 RB.rush=(0.5, 4.0, 0.4) RB.rece=(0.5, 4.0, 0.4) WR.rece=(4.0, 2.0, 0.4) TE.rece=(2.0, 0.5, 1.0) QB.rush=(1.0, 0.5, 1.0)
+     2023     0.0090 RB.rush=(2.0, 4.0, 0.4) RB.rece=(1.0, 4.0, 0.4) WR.rece=(4.0, 2.0, 0.4) TE.rece=(4.0, 0.5, 1.0) QB.rush=(0.5, 0.5, 1.0)
+     2024    -0.0090 RB.rush=(1.0, 4.0, 0.4) RB.rece=(0.5, 4.0, 0.4) WR.rece=(4.0, 2.0, 0.4) TE.rece=(4.0, 0.5, 1.0) QB.rush=(0.5, 2.0, 1.0)
+     2025     0.0023 RB.rush=(0.5, 4.0, 0.4) RB.rece=(0.5, 4.0, 0.4) WR.rece=(2.0, 2.0, 0.4) TE.rece=(4.0, 0.5, 1.0) QB.rush=(4.0, 4.0, 1.0)
+mean -0.0011, better in 2 of 5

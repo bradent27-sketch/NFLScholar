@@ -1,0 +1,95 @@
+2026 live record: weeks [np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8)] (pre-kickoff boards), scoring Full PPR, 1642 player-weeks
+
+1. FANTASY POINTS, paired pools (lower RMSE / higher pairwise is better)
+   vs Market      start-worthy n=  728  RMSE model 7.326 vs 7.065  bias -0.20 vs -0.21  pairwise 0.667 vs 0.688  weeks model better 0 of 6
+   vs Market      all players  n=  925  RMSE model 6.976 vs 6.754  bias -0.43 vs -0.49  pairwise 0.686 vs 0.706  weeks model better 0 of 6
+   vs FantasyPros start-worthy n=  769  RMSE model 7.299 vs 7.029  bias -0.25 vs +0.07  pairwise 0.684 vs 0.705  weeks model better 1 of 6
+   vs FantasyPros all players  n= 1514  RMSE model 5.938 vs 5.745  bias -0.35 vs -0.26  pairwise 0.769 vs 0.788  weeks model better 0 of 6
+
+   when the model and the market disagree by 2+ / 4+ points: how often the model ended closer
+   Gap         Side   n  Model closer  Model avg  Market avg  Actual avg
+2+ pts Model higher 125         0.336     12.583       9.623       9.932
+2+ pts  Model lower  99         0.485      8.659      12.599      12.222
+4+ pts Model higher  14         0.214     17.813      12.993      11.879
+4+ pts  Model lower  24         0.458      5.997      13.404      12.780
+
+2. STAT LINES vs the market's number (paired, played games)
+                 stat   n  model_rmse  bench_rmse  model_bias  bench_bias
+        passing_yards 141      76.066      65.060     -10.360      -5.233
+          passing_tds 141       0.990       0.978       0.026       0.056
+passing_interceptions 139       0.754       0.737      -0.019       0.021
+        rushing_yards 403      25.712      25.038       0.289      -1.701
+          rushing_tds 503       0.500       0.498      -0.022       0.040
+              targets  29       3.538       3.202      -0.131      -0.328
+           receptions 818       2.211       2.097      -0.250      -0.100
+      receiving_yards 901      28.459      27.414      -2.947      -4.399
+        receiving_tds 921       0.460       0.460      -0.028      -0.003
+
+3. LEANS: the model's side of the market line; hit = the result landed on that side (pushes and exact ties out)
+            stat  model  min gap   n  overs   hit  CI low  CI high  over hit  under hit
+ receiving_yards   mean    0.000 901    526 0.511   0.478    0.543     0.485      0.547
+ receiving_yards   mean    5.000 449    284 0.528   0.482    0.574     0.504      0.570
+ receiving_yards   mean   10.000 193    123 0.570   0.499    0.638     0.577      0.557
+ receiving_yards median    0.000 901    405 0.538   0.506    0.571     0.511      0.560
+ receiving_yards median    5.000 424    186 0.531   0.483    0.578     0.522      0.538
+ receiving_yards median   10.000 180     69 0.567   0.494    0.637     0.609      0.541
+   rushing_yards   mean    0.000 403    249 0.486   0.438    0.535     0.430      0.578
+   rushing_yards   mean    5.000 194    127 0.469   0.400    0.539     0.417      0.567
+   rushing_yards   mean   10.000  73     47 0.479   0.369    0.592     0.447      0.538
+   rushing_yards median    0.000 403    149 0.536   0.487    0.584     0.450      0.587
+   rushing_yards median    5.000 181     57 0.547   0.474    0.618     0.509      0.565
+   rushing_yards median   10.000  83     31 0.506   0.401    0.611     0.419      0.558
+   passing_yards   mean    0.000 141     63 0.468   0.388    0.550     0.540      0.410
+   passing_yards   mean   10.000  89     40 0.438   0.340    0.542     0.575      0.327
+   passing_yards   mean   20.000  43     22 0.419   0.284    0.567     0.545      0.286
+   passing_yards median    0.000 141     69 0.440   0.360    0.522     0.507      0.375
+   passing_yards median   10.000  56     30 0.357   0.245    0.488     0.367      0.346
+   passing_yards median   20.000  19      7 0.421   0.231    0.637     0.429      0.417
+      receptions   mean    0.000 818    327 0.490   0.456    0.524     0.440      0.523
+      receptions   mean    0.500 314    109 0.506   0.451    0.561     0.440      0.541
+      receptions   mean    1.000  92     27 0.478   0.379    0.579     0.407      0.508
+      receptions median    0.000 818    280 0.506   0.472    0.540     0.454      0.533
+      receptions median    0.500 322     89 0.519   0.464    0.573     0.472      0.536
+      receptions median    1.000  90     21 0.511   0.410    0.612     0.333      0.565
+         targets   mean    0.000  29     14 0.448   0.284    0.625     0.429      0.467
+         targets   mean    0.500  16     10 0.438   0.231    0.668     0.500      0.333
+         targets median    0.000  29     16 0.448   0.284    0.625     0.438      0.462
+         targets median    0.500  15      8 0.533   0.301    0.752     0.500      0.571
+rushing_attempts   mean    0.000 272    143 0.482   0.423    0.541     0.441      0.527
+rushing_attempts   mean    1.000 133     68 0.519   0.435    0.602     0.456      0.585
+rushing_attempts   mean    2.000  63     30 0.587   0.464    0.700     0.567      0.606
+rushing_attempts median    0.000 272    101 0.496   0.437    0.555     0.436      0.532
+rushing_attempts median    1.000 136     44 0.551   0.468    0.633     0.523      0.565
+rushing_attempts median    2.000  67     22 0.627   0.507    0.733     0.591      0.644
+passing_attempts   mean    0.000 141     54 0.461   0.381    0.543     0.463      0.460
+passing_attempts   mean    1.000 101     38 0.446   0.352    0.543     0.474      0.429
+passing_attempts   mean    2.000  58     18 0.431   0.312    0.559     0.444      0.425
+passing_attempts median    0.000 141     30 0.447   0.367    0.529     0.400      0.459
+passing_attempts median    1.000  94     16 0.436   0.340    0.537     0.312      0.462
+passing_attempts median    2.000  45      3 0.311   0.195    0.457     0.000      0.333
+     passing_tds   mean    0.000 141     61 0.518   0.436    0.599     0.410      0.600
+     passing_tds   mean    0.100  94     44 0.564   0.463    0.660     0.455      0.660
+     passing_tds   mean    0.200  62     30 0.548   0.425    0.666     0.533      0.562
+     passing_tds median    0.000 141     37 0.589   0.506    0.666     0.486      0.625
+     passing_tds median    0.100 119     26 0.588   0.498    0.673     0.500      0.613
+     passing_tds median    0.200  86     14 0.593   0.487    0.691     0.571      0.597
+   (a lean has to hit about 52.4% to beat a standard -110 price)
+
+4. MOVEMENT: earliest board of the week ("open") to the last pre-kickoff board ("close"), lines that moved
+            stat  model  lines seen twice  moved   n  moved toward model  CI low  CI high  corr(lean, move)  mean |move|
+ receiving_yards   mean               764    686 686               0.628   0.591    0.664             0.365        4.224
+ receiving_yards median               764    686 686               0.644   0.608    0.679             0.362        4.224
+   rushing_yards   mean               365    327 321               0.629   0.575    0.680             0.382        4.603
+   rushing_yards median               365    327 321               0.679   0.626    0.728             0.364        4.603
+   passing_yards   mean               121    115 115               0.617   0.526    0.701             0.113        7.269
+   passing_yards median               121    115 115               0.574   0.483    0.660             0.080        7.269
+      receptions   mean               686    614 614               0.570   0.531    0.609             0.274        0.213
+      receptions median               686    614 614               0.577   0.537    0.615             0.275        0.213
+         targets   mean                22      0   0                 NaN     NaN      NaN               NaN          NaN
+         targets median                22      0   0                 NaN     NaN      NaN               NaN          NaN
+rushing_attempts   mean               253    186 186               0.548   0.477    0.618             0.190        0.805
+rushing_attempts median               253    186 186               0.522   0.450    0.592             0.188        0.805
+passing_attempts   mean               120    115 115               0.687   0.597    0.765             0.028        0.903
+passing_attempts median               120    115 115               0.670   0.579    0.749             0.013        0.903
+     passing_tds   mean               118    115 115               0.574   0.483    0.660             0.332        0.089
+     passing_tds median               118    115 115               0.565   0.474    0.652             0.354        0.089

@@ -1,0 +1,61 @@
+C:/Users/Admin/AppData/Local/Temp/claude/5bc68b0280ae56c3/a60a57d7-c183-4e2f-a534-1f6eca92f034/scratchpad/pst_2022.parquet [variant:pst]: 2,021 player-weeks the variant moved by more than 0.05 pts (309 players)
+
+every: n = 2,021
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+2021.000 8.581 8.672   8.285      6.499     6.489 -0.010 -0.029 0.007
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                        
+RB  lowered   221.000  9.804  9.594   8.685      6.205     6.161 -0.044 -0.081 -0.009
+    raised    323.000 10.507 10.776  10.686      7.160     7.147 -0.013 -0.049  0.029
+TE  lowered   217.000  6.318  6.102   5.572      5.764     5.714 -0.050 -0.092 -0.017
+    raised    311.000  6.409  6.696   6.223      5.299     5.327  0.027 -0.007  0.066
+WR  lowered   358.000  8.232  7.921   7.803      6.689     6.690  0.001 -0.047  0.048
+    raised    591.000  9.257  9.616   9.198      6.926     6.918 -0.008 -0.046  0.030
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered   221.000         8.855        8.855           8.294      0.561     0.561
+raised    323.000         9.851        9.851          10.133     -0.282    -0.282
+
+played: n = 1,976
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+1976.000 8.637 8.732   8.474      6.493     6.485 -0.009 -0.028 0.008
+                    n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                        
+RB  lowered   210.000 10.012  9.803   9.140      6.205     6.169 -0.036 -0.072  0.000
+    raised    316.000 10.575 10.844  10.922      7.131     7.112 -0.020 -0.057  0.020
+TE  lowered   210.000  6.357  6.147   5.758      5.759     5.723 -0.037 -0.074 -0.007
+    raised    306.000  6.431  6.720   6.325      5.300     5.325  0.025 -0.009  0.063
+WR  lowered   347.000  8.287  7.978   8.050      6.677     6.688  0.011 -0.039  0.059
+    raised    587.000  9.275  9.633   9.261      6.923     6.912 -0.011 -0.047  0.025
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered   210.000         9.081        9.081           8.729      0.352     0.352
+raised    316.000         9.932        9.932          10.358     -0.425    -0.425
+
+largest moves:
+ year  week              player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2022    12        Keenan Allen  WR  LAC 14.40 17.30   15.90    True       NaN      NaN        0.00
+ 2022    13        Keenan Allen  WR  LAC 14.50 17.10   20.80    True       NaN      NaN        0.00
+ 2022     8   Wan'Dale Robinson  WR  NYG  7.80  9.90    3.50    True       NaN      NaN        0.00
+ 2022    15         Tee Higgins  WR  CIN 12.30 10.30   16.30    True       NaN      NaN        0.00
+ 2022    17      Rashid Shaheed  WR   NO  7.60  9.40   13.90    True       NaN      NaN        0.00
+ 2022     8       Foster Moreau  TE   LV  5.40  7.20    9.10    True       NaN      NaN        0.00
+ 2022    16      Rashid Shaheed  WR   NO  9.80 11.60    8.10    True       NaN      NaN        0.00
+ 2022    11    Christian Watson  WR   GB  6.60  8.30   21.10    True       NaN      NaN        1.00
+ 2022    15    Christian Watson  WR   GB  9.50 11.20    8.60    True       NaN      NaN        0.00
+ 2022     8   Amon-Ra St. Brown  WR  DET 11.70 10.00   13.90    True       NaN      NaN        0.00
+ 2022    13    Christian Watson  WR   GB  9.00 10.70   24.40    True       NaN      NaN        1.00
+ 2022    11 Christian McCaffrey  RB   SF 17.80 19.50   17.60    True     12.39    12.39        7.00
+ 2022    14        Keenan Allen  WR  LAC 14.40 16.00   21.20    True       NaN      NaN        0.00
+ 2022    15         Tutu Atwell  WR   LA  4.50  6.00    1.60    True       NaN      NaN        1.00
+ 2022    12 Christian McCaffrey  RB   SF 17.60 19.10    8.90    True     12.59    12.59       11.00
+ 2022    13       Josh Reynolds  WR  DET  8.60  7.10    4.90    True       NaN      NaN        0.00
+ 2022    12    Christian Watson  WR   GB  7.20  8.70   21.00    True       NaN      NaN        0.00
+ 2022     8       Kalif Raymond  WR  DET  7.20  8.70   10.60    True       NaN      NaN        0.00
+ 2022     8         Tee Higgins  WR  CIN 15.90 17.40   13.90    True       NaN      NaN        0.00
+ 2022    16    Christian Watson  WR   GB 10.00 11.40   10.90    True       NaN      NaN        0.00
+ 2022    13        Jelani Woods  TE  IND  6.00  7.40    4.80    True       NaN      NaN        0.00
+ 2022    17         Tutu Atwell  WR   LA  5.00  6.40    3.00    True       NaN      NaN        0.00
+ 2022    12      Darius Slayton  WR  NYG  9.70 11.10    9.30    True       NaN      NaN        0.00
+ 2022    13       Jakobi Meyers  WR   NE  9.90  8.50    5.20    True       NaN      NaN        0.00
+ 2022    15      Rashid Shaheed  WR   NO  4.90  6.30   18.50    True       NaN      NaN        0.00

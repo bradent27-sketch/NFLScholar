@@ -1,0 +1,68 @@
+A1 screen: Questionable played rows, factors fit on the other seasons and scored on the held-out one (points). Cell factors are shrunk toward the position factor (40 rows). Change < 0 = the rule is better.
+
+RULE position: pooled MSE change -0.082 (current 43.08); better in 3/5 seasons
+ season  rows  mse current  mse rule  change
+   2022   222       45.098    44.636  -0.461
+   2023   207       37.368    37.460   0.092
+   2024   166       49.391    48.697  -0.694
+   2025   155       39.487    40.418   0.930
+   2026    87       45.868    45.708  -0.161
+factors (all seasons): QB all 0.847, RB all 0.926, TE all 0.880, WR all 1.022
+
+   QB: rows 44, pooled change -4.501, better in 4/5 seasons
+   RB: rows 208, pooled change -0.599, better in 4/5 seasons
+   WR: rows 436, pooled change +0.022, better in 2/5 seasons
+   TE: rows 149, pooled change +1.641, better in 1/5 seasons
+
+RULE ongoing: pooled MSE change +0.094 (current 43.08); better in 3/5 seasons
+ season  rows  mse current  mse rule  change
+   2022   222       45.098    45.008  -0.090
+   2023   207       37.368    38.159   0.791
+   2024   166       49.391    48.360  -1.031
+   2025   155       39.487    40.253   0.766
+   2026    87       45.868    45.718  -0.150
+factors (all seasons): QB all 0.847, QB new 0.878, QB ongoing 0.816, RB all 0.926, RB new 0.938, RB ongoing 0.915, TE all 0.880, TE new 0.806, TE ongoing 0.954, WR all 1.022, WR new 1.037, WR ongoing 1.011
+
+   QB: rows 44, pooled change -5.104, better in 4/5 seasons
+   RB: rows 208, pooled change -0.063, better in 3/5 seasons
+   WR: rows 436, pooled change +0.348, better in 0/5 seasons
+   TE: rows 149, pooled change +1.103, better in 2/5 seasons
+
+RULE ongoing+pr: pooled MSE change +0.108 (current 43.08); better in 3/5 seasons
+ season  rows  mse current  mse rule  change
+   2022   222       45.098    44.882  -0.216
+   2023   207       37.368    38.357   0.989
+   2024   166       49.391    48.277  -1.114
+   2025   155       39.487    40.479   0.991
+   2026    87       45.868    45.468  -0.400
+factors (all seasons): QB all 0.847, QB new / full 0.867, QB new / not full 0.867, QB ongoing / full 0.805, QB ongoing / not full 0.852, RB all 0.926, RB new / full 0.934, RB new / not full 0.936, RB ongoing / full 0.964, RB ongoing / not full 0.904, TE all 0.880, TE new / full 0.784, TE new / not full 0.826, TE ongoing / full 0.836, TE ongoing / not full 0.981, WR all 1.022, WR new / full 1.122, WR new / not full 1.006, WR ongoing / full 0.949, WR ongoing / not full 1.032
+
+   QB: rows 44, pooled change -5.161, better in 4/5 seasons
+   RB: rows 208, pooled change +0.050, better in 2/5 seasons
+   WR: rows 436, pooled change +0.336, better in 1/5 seasons
+   TE: rows 149, pooled change +1.079, better in 2/5 seasons
+
+STATS under rule 'position' (stat factors fit the same way)
+   RB rushing_attempts: pooled change -0.431 on MSE 22.65 (-1.9%), better in 3/5; factors all 0.927
+   RB rushing_yards: pooled change -7.100 on MSE 890.96 (-0.8%), better in 3/5; factors all 0.915
+   RB receptions: pooled change +0.022 on MSE 2.64 (+0.8%), better in 1/5; factors all 1.009
+   WR targets: pooled change +0.024 on MSE 7.74 (+0.3%), better in 3/5; factors all 0.966
+   WR receptions: pooled change +0.026 on MSE 4.35 (+0.6%), better in 3/5; factors all 0.969
+   WR receiving_yards: pooled change +5.718 on MSE 957.29 (+0.6%), better in 0/5; factors all 0.984
+   TE targets: pooled change +0.363 on MSE 5.09 (+7.1%), better in 0/5; factors all 0.915
+   TE receptions: pooled change +0.191 on MSE 3.64 (+5.2%), better in 2/5; factors all 0.891
+   TE receiving_yards: pooled change +45.481 on MSE 689.85 (+6.6%), better in 1/5; factors all 0.911
+   QB passing_yards: pooled change +498.834 on MSE 17629.89 (+2.8%), better in 1/5; factors all 0.992
+
+STATS under rule 'ongoing' (stat factors fit the same way)
+   RB rushing_attempts: pooled change -0.338 on MSE 22.65 (-1.5%), better in 3/5; factors all 0.927, new 0.957, ongoing 0.898
+   RB rushing_yards: pooled change -14.979 on MSE 890.96 (-1.7%), better in 3/5; factors all 0.915, new 0.985, ongoing 0.848
+   RB receptions: pooled change +0.053 on MSE 2.64 (+2.0%), better in 1/5; factors all 1.009, new 0.974, ongoing 1.037
+   WR targets: pooled change -0.011 on MSE 7.74 (-0.1%), better in 3/5; factors all 0.966, new 1.029, ongoing 0.920
+   WR receptions: pooled change +0.031 on MSE 4.35 (+0.7%), better in 2/5; factors all 0.969, new 1.023, ongoing 0.928
+   WR receiving_yards: pooled change +17.662 on MSE 957.29 (+1.8%), better in 1/5; factors all 0.984, new 1.010, ongoing 0.965
+   TE targets: pooled change +0.226 on MSE 5.09 (+4.4%), better in 4/5; factors all 0.915, new 0.846, ongoing 0.983
+   TE receptions: pooled change +0.071 on MSE 3.64 (+2.0%), better in 3/5; factors all 0.891, new 0.804, ongoing 0.976
+   TE receiving_yards: pooled change +36.104 on MSE 689.85 (+5.2%), better in 2/5; factors all 0.911, new 0.825, ongoing 0.999
+   QB passing_yards: pooled change +384.654 on MSE 17629.89 (+2.2%), better in 2/5; factors all 0.992, new 1.021, ongoing 0.963
+

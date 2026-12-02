@@ -1,0 +1,43 @@
+.sweeps/harness_boards/te_route_rise_2026_wk3-10.parquet [variant:wrr]: 88 player-weeks the variant moved by more than 0.05 pts (54 players)
+
+every: n = 88
+  all:      n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+88.000 5.948 6.931   6.341      5.958     6.066  0.108 -0.110 0.371
+                   n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                    
+WR  raised    88.000 5.948 6.931   6.341      5.958     6.066  0.108 -0.121 0.368
+
+played: n = 83
+  all:      n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+83.000 6.018 7.005   6.723      5.964     6.019  0.055 -0.180 0.318
+                   n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                    
+WR  raised    83.000 6.018 7.005   6.723      5.964     6.019  0.055 -0.182 0.329
+
+largest moves:
+ year  week                   player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2026     5              Zay Flowers  WR  BAL 11.10 14.00   14.60    True       NaN      NaN        1.00
+ 2026     5            Dohnte Meyers  WR  CIN  7.10  9.80    3.20    True       NaN      NaN        0.00
+ 2026    10             Chimere Dike  WR  TEN  4.20  6.40    4.10    True       NaN      NaN        1.00
+ 2026     8              Tez Johnson  WR   TB  6.50  8.60    0.00    True       NaN      NaN        0.00
+ 2026     7           Germie Bernard  WR  PIT 12.40 14.40    5.70    True       NaN      NaN        0.00
+ 2026     4            Dohnte Meyers  WR  CIN  4.30  6.20   15.20    True       NaN      NaN        0.00
+ 2026     6             Jalen Royals  WR   KC  3.90  5.80    4.40    True       NaN      NaN        0.00
+ 2026     7         Justin Jefferson  WR  MIN 13.30 15.10    8.40    True       NaN      NaN        0.00
+ 2026     7            Ja'Marr Chase  WR  CIN 18.10 19.90   17.20    True       NaN      NaN        0.00
+ 2026     5               Cody White  WR   LV  3.80  5.50    6.40    True       NaN      NaN        0.00
+ 2026     6            Troy Franklin  WR  DEN  5.50  7.20    1.20    True       NaN      NaN        0.00
+ 2026    10          Omar Cooper Jr.  WR  NYJ 10.40 12.10    0.00    True       NaN      NaN        0.00
+ 2026     6 Marquez Valdes-Scantling  WR  LAC  3.70  5.30    0.00   False       NaN      NaN        0.00
+ 2026     9         Antonio Williams  WR  WAS 11.30 12.90    5.50    True       NaN      NaN        0.00
+ 2026     6           Germie Bernard  WR  PIT  8.90 10.40   25.70    True       NaN      NaN        0.00
+ 2026     6          Efton Chism III  WR   NE  4.00  5.40    0.00    True       NaN      NaN        0.00
+ 2026     9            Brandin Cooks  WR   SF  4.20  5.60    4.50    True       NaN      NaN        0.00
+ 2026     9            Ladd McConkey  WR  LAC  7.70  9.10    0.00   False       NaN      NaN        0.00
+ 2026     5         Antonio Williams  WR  WAS  8.30  9.70    6.10    True       NaN      NaN        0.00
+ 2026     7              Zay Flowers  WR  BAL 13.20 14.50   27.70    True       NaN      NaN        0.00
+ 2026     8           Germie Bernard  WR  PIT 11.20 12.50    8.00    True       NaN      NaN        0.00
+ 2026     9            Kyle Williams  WR   NE  4.70  6.00    0.00    True       NaN      NaN        0.00
+ 2026     9          Efton Chism III  WR   NE  5.20  6.50   15.90    True       NaN      NaN        0.00
+ 2026     6              Zay Flowers  WR  BAL 13.60 14.80   12.70    True       NaN      NaN        1.00
+ 2026     8         Justin Jefferson  WR  MIN 13.20 14.40   14.30    True       NaN      NaN        0.00

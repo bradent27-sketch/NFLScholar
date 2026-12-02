@@ -1,0 +1,43 @@
+.sweeps/harness_boards/te_route_rise_2026_wk3-10.parquet [variant:trr]: 47 player-weeks the variant moved by more than 0.05 pts (34 players)
+
+every: n = 47
+  all:      n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+47.000 6.445 7.530   6.287      4.539     4.721  0.181 -0.131 0.487
+                   n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                    
+TE  raised    47.000 6.445 7.530   6.287      4.539     4.721  0.181 -0.122 0.482
+
+played: n = 46
+  all:      n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+46.000 6.393 7.472   6.424      4.401     4.529  0.127 -0.183 0.450
+                   n  base   var  actual  rmse_base  rmse_var  delta     lo    hi
+pos direction                                                                    
+TE  raised    46.000 6.393 7.472   6.424      4.401     4.529  0.127 -0.170 0.451
+
+largest moves:
+ year  week             player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2026     4      George Kittle  TE   SF 14.20 16.80   17.00    True       NaN      NaN        0.00
+ 2026     4  Oronde Gadsden II  TE  LAC  6.90  9.20    8.80    True       NaN      NaN        1.00
+ 2026     5      George Kittle  TE   SF 13.20 15.10    7.40    True       NaN      NaN        0.00
+ 2026     9        Eli Raridon  TE   NE  6.50  8.40    8.20    True       NaN      NaN        0.00
+ 2026     7    Colby Parkinson  TE   LA  9.40 11.20    9.80    True       NaN      NaN        0.00
+ 2026     5        Eli Raridon  TE   NE  4.50  6.20   10.70    True       NaN      NaN        0.00
+ 2026     9  Brevyn Spann-Ford  TE  DAL  3.50  5.20    4.00    True       NaN      NaN        0.00
+ 2026     7     Dallas Goedert  TE  PHI 11.60 13.10    9.80    True       NaN      NaN        0.00
+ 2026     6     Dallas Goedert  TE  PHI 10.10 11.60   12.10    True       NaN      NaN        0.00
+ 2026    10     Elijah Higgins  TE  ARI  4.30  5.80    0.00    True       NaN      NaN        0.00
+ 2026     4       Tucker Kraft  TE   GB 11.60 13.00   16.50    True       NaN      NaN        1.00
+ 2026     4 Darnell Washington  TE  PIT  5.90  7.30   11.70    True       NaN      NaN        0.00
+ 2026    10     T.J. Hockenson  TE  MIN  8.80 10.20    0.00   False       NaN      NaN        0.00
+ 2026     5      Tanner Hudson  TE  CIN  3.80  5.10   10.40    True       NaN      NaN        0.00
+ 2026     6     Elijah Higgins  TE  ARI  4.20  5.50    5.80    True       NaN      NaN        0.00
+ 2026     7       Tyler Higbee  TE   LA 11.10 12.30    3.40    True       NaN      NaN        0.00
+ 2026     9        Davis Allen  TE   LA  6.00  7.20    0.00    True       NaN      NaN        0.00
+ 2026     7      Foster Moreau  TE  HOU  4.30  5.40    0.00    True       NaN      NaN        0.00
+ 2026     5   Daniel Bellinger  TE  TEN  2.90  4.00    1.50    True       NaN      NaN        0.00
+ 2026     8        Davis Allen  TE   LA  5.20  6.30    2.80    True       NaN      NaN        0.00
+ 2026     8       Chig Okonkwo  TE  WAS  7.50  8.60    3.20    True       NaN      NaN        0.00
+ 2026     9   Nate Boerkircher  TE  JAX  4.00  5.00    8.10    True       NaN      NaN        0.00
+ 2026     9      George Kittle  TE   SF 15.30 16.30    9.80    True       NaN      NaN        0.00
+ 2026     6          Noah Gray  TE   KC  5.20  6.20    8.30    True       NaN      NaN        0.00
+ 2026     9     T.J. Hockenson  TE  MIN  9.60 10.50    7.30    True       NaN      NaN        0.00

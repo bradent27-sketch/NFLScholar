@@ -1,0 +1,54 @@
+held out by season, stat MSE gain vs the board (%), pooled 2021-2025 / seasons better / 2026
+pos                  stat  F4B_pooled  F4B_better  F4B_2026  G1_pooled  G1_better  G1_2026  G2_pooled  G2_better  G2_2026  G1_beats_F4B  G2_beats_G1 form
+ QB      passing_attempts        1.31           4      1.50       1.91          3     1.51       1.87          3     1.60             4            3  NaN
+ QB   passing_completions        1.06           3      1.66       1.59          3     2.17       1.49          3     2.18             3            0  NaN
+ QB passing_interceptions        5.20           5      0.02       5.33          5    -1.12       5.26          5    -1.20             3            0  F4B
+ QB           passing_tds        1.53           4      1.56       2.95          4     1.68       2.91          5     1.38             4            4   G1
+ QB         passing_yards        2.08           5      2.86       3.49          5     6.70       3.47          5     6.81             5            3   G1
+ QB      rushing_attempts        7.70           5     12.30       7.72          5    11.96       7.70          5    12.42             3            3  F4B
+ QB         rushing_yards        4.86           5     10.15       4.74          5    10.36       4.73          5    10.53             2            2  F4B
+
+QB bias (projection - actual) by spread bucket, held out, 2021-2025 pooled and 2026
+            stat    bucket   n  board  board_2026   F4B  F4B_2026    G1  G1_2026    G2  G2_2026
+passing_attempts    dog 3+ 689   0.69       -1.07 -0.01     -1.60 -0.19    -1.75 -0.21    -1.77
+passing_attempts        pk 657   0.73       -2.02 -0.05     -2.77 -0.09    -3.05 -0.07    -3.03
+passing_attempts fav 3-7.5 456   0.57       -0.72 -0.19     -1.49  0.02    -1.21  0.07    -1.16
+passing_attempts  fav 7.5+ 197   1.00        0.04  0.07     -0.43  0.40    -0.20  0.31    -0.27
+   passing_yards    dog 3+ 689   1.13       -8.08  1.95     -4.56 -1.30    -5.98 -1.55    -6.21
+   passing_yards        pk 657   6.53       -2.96  2.07     -6.81  1.50    -9.71  1.78    -9.43
+   passing_yards fav 3-7.5 456   2.45        0.02 -6.19     -8.99 -3.39    -5.42 -2.82    -4.85
+   passing_yards  fav 7.5+ 197  11.71       10.96 -1.82     -2.46  3.52     0.26  2.28    -0.53
+rushing_attempts    dog 3+ 689   0.26        0.47  0.01      0.22  0.10     0.30  0.05     0.26
+rushing_attempts        pk 657   0.19        0.27 -0.11      0.29 -0.12     0.26 -0.07     0.30
+rushing_attempts fav 3-7.5 456   0.25        0.49 -0.02      0.22 -0.08     0.18  0.01     0.27
+rushing_attempts  fav 7.5+ 197   0.69        1.94  0.38      1.75  0.25     1.61  0.04     1.49
+   rushing_yards    dog 3+ 689  -0.24        0.29 -0.17     -0.64  0.46    -0.00  0.29    -0.16
+   rushing_yards        pk 657   0.44        2.53 -0.75      2.75 -0.77     2.61 -0.58     2.79
+   rushing_yards fav 3-7.5 456   1.40        0.53 -0.41     -0.95 -0.88    -1.34 -0.48    -0.96
+   rushing_yards  fav 7.5+ 197   5.85       14.24  3.33     11.60  2.31    10.64  1.47    10.08
+
+addendum (QB rushing, H = F4B + max(m - 7, 0) against F4B, held out):
+            stat   bucket  n_fav  bias board  bias F4B  bias H  H closer (of 5)  bias 2026 F4B  bias 2026 H  fav MSE F4B  fav MSE H  gain F4B  gain H  gain 2026 F4B  gain 2026 H    a    b    c
+rushing_attempts  m > 7.5    197        0.69      0.38    0.04                4           1.75         1.50         6.04       5.91      7.70    7.92          12.30        12.92 True True True
+rushing_attempts m >= 7.5    255        0.63      0.30    0.04                4           1.24         1.09         6.25       6.15      7.70    7.92          12.30        12.92 True True True
+   rushing_yards  m > 7.5    197        5.85      3.33    1.56                5          11.60        10.29       261.36     258.37      4.86    5.02          10.15        10.48 True True True
+   rushing_yards m >= 7.5    255        4.98      2.49    1.13                4           4.98         4.23       271.47     268.91      4.86    5.02          10.15        10.48 True True True
+chosen: {('QB', 'passing_interceptions'): 'F4B', ('QB', 'passing_tds'): 'G1', ('QB', 'passing_yards'): 'G1', ('QB', 'rushing_attempts'): 'H', ('QB', 'rushing_yards'): 'H'}
+
+completions > attempts after the chosen forms: 0 of 2137
+
+2026 posted-line check (QB):
+            stat  fav 7.5+   n  board-mkt  new-mkt  actual-mkt  board_hit  new_hit
+   passing_yards     False 124      3.055    0.117       7.402      0.476    0.427
+   passing_yards      True  12     22.017   14.854      29.067      0.583    0.667
+rushing_attempts     False  56      0.012   -0.173      -0.524      0.536    0.589
+rushing_attempts      True   8      0.016   -0.354      -1.155      0.375    0.375
+   rushing_yards     False 120      0.102   -0.238      -0.996      0.550    0.533
+   rushing_yards      True  10      4.170    0.815      -5.349      0.100    0.300
+
+# fit on 2021-2026; F4B order (const, projection, s2d, l3, last season, s2d/l3/last-season missing, blend), then m, t (G1, G2) and max(m - 7, 0) (G2, H)
+QB passing_interceptions F4B 2137 [0.5997, 0.3429, 0.0592, -0.0739, 0.0089, 0.0, 0.0, 0.016, -0.2166]
+QB passing_tds G1 2137 [1.0359, 0.1951, -0.2609, 0.0856, -0.1084, 0.0, 0.0, -0.022, 0.3589, -0.0132, 0.0869]
+QB passing_yards G1 2137 [115.3633, 0.4642, -0.0674, 0.036, 0.0196, -0.0, 0.0, -1.3888, 0.0343, -1.6499, 5.7594]
+QB rushing_attempts H 2137 [0.3514, 0.3462, 0.0525, -0.0103, 0.1169, -0.0, -0.0, 0.3214, 0.3808, -0.0925]
+QB rushing_yards H 2137 [1.5866, 0.4018, -0.1396, 0.072, -0.0001, -0.0, 0.0, 4.2452, 0.542, -0.5134]

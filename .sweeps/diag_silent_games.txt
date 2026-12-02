@@ -1,0 +1,100 @@
+SILENT GAMES: offensive-snap games with no box-score row (regular season)
+
+          snap_games  silent  share
+year pos                           
+2021 QB          689      18  0.026
+     RB         1695     267  0.158
+     TE         1604     440  0.274
+     WR         2700     294  0.109
+2022 QB          652      16  0.025
+     RB         1705     248  0.145
+     TE         1644     455  0.277
+     WR         2608     307  0.118
+2023 QB          697      18  0.026
+     RB         1639     241  0.147
+     TE         1610     448  0.278
+     WR         2731     342  0.125
+2024 QB          682      18  0.026
+     RB         1613     190  0.118
+     TE         1674     466  0.278
+     WR         2655     326  0.123
+2025 QB          687      10  0.015
+     RB         1594     181  0.114
+     TE         1647     393  0.239
+     WR         2637     272  0.103
+
+by snap share that game (2021-2025 pooled)
+                  snap_games  silent  share
+pos share_bin                              
+QB  [0.0, 0.05)          173      46  0.266
+    [0.05, 0.15)         238      33  0.139
+    [0.15, 0.3)          150       1  0.007
+    [0.3, 0.5)           123       0  0.000
+    [0.5, 0.7)           108       0  0.000
+    [0.7, 1.01)         2615       0  0.000
+RB  [0.0, 0.05)          627     230  0.367
+    [0.05, 0.15)        1328     320  0.241
+    [0.15, 0.3)         1829     300  0.164
+    [0.3, 0.5)          1966     206  0.105
+    [0.5, 0.7)          1537      68  0.044
+    [0.7, 1.01)          959       3  0.003
+TE  [0.0, 0.05)          436     349  0.800
+    [0.05, 0.15)         945     606  0.641
+    [0.15, 0.3)         1496     616  0.412
+    [0.3, 0.5)          1977     465  0.235
+    [0.5, 0.7)          1597     143  0.090
+    [0.7, 1.01)         1728      23  0.013
+WR  [0.0, 0.05)          784     323  0.412
+    [0.05, 0.15)        1632     571  0.350
+    [0.15, 0.3)         1807     363  0.201
+    [0.3, 0.5)          1888     185  0.098
+    [0.5, 0.7)          2222      72  0.032
+    [0.7, 1.01)         4998      27  0.005
+
+per-game rate over box-score games vs over every snap game (player-seasons with 2+ box games)
+ year pos    stat              tier  players  with silent games  rate over box games  rate over snap games  inflation
+ 2021  RB carries       all players      126                 36                7.331                 7.205      0.017
+ 2021  RB carries rate under 3/game       28                 14                1.062                 0.996      0.066
+ 2021  RB carries      rate 3+/game       98                 22                9.122                 8.979      0.016
+ 2021  WR targets       all players      202                 87                4.036                 3.842      0.050
+ 2021  WR targets rate under 3/game       85                 58                1.527                 1.262      0.210
+ 2021  WR targets      rate 3+/game      117                 29                5.859                 5.717      0.025
+ 2021  TE targets       all players      104                 69                2.768                 2.478      0.117
+ 2021  TE targets rate under 3/game       71                 61                1.564                 1.187      0.318
+ 2021  TE targets      rate 3+/game       33                  8                5.359                 5.254      0.020
+ 2022  RB carries       all players      102                 24                7.222                 7.094      0.018
+ 2022  RB carries rate under 3/game       29                 12                1.523                 1.426      0.068
+ 2022  RB carries      rate 3+/game       73                 12                9.486                 9.345      0.015
+ 2022  WR targets       all players      162                 65                4.100                 3.914      0.047
+ 2022  WR targets rate under 3/game       67                 43                1.480                 1.216      0.217
+ 2022  WR targets      rate 3+/game       95                 22                5.947                 5.817      0.022
+ 2022  TE targets       all players       83                 56                2.858                 2.531      0.129
+ 2022  TE targets rate under 3/game       49                 44                1.430                 0.990      0.444
+ 2022  TE targets      rate 3+/game       34                 12                4.917                 4.751      0.035
+ 2023  RB carries       all players      126                 35                7.322                 7.145      0.025
+ 2023  RB carries rate under 3/game       29                 18                0.982                 0.851      0.153
+ 2023  RB carries      rate 3+/game       97                 17                9.217                 9.027      0.021
+ 2023  WR targets       all players      196                 93                3.965                 3.709      0.069
+ 2023  WR targets rate under 3/game       97                 66                1.658                 1.356      0.222
+ 2023  WR targets      rate 3+/game       99                 27                6.226                 6.015      0.035
+ 2023  TE targets       all players       99                 69                2.757                 2.443      0.129
+ 2023  TE targets rate under 3/game       67                 62                1.555                 1.133      0.372
+ 2023  TE targets      rate 3+/game       32                  7                5.272                 5.184      0.017
+ 2024  RB carries       all players      118                 28                7.262                 7.168      0.013
+ 2024  RB carries rate under 3/game       31                 14                1.531                 1.438      0.065
+ 2024  RB carries      rate 3+/game       87                 14                9.304                 9.210      0.010
+ 2024  WR targets       all players      193                 84                3.867                 3.681      0.051
+ 2024  WR targets rate under 3/game       87                 60                1.355                 1.102      0.229
+ 2024  WR targets      rate 3+/game      106                 24                5.928                 5.797      0.023
+ 2024  TE targets       all players      105                 75                2.746                 2.457      0.118
+ 2024  TE targets rate under 3/game       65                 61                1.374                 1.029      0.335
+ 2024  TE targets      rate 3+/game       40                 14                4.977                 4.777      0.042
+ 2025  RB carries       all players      133                 25                6.422                 6.351      0.011
+ 2025  RB carries rate under 3/game       50                 19                1.290                 1.221      0.057
+ 2025  RB carries      rate 3+/game       83                  6                9.513                 9.442      0.008
+ 2025  WR targets       all players      225                 93                3.355                 3.163      0.061
+ 2025  WR targets rate under 3/game      118                 68                1.378                 1.155      0.193
+ 2025  WR targets      rate 3+/game      107                 25                5.535                 5.377      0.029
+ 2025  TE targets       all players      122                 86                2.576                 2.285      0.128
+ 2025  TE targets rate under 3/game       79                 75                1.340                 0.958      0.399
+ 2025  TE targets      rate 3+/game       43                 11                4.847                 4.721      0.027

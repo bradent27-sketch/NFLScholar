@@ -1,0 +1,63 @@
+.sweeps\harness_boards\wr1_capacity_2022-2025_wk3-17.parquet [variant:xtdp]: 3,229 player-weeks the variant moved by more than 0.05 pts (469 players)
+
+every: n = 3,229
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+3229.000 5.871 6.148   6.270      5.608     5.583 -0.026 -0.042 -0.009
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+QB  raised     187.000 14.636 14.821  14.412      7.938     7.924 -0.014 -0.054  0.024
+RB  lowered     13.000  8.925  8.750   9.538      4.991     5.037  0.046 -0.050  0.099
+    raised     900.000  5.475  5.801   6.114      5.496     5.436 -0.060 -0.104 -0.018
+TE  lowered     29.000  5.386  5.141   5.831      5.483     5.490  0.008 -0.141  0.107
+    raised     561.000  4.462  4.727   4.916      4.932     4.900 -0.032 -0.064  0.001
+WR  lowered     78.000  7.470  7.272   7.342      6.441     6.405 -0.036 -0.098  0.008
+    raised    1461.000  5.430  5.735   5.766      5.520     5.514 -0.006 -0.028  0.018
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered    13.000         8.581        8.542          11.077     -2.496    -2.535
+raised    900.000         6.175        6.195           6.322     -0.147    -0.127
+
+played: n = 2,908
+  all:        n  base   var  actual  rmse_base  rmse_var  delta     lo     hi
+2908.000 6.204 6.494   6.962      5.742     5.703 -0.039 -0.056 -0.022
+                     n   base    var  actual  rmse_base  rmse_var  delta     lo     hi
+pos direction                                                                         
+QB  raised     176.000 14.749 14.937  15.313      7.506     7.477 -0.030 -0.075  0.011
+RB  lowered     13.000  8.925  8.750   9.538      4.991     5.037  0.046 -0.052  0.100
+    raised     802.000  5.909  6.256   6.861      5.736     5.662 -0.075 -0.121 -0.030
+TE  lowered     26.000  5.686  5.427   6.504      5.680     5.695  0.015 -0.152  0.120
+    raised     513.000  4.664  4.940   5.375      5.065     5.025 -0.040 -0.073 -0.006
+WR  lowered     70.000  8.073  7.866   8.181      6.724     6.689 -0.035 -0.099  0.014
+    raised    1308.000  5.722  6.038   6.441      5.672     5.651 -0.022 -0.048  0.003
+                n  carries_base  carries_var  carries_actual  bias_base  bias_var
+direction                                                                        
+lowered    13.000         8.581        8.542          11.077     -2.496    -2.535
+raised    802.000         6.648        6.667           7.095     -0.447    -0.428
+
+largest moves:
+ year  week          player pos team  base   var  actual  played  car_base  car_var  car_actual
+ 2025     4 Omarion Hampton  RB  LAC 13.70 16.52   27.50    True     16.80    16.80       12.00
+ 2025     3 Omarion Hampton  RB  LAC  9.42 12.07   24.90    True     12.60    12.60       19.00
+ 2024     3    Keon Coleman  WR  BUF  8.72 11.31    9.40    True       NaN      NaN        0.00
+ 2022     5     Breece Hall  RB  NYJ 11.45 13.64   27.70    True     10.23    10.23       18.00
+ 2025     5 Omarion Hampton  RB  LAC 17.52 19.71   13.00    True     17.32    17.32       12.00
+ 2023     3     Zay Flowers  WR  BAL 13.16 15.26   13.00    True       NaN      NaN        1.00
+ 2025     3   Ashton Jeanty  RB   LV  9.58 11.61    6.30    True     14.16    14.16       17.00
+ 2023     3   Calvin Ridley  WR  JAX 12.99 14.97    7.00    True       NaN      NaN        0.00
+ 2025     4   Ashton Jeanty  RB   LV  9.91 11.78   33.50    True     15.83    15.83       21.00
+ 2025     4    Cam Skattebo  RB  NYG 13.88 15.75   13.00    True     11.02    11.02       25.00
+ 2023     4   Calvin Ridley  WR  JAX 12.56 14.41   11.80    True       NaN      NaN        0.00
+ 2023     3     Tank Bigsby  RB  JAX  3.52  5.36    7.00    True      3.78     3.78        2.00
+ 2024     4   Carson Steele  RB   KC  8.46 10.26   -0.40    True     12.61    12.61        2.00
+ 2022     3   Isiah Pacheco  RB   KC  4.43  6.17    0.90    True      4.89     4.89        3.00
+ 2023     4     Zay Flowers  WR  BAL 12.75 14.48    8.00    True       NaN      NaN        1.00
+ 2022     3   Dameon Pierce  RB  HOU  6.16  7.89   18.10    True      8.43     8.43       20.00
+ 2025     4 Ollie Gordon II  RB  MIA  4.81  6.52    1.00    True      5.66     5.66        6.00
+ 2024     3  Luke McCaffrey  WR  WAS  5.30  7.01    7.40    True       NaN      NaN        0.00
+ 2025     5 Ollie Gordon II  RB  MIA  4.90  6.57   -0.20    True      6.05     6.05        3.00
+ 2024     5   Xavier Worthy  WR   KC 11.54 13.20   11.80    True       NaN      NaN        1.00
+ 2024     4   Xavier Worthy  WR   KC  5.99  7.59   16.30    True       NaN      NaN        0.00
+ 2023     5   Calvin Ridley  WR  JAX 10.91 12.49   20.60    True       NaN      NaN        2.00
+ 2025     6   Ashton Jeanty  RB   LV 13.62 15.18   16.60    True     15.86    15.86       23.00
+ 2025     3    Cam Skattebo  RB  NYG  6.45  8.01   24.10    True      6.32     6.32       10.00
+ 2024     3          Bo Nix  QB  DEN 14.31 15.81   19.34    True      4.13     4.13        9.00

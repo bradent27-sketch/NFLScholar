@@ -1,0 +1,63 @@
+2026 lean record against the POSTED lines (external_data/props_archive), weeks [np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8)], 1642 player-weeks on pre-kickoff boards, 100,113 archived lines
+
+1. LEANS: the model's median against the posted line (sharpest book); hit = the result landed on that side
+            stat     line  min gap   n  overs   hit  CI low  CI high  over hit  under hit
+ receiving_yards at board    0.000 883    444 0.531   0.498    0.564     0.516      0.547
+ receiving_yards at board    5.000 412    204 0.541   0.493    0.589     0.534      0.548
+ receiving_yards at board   10.000 166     82 0.620   0.545    0.691     0.659      0.583
+ receiving_yards at close    0.000 884    445 0.529   0.496    0.562     0.515      0.544
+ receiving_yards at close    5.000 414    205 0.541   0.493    0.588     0.537      0.545
+ receiving_yards at close   10.000 167     82 0.623   0.547    0.693     0.659      0.588
+   rushing_yards at board    0.000 378    156 0.529   0.479    0.579     0.455      0.581
+   rushing_yards at board    5.000 167     65 0.545   0.469    0.619     0.508      0.569
+   rushing_yards at board   10.000  79     33 0.494   0.386    0.602     0.424      0.543
+   rushing_yards at close    0.000 378    156 0.529   0.479    0.579     0.455      0.581
+   rushing_yards at close    5.000 167     65 0.545   0.469    0.619     0.508      0.569
+   rushing_yards at close   10.000  79     33 0.494   0.386    0.602     0.424      0.543
+   passing_yards at board    0.000 142     72 0.458   0.378    0.540     0.528      0.386
+   passing_yards at board   10.000  57     33 0.368   0.255    0.498     0.394      0.333
+   passing_yards at board   20.000  16      9 0.312   0.142    0.556     0.333      0.286
+   passing_yards at close    0.000 142     72 0.458   0.378    0.540     0.528      0.386
+   passing_yards at close   10.000  57     33 0.368   0.255    0.498     0.394      0.333
+   passing_yards at close   20.000  16      9 0.312   0.142    0.556     0.333      0.286
+      receptions at board    0.000 787    333 0.531   0.496    0.566     0.514      0.544
+      receptions at board    0.500 323    132 0.536   0.481    0.589     0.538      0.534
+      receptions at board    1.000  97     34 0.546   0.447    0.642     0.559      0.540
+      receptions at close    0.000 789    334 0.532   0.497    0.567     0.515      0.545
+      receptions at close    0.500 323    132 0.539   0.484    0.592     0.538      0.539
+      receptions at close    1.000  98     34 0.551   0.452    0.646     0.559      0.547
+         targets at board    0.000  34     15 0.500   0.341    0.659     0.467      0.526
+         targets at board    0.500  18      7 0.611   0.386    0.797     0.714      0.545
+         targets at close    0.000  34     15 0.500   0.341    0.659     0.467      0.526
+         targets at close    0.500  18      7 0.611   0.386    0.797     0.714      0.545
+rushing_attempts at board    0.000 316    123 0.503   0.448    0.558     0.480      0.518
+rushing_attempts at board    1.000 154     58 0.532   0.454    0.610     0.517      0.542
+rushing_attempts at board    2.000  73     26 0.616   0.502    0.719     0.577      0.638
+rushing_attempts at close    0.000 316    123 0.503   0.448    0.558     0.480      0.518
+rushing_attempts at close    1.000 154     58 0.532   0.454    0.610     0.517      0.542
+rushing_attempts at close    2.000  73     26 0.616   0.502    0.719     0.577      0.638
+passing_attempts at board    0.000 142     42 0.444   0.364    0.526     0.452      0.440
+passing_attempts at board    1.000  91     16 0.407   0.311    0.509     0.250      0.440
+passing_attempts at board    2.000  48      8 0.375   0.252    0.516     0.250      0.400
+passing_attempts at close    0.000 142     42 0.444   0.364    0.526     0.452      0.440
+passing_attempts at close    1.000  91     16 0.407   0.311    0.509     0.250      0.440
+passing_attempts at close    2.000  48      8 0.375   0.252    0.516     0.250      0.400
+     passing_tds at board    0.000 122     46 0.590   0.501    0.673     0.587      0.592
+     passing_tds at board    0.100 106     36 0.613   0.518    0.700     0.639      0.600
+     passing_tds at board    0.200  81     26 0.642   0.533    0.738     0.654      0.636
+     passing_tds at close    0.000 122     46 0.590   0.501    0.673     0.587      0.592
+     passing_tds at close    0.100 106     36 0.613   0.518    0.700     0.639      0.600
+     passing_tds at close    0.200  81     26 0.642   0.533    0.738     0.654      0.636
+   (a lean has to hit about 52.4% to beat a standard -110 price)
+
+2. MOVEMENT: one book's first posted line against its last before kickoff, lines that moved; toward = toward the model's median on the week's first board
+                 stat  seen twice  moved   n  moved toward model  CI low  CI high  corr(lean, move)  mean |move|
+      receiving_yards         871    199 198               0.485   0.416    0.554             0.034        2.742
+        rushing_yards         378     99  99               0.455   0.360    0.552             0.080        3.646
+        passing_yards         143     41  39               0.615   0.459    0.751            -0.007        4.205
+           receptions         780     24  24               0.583   0.388    0.755             0.417        1.000
+              targets          28      0   0                 NaN     NaN      NaN               NaN          NaN
+     rushing_attempts         305     35  35               0.600   0.436    0.744             0.123        1.600
+     passing_attempts         143      9   9                 NaN     NaN      NaN               NaN          NaN
+          passing_tds         124      1   1                 NaN     NaN      NaN               NaN          NaN
+passing_interceptions           0      0   0                 NaN     NaN      NaN               NaN          NaN

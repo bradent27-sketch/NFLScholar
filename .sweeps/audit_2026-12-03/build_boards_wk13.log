@@ -1,0 +1,3 @@
+Full PPR: 525 rows, 120 columns, 61 s -> board_13_Full_PPR.pkl
+Half-PPR: 525 rows, 120 columns, 45 s -> board_13_Half-PPR.pkl
+Standard: 525 rows, 120 columns, 47 s -> board_13_Standard.pkl

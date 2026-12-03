@@ -1,0 +1,125 @@
+2026-12-03 07:10:22.971 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.972 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.973 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.973 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.974 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.977 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.977 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.977 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.978 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.979 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.979 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.979 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.979 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.980 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.980 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.980 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.980 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.981 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.981 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.982 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.982 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.982 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.982 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.983 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.983 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.984 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.984 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.984 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.985 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.986 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.986 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.987 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 07:10:22.989 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+== board: 525 rows; positions {'WR': 211, 'RB': 137, 'TE': 121, 'QB': 56}
+== 1. duplicates
+   (Player, Team) repeated: 0 | player on 2+ teams: 0
+== 2. missing / negative / impossible values
+   passing_attempts: NaN 469, negative 0
+   passing_completions: NaN 469, negative 0
+   passing_yards: NaN 469, negative 0
+   passing_tds: NaN 469, negative 0
+   passing_interceptions: NaN 469, negative 0
+   rushing_attempts: NaN 332, negative 0
+   rushing_yards: NaN 332, negative 0
+   rushing_tds: NaN 332, negative 0
+   receptions > targets: 0
+   none
+   completions > attempts: 0
+   none
+   yards per catch outside 3-25 (1+ catches): 0
+   none
+   yards per carry outside 1.5-9 (2+ carries): 0
+   none
+== 3. points = the stat line scored (v2_points_from_stat_line)
+   Full PPR: rows off by > 0.05: 0 (max |gap| 0.00)
+   none
+   Half-PPR: rows off by > 0.05: 0 (max |gap| 0.00)
+   none
+   Standard: rows off by > 0.05: 0 (max |gap| 0.00)
+   none
+== 4. the three scoring modes: same stat lines, points differ by receptions only
+   Half-PPR: rows 525 vs 525; only in one: 0
+   stat columns that differ (max abs): {'rushing_attempts': 0.429, 'rushing_yards': 2.129, 'targets': 0.555, 'receptions': 0.498, 'receiving_yards': 7.491}
+   points vs Full minus 0.5 x receptions: max |gap| 0.97, rows > 0.1: 28
+   Standard: rows 525 vs 525; only in one: 0
+   stat columns that differ (max abs): {'rushing_attempts': 1.071, 'rushing_yards': 5.323, 'targets': 1.691, 'receptions': 1.221, 'receiving_yards': 10.64}
+   points vs Full minus 1.0 x receptions: max |gap| 1.03, rows > 0.1: 47
+== 5. team totals: passing side vs receiving side
+   targets / pass attempts: median 1.042, min 0.922 (MIA), max 1.354 (CLE)
+   receptions / completions: median 1.090, min 0.920 (MIA), max 1.451 (CLE)
+   receiving yards / passing yards: median 1.084, min 0.921 (ATL), max 1.284 (PIT)
+   receiving TDs / passing TDs: median 1.060, min 0.825 (WAS), max 2.334 (MIA)
+   team pass attempts {'min': 22.2, '50%': 31.4, 'max': 38.0} | rushing attempts {'min': 22.6, '50%': 27.0, 'max': 34.2}
+   teams with no projected pass attempts: []
+== 6. QB1 per team (most projected attempts) and the QB rows with volume
+   ARI: Carson Beck 25.3 att 9.7 pts [Manual QB1 selection]
+   ATL: Michael Penix Jr. 30.8 att 17.4 pts [Manual QB1 selection]
+   BUF: Josh Allen 31.0 att 21.5 pts [Automatic recent full-snap starter]
+   CAR: Bryce Young 31.3 att 13.0 pts [Automatic recent full-snap starter]
+   CHI: Caleb Williams 35.1 att 18.1 pts [Manual QB1 selection]
+   CIN: Joe Burrow 33.1 att 18.3 pts [Manual QB1 selection]
+   CLE: Shedeur Sanders 22.2 att 12.0 pts [Automatic probable starter (unconfirmed)]
+   DAL: Dak Prescott 38.0 att 18.9 pts [Automatic recent full-snap starter]
+   DEN: Bo Nix 32.2 att 15.7 pts [Automatic recent full-snap starter]
+   DET: Jared Goff 32.9 att 20.1 pts [Automatic recent full-snap starter]
+   GB: Jordan Love 31.8 att 16.6 pts [Automatic recent full-snap starter]
+   HOU: C.J. Stroud 35.4 att 15.4 pts [Automatic recent full-snap starter]
+   JAX: Trevor Lawrence 32.5 att 16.6 pts [Automatic recent full-snap starter]
+   KC: Patrick Mahomes 36.0 att 16.6 pts [Automatic recent full-snap starter]
+   LA: Matthew Stafford 34.4 att 13.4 pts [Automatic recent full-snap starter]
+   LAC: Justin Herbert 26.9 att 14.0 pts [Starter back from injury]
+   MIA: Kyle McCord 32.8 att 7.6 pts [Automatic recent full-snap starter]
+   MIN: Carson Wentz 27.7 att 14.0 pts [Starter back from injury]
+   NE: Drake Maye 31.5 att 14.9 pts [Starter back from injury]
+   NO: Spencer Rattler 34.1 att 13.9 pts [Manual QB1 selection]
+   NYG: J.J. McCarthy 30.7 att 14.6 pts [Manual QB1 selection]
+   PHI: Joe Milton III 28.1 att 13.9 pts [Automatic recent full-snap starter]
+   PIT: Aaron Rodgers 34.3 att 11.6 pts [Starter back from injury]
+   SEA: Sam Darnold 31.2 att 19.6 pts [Manual QB1 selection]
+   SF: Brock Purdy 30.4 att 20.6 pts [Manual QB1 selection]
+   TB: Baker Mayfield 28.0 att 15.4 pts [Manual QB1 selection]
+   TEN: Cam Ward 30.6 att 15.2 pts [Automatic recent full-snap starter]
+   WAS: Jayden Daniels 29.6 att 18.9 pts [Manual QB1 selection]
+   QB1 warnings: ["CLE: QB1 override 'Shedeur Sanders' was set aside: Deshaun Watson started week 12 while it was in force and Shedeur Sanders was not listed out. Re-save the override for the upcoming week to keep it.", "MIA: QB1 override 'Malik Willis' is listed out/doubtful this week; using the automatic starter for this week instead.", "MIN: QB1 override 'Kirk Cousins' was set in week 13 while Carson Wentz was injured; Carson Wentz is no longer listed out, so he is projected as the starter. Re-save the override to keep the fill-in.", "NE: QB1 override 'Tommy DeVito' was set in week 13 while Drake Maye was injured; Drake Maye is no longer listed out, so he is projected as the starter. Re-save the override to keep the fill-in."]
+   selection required: ['CLE']
+== 7. injury handling
+   status counts: {'(none)': 476, 'Out': 41, 'Out (20%)': 2, 'Questionable (17%)': 1, 'Out (7%)': 1, 'Out (18%)': 1, 'Out (47%)': 1, 'Out (9%)': 1, 'Out (6%)': 1}
+   Out/Doubtful/IR rows with points or stats left: 0
+   none
+   Questionable rows:
+   none
+   Availability 0 with no Out-type status: 7
+          Player Pos Team Injury Status      _availability_source  Model Proj Pts
+  Deshaun Watson  QB  CLE      Out (7%) FantasyPros injury report             0.0
+   Ben Skowronek  WR  PIT     Out (20%) FantasyPros injury report             0.0
+    Tyler Shough  QB   NO     Out (18%) FantasyPros injury report             0.0
+      A.J. Brown  WR   NE     Out (47%) FantasyPros injury report             0.0
+Antonio Williams  WR  WAS      Out (9%) FantasyPros injury report             0.0
+       Drew Lock  QB  SEA     Out (20%) FantasyPros injury report             0.0
+Malik Washington  WR  MIA      Out (6%) FantasyPros injury report             0.0
+== 8. points by position, top of the board
+   QB: n 56, top 21.5, 12th 16.6, 24th 13.0, zero rows 28
+   RB: n 137, top 29.6, 12th 14.5, 24th 11.1, zero rows 23
+   TE: n 121, top 14.1, 12th 9.0, 24th 6.6, zero rows 20
+   WR: n 211, top 23.4, 12th 13.6, 24th 11.2, zero rows 32

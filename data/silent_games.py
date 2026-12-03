@@ -17,8 +17,8 @@ that week. QBs are left out: their silent games are one-snap kneel-downs and rel
     played_players(year, week, stats_df, name_col)        -> names that played a regular-season week: a box-score row or a snap
 
 Identity: a snap row carries a PFR id (pfr_player_id), as does a box-score row (pfr_id), so a silent game takes the player's own
-identity columns from his box-score rows that season; a player with no box-score row at all that season keeps the snap table's name
-(cleaned the same way every join in this app is).
+identity columns from his box-score rows that season, else from his roster row (week NaN); a player on neither keeps the snap
+table's name (cleaned the same way every join in this app is).
 """
 import numpy as np
 import pandas as pd
@@ -78,14 +78,20 @@ def silent_game_rows(year, stats_df, name_col, team_col):
     silent = snaps[~_boxed(snaps, stats_df, name_col)].copy()
     if silent.empty:
         return pd.DataFrame()
-    # the player's identity from his own box-score rows this season (latest row), by PFR id, else by cleaned name
-    box = stats_df[pd.to_numeric(stats_df['week'], errors='coerce').notna()]
-    box = box.sort_values('week')
+    # the player's identity from his own rows this season, by PFR id, else by cleaned name: his latest box-score row, else his roster
+    # row (week NaN: on the roster, no box-score game yet). Box-score rows alone left a player whose every game was silent with an
+    # ID-less silent row beside his roster row - two identities, so the injury matcher read his Out tag as ambiguous and dropped it
+    # (audit 2026-12-03). NaN weeks sort first, so keep='last' below still prefers a box-score row.
+    box = stats_df.assign(_w=pd.to_numeric(stats_df['week'], errors='coerce')).sort_values('_w', na_position='first', kind='stable')
     ident_cols = [c for c in (name_col, *_IDENTITY_COLUMNS) if c in box.columns]
     by_pfr = (box[box['pfr_id'].notna()].drop_duplicates('pfr_id', keep='last').assign(_k=lambda d: d['pfr_id'].astype(str))
               .set_index('_k')[ident_cols] if 'pfr_id' in box.columns else pd.DataFrame(columns=ident_cols))
     names = box['exact_name'].astype(str) if 'exact_name' in box.columns else clean_name_exact(box[name_col])
-    by_name = box.assign(_k=names.to_numpy()).drop_duplicates('_k', keep='last').set_index('_k')[ident_cols]
+    # a name match must be a RB/WR/TE/FB, as the snap game is: a namesake at another position is another man (2024 NYJ WR Brandon
+    # Smith's silent game took LB Brandon Smith's roster identity without this)
+    skill = (box['position'].astype(str).str.upper().isin(list(SILENT_POSITIONS)) if 'position' in box.columns
+             else pd.Series(True, index=box.index))
+    by_name = box[skill].assign(_k=names[skill].to_numpy()).drop_duplicates('_k', keep='last').set_index('_k')[ident_cols]
     keys = clean_name_exact(pd.Series(silent['name'].to_numpy())).to_numpy()
     records = []
     for i, (pfr, key) in enumerate(zip(silent['pfr'], keys)):

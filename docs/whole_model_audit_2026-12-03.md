@@ -17,6 +17,10 @@ Findings are ranked biggest first: correctness, then data validity, then reprodu
 
 ### 1. Every Rams and Jaguars injury tag is ignored (data entry, HIGH)
 
+**FIXED 2026-12-03.** `_team_key` now uses `odds_sources.standardize_team`; a code it can't resolve ("FA") stays as written,
+because a blank team would turn off the team filter. `ruling_snapshot` reads the same loader, so it now keys LA/JAX with no
+change of its own. Test: `test_fantasypros_team_codes_match_the_nflverse_roster`. Week-13 effect: see the fixes note at the end.
+
 **What happens.** The FantasyPros injury feed writes the Rams as `LAR` and the Jaguars as `JAC`. The roster uses `LA` and `JAX`.
 `data/availability_overrides._team_key` only maps OAK, SD and STL. So `_match_one` filters the roster to team "LAR", finds
 nobody, and drops the tag with a warning that nobody reads. This has happened every week of 2026: the feed has 5 to 21 LAR/JAC
@@ -48,6 +52,14 @@ re-project a team called "LAR", which is not on the board.
 - Only LA and JAX rows change.
 
 ### 2. Thirteen players' injury tags are dropped as "ambiguous" (data entry, HIGH-MEDIUM)
+
+**FIXED 2026-12-03.** The real cause: these players had no box-score game this season, only a roster row (week NaN), and
+`silent_game_rows` took identity from box-score rows only. It now falls back to the roster row (a box-score row still wins). A
+name match must also be a RB/WR/TE/FB: with roster rows in the pool, 2024 NYJ WR Brandon Smith's silent game would otherwise
+have taken LB Brandon Smith's identity. Silent rows with no player ID: 2025 31 -> 0, 2026 44 -> 0, 2022-2024 234 -> 67 (no
+roster row either). Six players in 2022-2025 now carry their roster spelling, which joins their silent games to their own
+history ("Ricky White" -> "Ricky White III", "Irv Smith Jr." -> "Irv Smith"). Test:
+`test_silent_row_takes_the_roster_row_identity_but_not_a_namesakes`.
 
 **What happens.** `with_silent_games` (`v2_silent_games`, shipped 2026-10-25) adds rows that have no `player_id` / `gsis_id`. The
 availability roster pool then holds two identities for the same player on the same team: one with an ID and one without. The
@@ -241,3 +253,30 @@ projections don't (mean -0.03 a game, harmless).
 | 4 | 6 | Your call between (a) and (b). |
 | 5 | 8, 9, 10 and the presentation items | Smallest impact. |
 | - | 7 | Feeds W1 and the next-steps ranking; no fix by itself. |
+
+## Fixes applied (2026-12-03)
+
+Findings 1 and 2, on your "Yes, fix 1-2". Both are data-join fixes made in place, not flags. Scripts and outputs:
+`.sweeps/audit_2026-12-03/fix12_*`.
+
+**Live week 13** (Full PPR, old and new code built back to back, `fix12_board_diff.log`):
+- 46 rows move more than 0.05 or change status: LA 13, SF 12, PIT 7, and 3 or fewer on CHI, GB, MIA, NO, SEA, CIN, DAL, KC.
+- Now Out: Ferguson 4.7 -> 0, Davis Allen 4.5 -> 0, Kirk 1.2 -> 0, Stribling, Tonges, Whittington, Whyle, Wiley.
+- Kyren Williams now shows Questionable and takes the `v2_questionable_rb` carries step (13.2 -> 12.4).
+- The Rams' remaining receivers take the vacated volume: Parkinson, Atwell, Xavier Smith and Daniels about +1 each, Higbee +0.7.
+- Ignored availability tags: 47 -> 20. The 20 left are defenders or players on no roster.
+- JAX: no projection moves this week. Its seven tags are six defenders and Travis Hunter, Out since week 6 and not on the board.
+
+**A second effect of fix 2, on purpose.** Prior-season totals are keyed by player ID. A prior season made only of ID-less silent
+rows never matched the player's ID, so it was invisible. It now counts, as it already did for every other player. That is why
+PIT Brandon Smith (one silent 2025 game, no catch) drops 2.1 -> 1.0.
+
+**Backtests move a little** (`fix12_identity_keyed.txt`, `fix12_moved_vs_actual.txt`). Four harness-style historical weeks
+(2022 wk5, 2023 wk9, 2024 wk12, 2025 wk15):
+- Rows moved: 7 to 33 per week, mostly depth players.
+- Two players join the 2022 wk5 board.
+- Two names now use the roster spelling (SaRodorick Thompson Jr., Ricky White III).
+- Scored against what those players actually scored: mean abs error 3.47 -> 3.38 and RMSE 5.30 -> 5.25 over the 85 moved rows.
+  The new numbers are closer on 45 and the old on 40.
+- The biggest moves all go the right way: Ryan Miller 4.8 -> 1.3 (scored 2.4), Jared Wayne 2.6 -> 0.9 (scored 0).
+- Harness deltas from before 2026-12-03 now compare only with their own base, as after the 11-01 roster fix.

@@ -70,6 +70,30 @@ class AvailabilityOverrideTests(unittest.TestCase):
         )
         self.assertEqual(resolved['Malik Nabers']['plays_probability'], 1.0)
 
+    def test_fantasypros_team_codes_match_the_nflverse_roster(self):
+        # audit 2026-12-03: FantasyPros writes the Rams/Jaguars as LAR/JAC, the roster as LA/JAX - every tag for both
+        # teams was "not on current roster" all season.
+        roster = pd.DataFrame([
+            {'player_display_name': 'Puka Nacua', 'team': 'LA', 'position': 'WR', 'gsis_id': '00-0039075'},
+            {'player_display_name': 'Travis Etienne', 'team': 'JAX', 'position': 'RB', 'gsis_id': '00-0036973'},
+        ])
+        resolved, warnings = resolve_target_week_availability(
+            {'Puka Nacua': {'status': 'out', 'team': 'LAR', 'source': 'FantasyPros injury report'},
+             'Travis Etienne': {'status': 'out', 'team': 'JAC', 'source': 'FantasyPros injury report'}},
+            pd.DataFrame(), roster, 'player_display_name', 'team',
+        )
+        self.assertFalse(warnings)
+        self.assertEqual(set(resolved), {'Puka Nacua', 'Travis Etienne'})
+
+    def test_unresolvable_team_code_does_not_match_across_the_league(self):
+        # "FA" is no team; blanking it would turn off the team filter and join the name on any roster.
+        resolved, warnings = resolve_target_week_availability(
+            {'Malik Nabers': {'status': 'out', 'team': 'FA', 'source': 'FantasyPros injury report'}},
+            pd.DataFrame(), self.roster, 'player_display_name', 'team',
+        )
+        self.assertEqual(resolved, {})
+        self.assertEqual(len(warnings), 1)
+
     def test_manual_current_override_wins_and_is_auditable(self):
         manual = pd.DataFrame([
             {'year': 2026, 'week': 1, 'team': 'NYG', 'player': 'Malik Nabers',

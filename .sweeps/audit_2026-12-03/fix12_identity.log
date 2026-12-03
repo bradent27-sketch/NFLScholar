@@ -1,0 +1,15 @@
+start Thu 12/03/2026 13:07:33.75 
+h2022w5: 484 rows, 484 explanations, 56s
+h2023w9: 459 rows, 459 explanations, 37s
+h2024w12: 455 rows, 455 explanations, 56s
+h2025w15: 586 rows, 586 explanations, 78s
+h2022w5: 486 rows, 486 explanations, 44s
+h2023w9: 459 rows, 459 explanations, 43s
+h2024w12: 455 rows, 455 explanations, 67s
+h2025w15: 586 rows, 586 explanations, 65s
+02_h2022w5.pkl DIFFERENT: shape (484, 104) vs (486, 104); explanations: 486 of 486 differ
+04_h2023w9.pkl DIFFERENT: Player: 141 rows differ (max abs nan); Pos: 86 rows differ (max abs nan); Team: 138 rows differ (max abs nan); Opponent: 138 rows differ (max abs nan); Games This Season: 116 rows differ (max abs 8); Role Confidence: 136 rows differ (max abs 0.88)
+06_h2024w12.pkl DIFFERENT: Player: 316 rows differ (max abs nan); Pos: 187 rows differ (max abs nan); Team: 299 rows differ (max abs nan); Opponent: 299 rows differ (max abs nan); Games This Season: 270 rows differ (max abs 10); Role Confidence: 299 rows differ (max abs 1)
+09_h2025w15.pkl DIFFERENT: Player: 405 rows differ (max abs nan); Pos: 243 rows differ (max abs nan); Team: 400 rows differ (max abs nan); Opponent: 400 rows differ (max abs nan); Games This Season: 361 rows differ (max abs 13); Role Confidence: 389 rows differ (max abs 1)
+RESULT 4 scenario(s) differ
+done Thu 12/03/2026 13:15:08.05 

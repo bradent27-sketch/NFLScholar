@@ -65,6 +65,27 @@ def test_no_snaps_means_no_silent_games(monkeypatch):
     assert len(sg.with_silent_games(_stats(), 2024, 'player_display_name', 'team')) == 3
 
 
+def test_silent_row_takes_the_roster_row_identity_but_not_a_namesakes(monkeypatch):
+    # audit 2026-12-03: a player whose every game was silent has only a roster row (week NaN). His silent rows must carry that
+    # row's IDs - an ID-less copy beside it made the injury matcher read his Out tag as ambiguous (2026 SF Christian Kirk).
+    # A name match to another position is another player (2024 NYJ WR Brandon Smith vs LB Brandon Smith).
+    stats = pd.DataFrame([
+        {'player_display_name': 'Depth End', 'pfr_id': 'DeptEn00', 'player_id': '00-0000001', 'exact_name': 'depthend',
+         'position': 'TE', 'team': 'KC', 'week': float('nan'), 'targets': 0.0},
+        {'player_display_name': 'Same Name', 'pfr_id': 'SameNa01', 'player_id': '00-0000002', 'exact_name': 'samename',
+         'position': 'LB', 'team': 'BUF', 'week': float('nan'), 'targets': 0.0},
+    ])
+    snaps = pd.DataFrame([
+        {'pfr': 'DeptEn00', 'name': 'Depth End', 'pos': 'TE', 'week': 3.0, 'team': 'KC', 'opponent': 'LV', 'game_id': 'g3', 'share': 0.2},
+        {'pfr': 'SameNa00', 'name': 'Same Name', 'pos': 'WR', 'week': 3.0, 'team': 'KC', 'opponent': 'LV', 'game_id': 'g3', 'share': 0.1},
+    ])
+    monkeypatch.setattr(sg, '_snap_games', lambda year: snaps)
+    rows = sg.silent_game_rows(2026, stats, 'player_display_name', 'team').set_index('pfr_id')
+    assert rows.loc['DeptEn00', 'player_id'] == '00-0000001' and rows.loc['DeptEn00', 'position'] == 'TE'
+    assert pd.isna(rows.loc['SameNa00', 'player_id']) and rows.loc['SameNa00', 'position'] == 'WR'
+    assert rows.loc['SameNa00', 'team'] == 'KC'
+
+
 def test_silent_games_ship():
     import data.weekly_projections as wp
     assert {'v2_silent_games', 'v2_silent_participation'} <= wp.DEFAULT_FEATURES     # shipped 2026-10-25

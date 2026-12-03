@@ -8539,3 +8539,25 @@ of the time against 7.5% for an untagged WR; RBs 7.9% against 3.9%). Display onl
 - What moves: each Questionable WR's points rise about x1.21 (the 0.83 cut undone). His teammates fall 0.1 point, because
   `v2_receiving_yards_coherence` keeps the team's receiving yards near what its QB1's passing line implies. Nothing else.
 - `v2_questionable_rb` stays: an RB's Questionable shortfall is lost carries, not injury risk.
+
+### 2026-12-03 - FIXED: Rams/Jaguars injury tags and silent-game identities (audit findings 1-2; data joins, no flag)
+User: "Yes, fix 1-2" (`docs/whole_model_audit_2026-12-03.md`). Both are join bugs, fixed in place like D1/D7, not flags.
+- **Team codes.** `availability_overrides._team_key` mapped only OAK/SD/STL, so the FantasyPros feed's LAR/JAC never matched
+  the roster's LA/JAX: every Rams/Jaguars tag was ignored all season. It now uses `odds_sources.standardize_team`; a code it
+  can't resolve ("FA") stays as written, since a blank team turns off `_match_one`'s team filter.
+- **Silent-game identity.** A player with no box-score game this season has only a roster row (week NaN). `silent_game_rows`
+  took identity from box-score rows only, so his silent games got no player ID: two identities on one team, and the injury
+  matcher dropped his tag as ambiguous. It now falls back to the roster row (a box-score row still wins). A name match must
+  be a RB/WR/TE/FB, so a namesake at another position can't lend his identity (2024 NYJ WR vs LB Brandon Smith).
+- **A second effect of the identity fix.** Prior-season totals are keyed by `_identity_key`. A prior season made only of
+  ID-less silent rows got a `name:` key and never matched the player's ID, so it was invisible. It now counts, like every
+  other player's: 2026 PIT Brandon Smith (one silent 2025 game) 2.1 -> 1.0, CHI Stephen Carlson 0.2 -> 0.0.
+- **Live week 13** (Full PPR, old vs new code back to back, `.sweeps/audit_2026-12-03/fix12_board_diff.log`): 46 rows move
+  more than 0.05 or change status (LA 13, SF 12, PIT 7, the rest 3 or fewer). Now Out: Ferguson 4.7, Davis Allen 4.5,
+  Kirk 1.2, Stribling, Tonges, Whittington, Whyle, Wiley. Kyren Williams shows Questionable and takes the carries step
+  (13.2 -> 12.4). Rams receivers take the vacated volume (Parkinson, Atwell, X. Smith, Daniels about +1 each). Ignored
+  availability tags: 47 -> 20, and the 20 left are defenders or players on no roster.
+- **Backtests** (four historical weeks, keyed compare): 7-33 rows move per week, mostly depth players; on the 85 moved rows
+  mean abs error 3.47 -> 3.38 against actual points (new closer on 45, old on 40). Harness deltas from before 2026-12-03
+  compare only with their own base. Not harnessed: a join fix, not a model change.
+- Tests: 3 new (team codes, an unresolvable code, silent-row identity); each fails on the old code. Suite 1117 passed.

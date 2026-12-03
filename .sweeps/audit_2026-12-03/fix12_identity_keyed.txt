@@ -1,0 +1,61 @@
+﻿== 02_h2022w5.pkl: rows 484 -> 486; only old 0, only new 2; moved > 0.05: 19, > 0.5: 2; sum |delta| 4.0
+   only new: ('Isaiah Hodgins', 'WR', 'BUF') 0.0
+   only new: ('Steven Sims', 'WR', 'PIT') 0.3
+                          old   new  delta
+Player         Pos Team                   
+Tanner Hudson  TE  NYG    2.7   1.9   -0.8
+Devin Asiasi   TE  CIN    0.8   0.2   -0.6
+Tyler Johnson  WR  HOU    1.4   1.8    0.4
+Tory Carter    RB  TEN    0.4   0.0   -0.4
+Simi Fehoko    WR  DAL    1.0   0.7   -0.3
+Chris Myarick  TE  NYG    2.4   2.6    0.2
+Saquon Barkley RB  NYG   17.5  17.6    0.1
+Tee Higgins    WR  CIN   15.7  15.8    0.1
+Ja'Marr Chase  WR  CIN   16.9  17.0    0.1
+Tyler Conklin  TE  NYJ    8.8   8.7   -0.1
+Hassan Haskins RB  TEN    1.7   1.8    0.1
+Jason Moore    WR  LAC    0.2   0.1   -0.1
+== 04_h2023w9.pkl: rows 459 -> 459; only old 1, only new 1; moved > 0.05: 7, > 0.5: 0; sum |delta| 1.0
+   only old: ('SaRodorick Thompson', 'RB', 'SEA') 0.0
+   only new: ('SaRodorick Thompson Jr.', 'RB', 'SEA') 0.0
+                          old   new  delta
+Player         Pos Team                   
+Alex Armah     RB  WAS    0.5   0.2   -0.3
+John Bates     TE  WAS    2.4   2.6    0.2
+Kirk Merritt   WR  NO     0.0   0.1    0.1
+Byron Pringle  WR  WAS    0.9   1.0    0.1
+Isaiah Hodgins WR  NYG    6.0   5.9   -0.1
+Terry McLaurin WR  WAS   13.5  13.6    0.1
+Jahan Dotson   WR  WAS   11.6  11.7    0.1
+== 06_h2024w12.pkl: rows 455 -> 455; only old 0, only new 0; moved > 0.05: 33, > 0.5: 2; sum |delta| 9.2
+                              old   new  delta
+Player             Pos Team                   
+Ryan Miller        WR  TB     4.8   1.3   -3.5
+Kristian Wilkerson WR  LV     1.9   0.8   -1.1
+Rakim Jarrett      WR  TB     2.4   2.9    0.5
+Nick Muse          TE  MIN    0.0   0.4    0.4
+Rachaad White      RB  TB    12.7  13.0    0.3
+Blake Whiteheart   TE  CLE    0.9   0.6   -0.3
+Sterling Shepard   WR  TB     4.4   4.7    0.3
+Trey Palmer        WR  TB     3.5   3.7    0.2
+Bucky Irving       RB  TB    12.8  13.0    0.2
+Amon-Ra St. Brown  WR  DET   18.2  18.3    0.1
+Justin Jefferson   WR  MIN   16.8  16.7   -0.1
+Cade Otton         TE  TB     9.7   9.8    0.1
+== 09_h2025w15.pkl: rows 586 -> 586; only old 1, only new 1; moved > 0.05: 26, > 0.5: 3; sum |delta| 7.2
+   only old: ('Ricky White', 'WR', 'SEA') 0.2
+   only new: ('Ricky White III', 'WR', 'SEA') 0.2
+                          old   new  delta
+Player         Pos Team                   
+Jared Wayne    WR  HOU    2.6   0.9   -1.7
+Roman Wilson   WR  PIT    3.0   2.0   -1.0
+Tay Martin     WR  WAS    3.6   2.9   -0.7
+Chris Moore    WR  WAS    4.7   4.2   -0.5
+John Bates     TE  WAS    1.2   1.6    0.4
+Evan Hull      RB  NO     2.6   2.3   -0.3
+Dan Chisena    WR  CAR    0.1   0.4    0.3
+Devin Neal     RB  NO    11.6  11.8    0.2
+Dalton Schultz TE  HOU    9.7   9.9    0.2
+Nico Collins   WR  HOU   15.1  15.3    0.2
+James Mitchell TE  CAR    0.4   0.2   -0.2
+Christian Kirk WR  HOU    5.3   5.4    0.1

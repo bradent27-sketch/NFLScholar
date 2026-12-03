@@ -1,0 +1,122 @@
+start Thu 12/03/2026 13:03:49.50 
+old: 525 rows, 84 s
+new: 525 rows, 67 s
+old: availability warnings (tag ignored): 47
+    Availability source 'Kyren Williams' was not on current roster; ignored.
+    Availability source 'Davante Adams' was not on current roster; ignored.
+    Availability source 'De'Zhaun Stribling' was ambiguous exact full name; ignored.
+    Availability source 'Tyler Higbee' was not on current roster; ignored.
+    Availability source 'Christian Kirk' was ambiguous exact full name; ignored.
+    Availability source 'Davis Allen' was not on current roster; ignored.
+    Availability source 'Myles Garrett' was not on current roster; ignored.
+    Availability source 'Kam Curl' was not on current roster; ignored.
+    Availability source 'Brandon Graham' was not on current roster; ignored.
+    Availability source 'Russell Wilson' was not on current roster; ignored.
+    Availability source 'Teddy Bridgewater' was not on current roster; ignored.
+    Availability source 'Adam Thielen' was not on current roster; ignored.
+    Availability source 'C.J. Uzomah' was not on current roster; ignored.
+    Availability source 'Eric Murray' was not on current roster; ignored.
+    Availability source 'Tanoh Kpassagnon' was not on current roster; ignored.
+    Availability source 'Nick Chubb' was not on current roster; ignored.
+    Availability source 'Marcus Davenport' was not on current roster; ignored.
+    Availability source 'Poona Ford' was not on current roster; ignored.
+    Availability source 'Parris Campbell' was not on current roster; ignored.
+    Availability source 'DaVon Hamilton' was not on current roster; ignored.
+    Availability source 'Bill Murray' was not on current roster; ignored.
+    Availability source 'Seth Williams' was not on current roster; ignored.
+    Availability source 'Israel Mukuamu' was not on current roster; ignored.
+    Availability source 'Kenny Yeboah' was not on current roster; ignored.
+    Availability source 'Josh Whyle' was ambiguous exact full name; ignored.
+    Availability source 'Terrance Ferguson' was not on current roster; ignored.
+    Availability source 'Jordan Whittington' was not on current roster; ignored.
+    Availability source 'Puka Nacua' was not on current roster; ignored.
+    Availability source 'Jaylen Watson' was not on current roster; ignored.
+    Availability source 'Jake Tonges' was ambiguous exact full name; ignored.
+    Availability source 'Keir Thomas II' was not on current roster; ignored.
+    Availability source 'Blake Grupe' was not on current roster; ignored.
+    Availability source 'Ja'Lynn Polk' was not on current roster; ignored.
+    Availability source 'Jarrian Jones' was not on current roster; ignored.
+    Availability source 'Jared Wiley' was ambiguous exact full name; ignored.
+    Availability source 'Chris Collier' was not on current roster; ignored.
+    Availability source 'Caleb Ransaw' was not on current roster; ignored.
+    Availability source 'Kiko Mauigoa' was not on current roster; ignored.
+    Availability source 'Le'Veon Moss' was not on current roster; ignored.
+    Availability source 'Jared Bartlett' was not on current roster; ignored.
+    Availability source 'Travis Hunter (CB)' was not on current roster; ignored.
+    Availability source 'Dean Connors' was not on current roster; ignored.
+    Availability source 'Trinidad Chambliss' was not on current roster; ignored.
+    Availability source 'Jameson Geers' was not on current roster; ignored.
+    Availability source 'Parker Hughes' was not on current roster; ignored.
+    Availability source 'Matthew Caldwell' was not on current roster; ignored.
+    Availability source 'Eddie Walls III' was not on current roster; ignored.
+new: availability warnings (tag ignored): 19
+    Availability source 'Brandon Graham' was not on current roster; ignored.
+    Availability source 'Russell Wilson' was not on current roster; ignored.
+    Availability source 'Teddy Bridgewater' was not on current roster; ignored.
+    Availability source 'Adam Thielen' was not on current roster; ignored.
+    Availability source 'C.J. Uzomah' was not on current roster; ignored.
+    Availability source 'Tanoh Kpassagnon' was not on current roster; ignored.
+    Availability source 'Nick Chubb' was not on current roster; ignored.
+    Availability source 'Marcus Davenport' was not on current roster; ignored.
+    Availability source 'Parris Campbell' was not on current roster; ignored.
+    Availability source 'Seth Williams' was not on current roster; ignored.
+    Availability source 'Israel Mukuamu' was not on current roster; ignored.
+    Availability source 'Kenny Yeboah' was not on current roster; ignored.
+    Availability source 'Ja'Lynn Polk' was not on current roster; ignored.
+    Availability source 'Chris Collier' was not on current roster; ignored.
+    Availability source 'Kiko Mauigoa' was not on current roster; ignored.
+    Availability source 'Le'Veon Moss' was not on current roster; ignored.
+    Availability source 'Travis Hunter (CB)' was not on current roster; ignored.
+    Availability source 'Trinidad Chambliss' was not on current roster; ignored.
+    Availability source 'Jameson Geers' was not on current roster; ignored.
+rows only in old: 0 | only in new: 0
+rows moved > 0.05 pts or status changed: 46; by team: {'LA': 13, 'SF': 12, 'PIT': 7, 'CHI': 3, 'GB': 2, 'MIA': 2, 'NO': 2, 'SEA': 2, 'CIN': 1, 'DAL': 1, 'KC': 1, 'ARI': 0, 'ATL': 0, 'BAL': 0, 'BUF': 0, 'CAR': 0, 'CLE': 0, 'DEN': 0, 'DET': 0, 'HOU': 0, 'IND': 0, 'JAX': 0, 'LAC': 0, 'LV': 0, 'MIN': 0, 'NE': 0, 'NYG': 0, 'NYJ': 0, 'PHI': 0, 'TB': 0, 'TEN': 0, 'WAS': 0}
+                              old pts  new pts  delta old status          new status
+Player              Pos Team                                                        
+Terrance Ferguson   TE  LA        4.7      0.0   -4.7                            Out
+Davis Allen         TE  LA        4.5      0.0   -4.5                            Out
+Tutu Atwell         WR  LA        4.1      5.3    1.2                               
+Christian Kirk      WR  SF        1.2      0.0   -1.2                            Out
+Brandon Smith       WR  PIT       2.1      1.0   -1.1                               
+Colby Parkinson     TE  LA        9.9     11.0    1.1                               
+Xavier Smith        WR  LA        3.7      4.8    1.1                               
+CJ Daniels          WR  LA        1.4      2.4    1.0                               
+Kyren Williams      RB  LA       13.2     12.4   -0.8             Questionable (93%)
+Tyler Higbee        TE  LA        7.7      8.4    0.7             Questionable (94%)
+Brennan Presley     WR  LA        0.0      0.6    0.6                               
+Jake Tonges         TE  SF        0.5      0.0   -0.5                            Out
+De'Zhaun Stribling  WR  SF        0.5      0.0   -0.5                            Out
+Jared Wayne         WR  MIA       1.6      1.3   -0.3                               
+Jordan Whittington  WR  LA        0.3      0.0   -0.3                            Out
+Jordan Watkins      WR  SF        4.5      4.8    0.3                               
+Jalen Tolbert       WR  MIA       3.0      3.3    0.3                               
+Konata Mumpfield    WR  LA        9.2      9.4    0.2                               
+Stephen Carlson     TE  CHI       0.2      0.0   -0.2                               
+Nick Kallerup       TE  SEA       0.2      0.0   -0.2                               
+Max Klare           TE  LA        0.2      0.4    0.2                               
+Jordan James        RB  SF        0.6      0.4   -0.2                               
+Mike Evans          WR  SF       11.0     11.2    0.2                               
+George Kittle       TE  SF       13.7     13.8    0.1                               
+Jaxon Smith-Njigba  WR  SEA      23.4     23.5    0.1                               
+Jordyn Tyson        WR  NO        9.7      9.8    0.1                               
+Brandin Cooks       WR  SF        2.0      2.1    0.1                               
+Drake Dabney        TE  GB        0.1      0.0   -0.1                               
+Malik Turner        WR  SF        0.1      0.0   -0.1                               
+Cedric Tillman      WR  NO        0.1      0.2    0.1                               
+Cam Grandy          TE  CIN       0.0      0.1    0.1                               
+Josh Whyle          TE  GB        0.1      0.0   -0.1                            Out
+James Mitchell      TE  DAL       0.5      0.4   -0.1                               
+DK Metcalf          WR  PIT       9.0      9.1    0.1                               
+Jaylen Warren       RB  PIT      12.5     12.6    0.1                               
+Rome Odunze         WR  CHI      12.5     12.6    0.1                               
+Colston Loveland    TE  CHI       9.9     10.0    0.1                               
+Germie Bernard      WR  PIT       8.9      9.0    0.1                               
+Michael Pittman     WR  PIT       7.7      7.8    0.1                               
+Rico Dowdle         RB  PIT       8.8      8.9    0.1                               
+Keenan Allen        WR  SF        8.3      8.4    0.1                               
+Pat Freiermuth      TE  PIT       7.0      7.1    0.1                               
+Deebo Samuel Sr.    WR  SF        8.0      8.1    0.1                               
+Christian McCaffrey RB  SF       21.3     21.4    0.1                               
+Jared Wiley         TE  KC        0.0      0.0    0.0                            Out
+Dean Connors        RB  LA        0.0      0.0    0.0                            Out
+done Thu 12/03/2026 13:06:29.29 

@@ -52,7 +52,7 @@ Ranked by expected accuracy gain for the rest of 2026 (weeks 13-17), then by cos
 
 | rank | item | why this rank | size |
 |---|---|---|---|
-| 1 | **Fix what the 2026-12-03 whole-model audit found** (`docs/whole_model_audit_2026-12-03.md`, 14 findings, ranked). In order: (1) LAR/JAC injury tags never match LA/JAX, so every Rams/Jaguars Out tag has been ignored all season; (2) silent-game rows have no player ID, so 13 players' tags read "ambiguous" and are dropped; (3) saved PrizePicks/Underdog files of any age feed the market numbers; (4) the stat recal gate reads the selected scoring mode; (5) Market Proj Pts fills unpriced stats from the pre-recal line; (6) a QB1 fill-in saved for this week is dropped early in the week (your call) | Correctness comes before accuracy work. 1 and 2 matter for this week's boards. | small each |
+| 1 | **Fix what the 2026-12-03 whole-model audit found** (`docs/whole_model_audit_2026-12-03.md`, 14 findings, ranked). In order: (1) FIXED 12-03: LAR/JAC injury tags never matched LA/JAX, so every Rams/Jaguars Out tag was ignored all season; (2) FIXED 12-03: silent-game rows had no player ID, so 13 players' tags read "ambiguous" and were dropped; (3) saved PrizePicks/Underdog files of any age feed the market numbers; (4) the stat recal gate reads the selected scoring mode; (5) Market Proj Pts fills unpriced stats from the pre-recal line; (6) a QB1 fill-in saved for this week is dropped early in the week (your call) | Correctness comes before accuracy work. 1 and 2 matter for this week's boards. | small each |
 | 2 | **Re-check `v2_recal_pass_snap_trend` on 2026 weeks 11-12** | It shipped on weeks 3-10, and the route-rise gain it replaced sat in weeks 11-17. It needs each team's latest PFF weekly export, which now reaches week 12. Offline, about an hour. | small |
 | 3 | **TE level in 2026** | Weeks 3-10 START-TE bias is +1.06, against -0.35 in 2024-2025; the top 12 TEs run about 1.4 points a game over, mostly receiving yards. TE capacity relief (0.75) and receiving coherence both push TE yards up. Find the stage first (read-only), then decide whether a flag is worth it. | small read |
 | 4 | **Backup QB line when the starter is out** | LV 2026 weeks 10 and 12. A team with no projected QB loses about 25% on its receivers through `v2_receiving_yards_coherence`, which helped on average across 36 harness team-weeks. The real gap is the missing QB2 line. | small-medium |
@@ -96,6 +96,8 @@ Data and process (not model flags):
   scheduled pulls), C1 (PROPS tab), A6 (per-stat level check in the scorecard), and D3 (end-of-season script).
 - **UI:** a re-injury note on Questionable WRs and RBs (5ffd789); in-table bars (d8dda4c).
 - **Fixes and cleanup:** the receiver vacancy split no longer depends on row order. Flag retirement waves 1-2 removed 49 off flags.
+  12-03 (whole-model audit 1-2): FantasyPros LAR/JAC tags now match LA/JAX; silent-game rows carry the player's IDs, so 13
+  players' tags no longer read "ambiguous" and silent-only prior seasons are no longer invisible.
 
 ## Tried, not implemented
 

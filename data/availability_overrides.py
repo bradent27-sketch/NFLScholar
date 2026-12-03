@@ -15,6 +15,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from data.odds_sources import standardize_team
 from data.player_aliases import canonical_player_key
 from data.utils import clean_name_exact, clean_name_for_merge
 
@@ -54,8 +55,11 @@ def _text(values: Any) -> pd.Series:
 
 
 def _team_key(values: Any) -> pd.Series:
+    """The app's team code for each value (FantasyPros writes LAR/JAC/WSH, nflverse LA/JAX/WAS): one shared alias table,
+    odds_sources.standardize_team. A code it can't resolve ("FA") stays as written, never blank - a blank team means
+    "match on the name across the whole league" in _match_one."""
     series = _text(values).str.upper()
-    return series.replace({"OAK": "LV", "SD": "LAC", "STL": "LA"})
+    return series.map({code: standardize_team(code) or code for code in series.unique()})
 
 
 def _bool(value: Any) -> bool:

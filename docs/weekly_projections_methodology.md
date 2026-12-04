@@ -8574,6 +8574,9 @@ files (the week-10 slate) fed every weekly pull from 11-17 to 12-02. The market 
   the skipped file.
 - **Re-score** (`.sweeps/audit_2026-12-03/fix3_rescore.txt`, ledger untouched). Weeks 11-12's market was mostly those stale
   lines: without them, players with a full market line fall from about 100 to under 20 per board. Track Record pooled:
-  7.31 vs 7.00 (n 1388) as saved; 7.47 vs 7.12 (n 1201) without them. Whether the Track Record should drop those rows is
-  the user's call.
+  7.31 vs 7.00 (n 1388) as saved; 7.47 vs 7.12 (n 1201) without them.
 - Tests: 5 new, each failing on the old code. Suite 1122 passed.
+- **Track Record** (user: "Yes, drop them"). The five boards built on those lines (`ledger_scorecard.STALE_MARKET_FILES`,
+  every 2026 file checked in `fix3_stale_ledger_files.txt`) keep their model side, but their `Mkt ` columns are not scored.
+  The ledger files are untouched. Model 7.42 vs market 7.17 (n 1159, weeks 3-10 and 13). The page's "How this is scored"
+  names weeks 11 and 12. One new test; suite 1123 passed.

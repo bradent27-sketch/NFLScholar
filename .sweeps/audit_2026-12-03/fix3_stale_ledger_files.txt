@@ -1,0 +1,14 @@
+  2026_wk01_20260924T005412858004Z.parquet: no archived snapshot before it
+  2026_wk02_20260924T005632079740Z.parquet: no archived snapshot before it
+  2026_wk03_20260924T005901185673Z.parquet: no archived snapshot before it
+  STALE 2026_wk11_20261120T000132825816Z.parquet <- 2026_wk11_20261120T000030Z.json: PrizePicks, Underdog
+  STALE 2026_wk11_20261124T000201020325Z.parquet <- 2026_wk12_20261124T000047Z.json: PrizePicks, Underdog
+  STALE 2026_wk12_20261129T164647343795Z.parquet <- 2026_wk12_20261129T164526Z.json: PrizePicks, Underdog
+  STALE 2026_wk12_20261130T000621616657Z.parquet <- 2026_wk12_20261130T000526Z.json: PrizePicks, Underdog
+  STALE 2026_wk12_20261201T000154897580Z.parquet <- 2026_wk13_20261201T000037Z.json: PrizePicks, Underdog
+5 ledger files with a stale market side:
+    '2026_wk11_20261120T000132825816Z.parquet',
+    '2026_wk11_20261124T000201020325Z.parquet',
+    '2026_wk12_20261129T164647343795Z.parquet',
+    '2026_wk12_20261130T000621616657Z.parquet',
+    '2026_wk12_20261201T000154897580Z.parquet',

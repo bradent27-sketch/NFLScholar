@@ -94,6 +94,24 @@ def test_a_board_with_unknown_scoring_is_kept_and_counted(tmp_path):
     assert set(frame['Player']) == {'Known Guy', 'Odd Guy'}
 
 
+def test_a_board_built_on_stale_lines_keeps_its_model_but_not_its_market(tmp_path):
+    # whole-model audit finding 3 (2026-12-04): weeks 11-12 boards ran on week-10 pick'em lines, so their market side is
+    # not scored; the model side and every other file's market still are
+    stale_name = sorted(lsc.STALE_MARKET_FILES)[0]
+    stale = _row('Stale Guy', 'CCC', 12.0, '2026-10-10 12:00', market=11.0, **{'Mkt receptions': 5.0})
+    clean = _row('Clean Guy', 'CCC', 10.0, '2026-10-10 12:00', market=9.0, **{'Mkt receptions': 4.0})
+    pd.DataFrame([stale]).to_parquet(tmp_path / stale_name, index=False)
+    pd.DataFrame([clean]).to_parquet(tmp_path / '2026_wk05_clean.parquet', index=False)
+    stats = pd.DataFrame({'name': ['Stale Guy', 'Clean Guy'], 'week': [5, 5], 'receptions': [6, 3],
+                          'fantasy_points': [6.0, 8.0], 'fantasy_points_ppr': [12.0, 11.0], 'season_type': ['REG', 'REG']})
+    frame, _ = lsc.load_scored_ledger(2026, stats, 'name', SCHEDULE, ledger_dir=str(tmp_path))
+    frame = frame.set_index('Player')
+    assert frame.at['Stale Guy', 'model_pts'] == 12.0
+    assert np.isnan(frame.at['Stale Guy', 'market_pts']) and np.isnan(frame.at['Stale Guy', 'Mkt receptions'])
+    assert frame.at['Clean Guy', 'market_pts'] == 9.0 and frame.at['Clean Guy', 'Mkt receptions'] == 4.0
+    assert pd.read_parquet(tmp_path / stale_name).at[0, 'Mkt Market Pts'] == 11.0   # the file itself is not touched
+
+
 def _scored_frame():
     rng = np.random.default_rng(0)
     recs = []

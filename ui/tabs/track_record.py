@@ -323,3 +323,8 @@ def render():
             wk_text = ', '.join(str(w) for w in rebuilt_weeks)
             st.markdown(f"- **Not in the live record:** week(s) {wk_text} had no board saved before kickoff (rebuilt "
                         "afterwards from data up to that week), so they are left out above.")
+        stale_weeks = sorted({int(n.split('_')[1][2:]) for n in lsc.STALE_MARKET_FILES if n.startswith(f'{year}_')})
+        if stale_weeks:
+            st.markdown(f"- **Market not scored:** week(s) {', '.join(map(str, stale_weeks))} were saved with the "
+                        "previous week's PrizePicks/Underdog lines in their market numbers, so they are left out of every "
+                        "market comparison.")

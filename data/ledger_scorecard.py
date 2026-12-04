@@ -30,6 +30,15 @@ SCORING_MODES = ('Full PPR', 'Half-PPR', 'Standard')
 SOURCES = {'Model': 'model_pts', 'Market': 'market_pts', 'FantasyPros': 'fp_pts'}
 # market / FantasyPros column per projected stat in the ledger
 BENCHMARK_STAT_COLS = {'Market': 'Mkt {}', 'FantasyPros': 'FP {}'}
+# Ledger boards whose market side came from a snapshot that read a saved PrizePicks/Underdog file from an earlier slate
+# (whole-model audit finding 3; .sweeps/audit_2026-12-03/fix3_stale_ledger_files.txt checks every 2026 file): weeks
+# 11-12 of 2026 ran on the week-10 pick'em lines. Their 'Mkt ' columns are not scored (user, 2026-12-04: "drop them");
+# the files themselves stay as written. data.odds_weekly skips such saved files since 2026-12-04, so the list is closed.
+STALE_MARKET_FILES = frozenset({
+    '2026_wk11_20261120T000132825816Z.parquet', '2026_wk11_20261124T000201020325Z.parquet',
+    '2026_wk12_20261129T164647343795Z.parquet', '2026_wk12_20261130T000621616657Z.parquet',
+    '2026_wk12_20261201T000154897580Z.parquet',
+})
 
 
 def ledger_years(ledger_dir=LEDGER_DIR):
@@ -133,6 +142,8 @@ def load_scored_ledger(year, stats_df, name_col, schedule, ledger_dir=LEDGER_DIR
             continue
         if f.empty or 'week' not in f.columns:
             continue
+        if os.path.basename(path) in STALE_MARKET_FILES:
+            f.loc[:, [c for c in f.columns if c.startswith('Mkt ')]] = np.nan
         mode = infer_scoring(f)
         modes.append(mode)
         f['_scoring'] = mode

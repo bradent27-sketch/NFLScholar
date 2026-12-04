@@ -88,6 +88,7 @@ Tuesday at 14:20 UTC.
 - The status carries `stale_saved_at`, and the scheduled pull's log names the skipped file.
 - If the schedule can't date the file, it is not used.
 - 5 tests, each failing on the old code. Re-score: see the fixes note at the end.
+- The Track Record no longer scores the market side of the five boards built on those lines (user, 12-04: "drop them").
 
 **What happens.** In `data/odds_weekly.fetch_weekly_props`, a saved PrizePicks or Underdog payload always wins over a live fetch,
 and nothing checks its age or which week's slate it holds.
@@ -315,3 +316,15 @@ the snapshot it was built from, and the market rebuilt with and without the stal
   The gap barely moves; mainly, weeks 11-12 stop counting (114 and 115 paired rows -> 21 each).
 - **Caveat.** This is a counterfactual. With the guard, Underdog would have gone live for that week's lines, and nobody
   archived those.
+
+**Finding 3, the Track Record drops those boards' market side** (2026-12-04, user: "Yes, drop them"):
+- **Which boards.** `fix3_stale_ledger_files.txt` checks every 2026 ledger file against the snapshot it was built from. Only
+  the five weeks 11-12 files read stale books. They are listed in `ledger_scorecard.STALE_MARKET_FILES`, and their `Mkt `
+  columns are blanked when the Track Record loads them. The files themselves are untouched. The list is closed: the pull has
+  skipped such files since 12-04.
+- **Page.** "How this is scored" says weeks 11 and 12 are left out of every market comparison.
+- **New Track Record** (`fix3_track_record.txt`): model 7.42 vs market 7.17 (n 1159, weeks 3-10 and 13), 0 of 9 weeks closer,
+  ranking 67.1% vs 68.8%. This matches the page, checked on a test port.
+- **Found on the way (not fixed).** Weeks 11-12 have no FantasyPros side either: those five boards carry no `FP ` columns.
+  The scheduled refresh copies FantasyPros numbers from an earlier board of the same week, and no board in those weeks had a
+  FantasyPros pull. Weeks 10 and 13 have about 430 rows each.

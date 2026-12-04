@@ -8593,4 +8593,21 @@ numbers: the refresh only copied them from an earlier board of the week, and onl
 - **Checks.** One new test covers the fresh pull, the budget skip, a failed pull and no key. Suite 1124 passed. A live pull
   for week 13 returned 590 players, and 444 of 525 board rows took a number.
 - **Found, not fixed.** The ledger's FantasyPros join is exact-name only. Suffixed names (Patrick Mahomes II, James Cook
-  III, Michael Pittman Jr., Kyle Pitts Sr.) never match: 12 players, 7 of them startable.
+  III, Michael Pittman Jr., Kyle Pitts Sr.) never match: 12 players, 7 of them startable. Fixed in the next entry.
+
+### 2026-12-04 - FIXED: the ledger's FantasyPros join drops suffixed names (no projection moves)
+User: "Yes, fix the join". `build_ledger_frame` joined FantasyPros on the exact name only, while Weekly Rankings shows
+FantasyPros through the app's two-pass match (exact, then suffix-stripped). Players FantasyPros writes with a suffix the
+board lacks therefore had a FantasyPros number on screen but not in the ledger, and no FantasyPros side in the Track Record
+all season.
+- **Fix.** An FP name with no exact board match takes the board name with the same suffix-stripped key, but only when that
+  key is unique on both sides (the guard `odds_projections` uses for the market). Two FantasyPros namesakes stay unmatched,
+  and an exact match is never displaced.
+- **Week 13** (`.sweeps/audit_2026-12-03/fp_suffix_join.txt`, a live pull, nothing written). The new pass matches exactly
+  these 12: James Cook III, Patrick Mahomes II, Aaron Jones Sr., Kyle Pitts Sr., KC Concepcion Jr., Travis Etienne Jr.,
+  Michael Pittman Jr., Pierre Strong Jr., David Sills V, Gregory Desrosiers Jr., Gardner Minshew II and Stetson Bennett
+  IV. Every one is the same player at the same position. Startable rows with a FantasyPros number go from 132 to 139 of
+  139.
+- **Not recoverable.** Boards already saved never stored those numbers, and the ledger is append-only. The FantasyPros
+  record gains these players from the next board on. The market join was already right.
+- Tests: 1 new (suffixes both ways, namesakes, exact first). Suite 1125 passed.

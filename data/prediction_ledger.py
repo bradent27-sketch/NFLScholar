@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 
 from data import prop_probability as pp
-from data.utils import clean_name_exact
+from data.utils import clean_name_exact, clean_name_for_merge
 from data.weekly_median import attach_medians
 
 LEDGER_DIR = os.path.join('data', 'ledger')
@@ -219,6 +219,17 @@ def build_ledger_frame(year, week, model_df, market_df=None, fp_weekly=None, fea
         fp = fp_weekly[['Player'] + fp_pts_cols + fp_stat_cols].copy()
         fp = fp.rename(columns={c: f'FP {c}' for c in fp_stat_cols})
         fp['_key'] = clean_name_exact(fp['Player'])
+        # FantasyPros writes suffixes the board doesn't ("Patrick Mahomes II", "Kyle Pitts Sr."): 7 of 139 startable a week
+        # in 2026, missing from every FantasyPros comparison until 2026-12-04. A FantasyPros name with no exact match takes
+        # the board name with the same suffix-stripped key, when that key is unique on both sides (the app's two-tier match,
+        # as Weekly Rankings shows FantasyPros; the uniqueness guard as in odds_projections' market match).
+        board_loose = clean_name_for_merge(out['Player'])
+        fp_loose = clean_name_for_merge(fp['Player'])
+        board_counts = board_loose.value_counts()
+        to_board = {lo: ex for lo, ex in zip(board_loose, out['_key']) if board_counts[lo] == 1}
+        loose_tier = (~fp['_key'].isin(set(out['_key'])) & fp_loose.map(fp_loose.value_counts()).eq(1)
+                      & fp_loose.isin(list(to_board)))
+        fp.loc[loose_tier, '_key'] = fp_loose[loose_tier].map(to_board)
         fp = fp.drop(columns=['Player']).drop_duplicates(subset=['_key'])
         out = out.merge(fp, on='_key', how='left')
 

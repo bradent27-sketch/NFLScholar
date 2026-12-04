@@ -334,6 +334,13 @@ the snapshot it was built from, and the market rebuilt with and without the stal
   - Their numbers move during the week. In week 10, 323 of 413 players moved between Tuesday's and Friday's pulls. In week
     13, 288 of 440 players moved between Wednesday's pull and Friday's live check.
   - With no key, under 4 calls left, or a failed pull, the log says why and the board keeps the previous board's numbers.
-- **Found on the way (not fixed).** The ledger joins FantasyPros on the exact name. FantasyPros writes "Patrick Mahomes II",
+- **Found on the way.** The ledger joins FantasyPros on the exact name. FantasyPros writes "Patrick Mahomes II",
   "James Cook III" and "Michael Pittman Jr.", so 12 board players (7 of 139 startable in week 13) never get a FantasyPros
   number. They are missing from every FantasyPros comparison this season.
+  **FIXED 2026-12-04** (user: "Yes, fix the join"):
+  - `prediction_ledger.build_ledger_frame` adds the app's suffix-stripped second pass. It applies only when the stripped
+    name is unique on both sides.
+  - Week 13 (`fp_suffix_join.txt`): all 12 match the right player, with no position mismatch. Startable coverage goes from
+    132 to 139 of 139.
+  - The market join was already right (its names come mapped to the board).
+  - Boards already saved stay as written: they never stored those numbers.

@@ -79,6 +79,22 @@ def test_build_ledger_frame_merges_market_and_fp_by_name():
     assert row['rushing_yards'] == 70.0
 
 
+def test_fantasypros_suffixed_names_reach_the_board_unless_ambiguous():
+    # 2026-12-04: FantasyPros writes "Patrick Mahomes II" / "Kyle Pitts Sr.", the board "Patrick Mahomes" / "Kyle Pitts";
+    # the exact-name join dropped them (7 of 139 startable a week). A namesake pair on either side stays unmatched.
+    model = pd.DataFrame({'Player': ['Patrick Mahomes', 'Kyle Pitts', 'Byron Murphy', 'Marvin Harrison Jr.', 'Odd Name',
+                                     'Brian Thomas Jr.'],
+                          'Pos': ['QB', 'TE', 'WR', 'WR', 'RB', 'WR'], 'Model Proj Pts': [18.0, 9.0, 5.0, 12.0, 3.0, 14.0]})
+    fp = pd.DataFrame({'Player': ['Patrick Mahomes II', 'Kyle Pitts Sr.', 'Byron Murphy II', 'Byron Murphy III',
+                                  'Marvin Harrison Jr.', 'Marvin Harrison', 'Odd Name', 'Brian Thomas'],
+                       'FP Proj Pts PPR': [19.0, 8.5, 1.0, 2.0, 11.0, 99.0, 2.5, 13.0]})
+    out = pl.build_ledger_frame(2026, 13, model, fp_weekly=fp).set_index('Player')['FP Proj Pts PPR']
+    assert out['Patrick Mahomes'] == 19.0 and out['Kyle Pitts'] == 8.5 and out['Odd Name'] == 2.5
+    assert out['Brian Thomas Jr.'] == 13.0             # the suffix on the board's side instead
+    assert np.isnan(out['Byron Murphy'])               # two FantasyPros namesakes: no guess
+    assert out['Marvin Harrison Jr.'] == 11.0          # an exact match is never displaced by a loose one
+
+
 def test_build_ledger_frame_tolerates_missing_market_and_fp():
     out = pl.build_ledger_frame(2026, 3, _model_df(), market_df=pd.DataFrame(), fp_weekly=None)
     assert len(out) == 2

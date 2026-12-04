@@ -1,0 +1,17 @@
+2026_wk13_20261204T000151207427Z.parquet: 525 rows; FantasyPros number on 444 by exact name, 456 with the suffix tier
+            Player                fp_name Pos Team  Model Proj Pts
+        James Cook         James Cook III  RB  BUF            17.2
+   Patrick Mahomes     Patrick Mahomes II  QB   KC            16.6
+       Aaron Jones        Aaron Jones Sr.  RB  MIN            11.3
+        Kyle Pitts         Kyle Pitts Sr.  TE  ATL            10.2
+     KC Concepcion      KC Concepcion Jr.  WR  CLE             9.5
+    Travis Etienne     Travis Etienne Jr.  RB   NO             8.6
+   Michael Pittman    Michael Pittman Jr.  WR  PIT             7.8
+     Pierre Strong      Pierre Strong Jr.  RB   GB             2.1
+       David Sills          David Sills V  WR   TB             0.6
+Gregory Desrosiers Gregory Desrosiers Jr.  RB  NYG             0.2
+   Gardner Minshew     Gardner Minshew II  QB  ARI             0.0
+   Stetson Bennett     Stetson Bennett IV  QB   LA             0.0
+position mismatches: none
+startable rows with a FantasyPros number: 139 of 139 (exact only: 132)
+startable still without one: []

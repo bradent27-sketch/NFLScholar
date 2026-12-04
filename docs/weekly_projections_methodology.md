@@ -8580,3 +8580,17 @@ files (the week-10 slate) fed every weekly pull from 11-17 to 12-02. The market 
   every 2026 file checked in `fix3_stale_ledger_files.txt`) keep their model side, but their `Mkt ` columns are not scored.
   The ledger files are untouched. Model 7.42 vs market 7.17 (n 1159, weeks 3-10 and 13). The page's "How this is scored"
   names weeks 11 and 12. One new test; suite 1123 passed.
+
+### 2026-12-04 - The scheduled refresh pulls FantasyPros' weekly projections every time (no projection moves)
+User: "Yes, add the pull", then "Every refresh" (over "only when missing"). The weeks 11-12 boards had no FantasyPros
+numbers: the refresh only copied them from an earlier board of the week, and only the app's 4-call button pulled them.
+- **Why every refresh.** A copied pull goes stale. In week 10, 323 of 413 players moved between Tuesday's and Friday's
+  pulls, by up to 13 points. In week 13, 288 of 440 moved between Wednesday's pull and Friday. The record scores each player
+  from his last board before kickoff, so FantasyPros should be as fresh as the model and the market on that board.
+- **How.** `scripts/refresh_pre_kickoff.fp_weekly_for`: 4 calls per refresh, about 24 a week against the 500/day cap. With
+  no key, under 4 calls left today, or a failed pull, the log says why and the board keeps the previous board's numbers. A
+  position that fails is named in the log.
+- **Checks.** One new test covers the fresh pull, the budget skip, a failed pull and no key. Suite 1124 passed. A live pull
+  for week 13 returned 590 players, and 444 of 525 board rows took a number.
+- **Found, not fixed.** The ledger's FantasyPros join is exact-name only. Suffixed names (Patrick Mahomes II, James Cook
+  III, Michael Pittman Jr., Kyle Pitts Sr.) never match: 12 players, 7 of them startable.

@@ -179,6 +179,39 @@ def test_refresh_fp_weekly_and_what_moved():
     assert r.what_moved(before, before) == ''
 
 
+def test_refresh_pulls_fantasypros_fresh_and_keeps_the_last_board_when_it_cannot(monkeypatch):
+    # 2026-12-04: weeks 11-12 boards had no FantasyPros numbers (the refresh only copied them from an app-pulled board), and a
+    # copied pull could be days old by Sunday. Every refresh now pulls; a pull that can't run says why and keeps the last board's.
+    from data import draft_sources as ds
+    r = _refresh_module()
+    prev = pd.DataFrame({'Player': ['A'], 'FP Proj Pts PPR': [9.0], 'FP receptions': [4.0]})
+    fresh = pd.DataFrame({'Player': ['A'], 'Pos': ['WR'], 'Team': ['LA'], 'FP Proj Pts PPR': [12.0], 'receptions': [5.0]})
+    calls = []
+
+    def fetch(key, season, week):
+        calls.append((key, season, week))
+        return fresh, {'error': None, 'errors': {'TE': 'not authorized (403)'}}
+    monkeypatch.setattr(ds, 'get_fantasypros_api_key', lambda: ('k', 'secrets'))
+    monkeypatch.setattr(ds, 'fantasypros_effective_limit', lambda: (500, 10, 'day'))
+    monkeypatch.setattr(ds, 'fetch_fantasypros_weekly_projections', fetch)
+    fp, note = r.fp_weekly_for(2026, 14, 'data/ledger/2026_wk14_x.parquet', prev)
+    assert fp is fresh and calls == [('k', 2026, 14)] and note == 'FantasyPros weekly pull: 1 players (TE failed)'
+
+    monkeypatch.setattr(ds, 'fantasypros_effective_limit', lambda: (500, 497, 'day'))     # 4 calls would pass the cap
+    fp, note = r.fp_weekly_for(2026, 14, 'data/ledger/2026_wk14_x.parquet', prev)
+    assert len(calls) == 1 and fp['FP Proj Pts PPR'].tolist() == [9.0] and fp['receptions'].tolist() == [4.0]
+    assert note == 'FantasyPros weekly pull skipped (497 of 500 calls used this day); kept the numbers of 2026_wk14_x.parquet'
+
+    monkeypatch.setattr(ds, 'fantasypros_effective_limit', lambda: (500, 10, 'day'))
+    monkeypatch.setattr(ds, 'fetch_fantasypros_weekly_projections',
+                        lambda *a: (pd.DataFrame(), {'error': 'rate limited (429)'}))
+    fp, note = r.fp_weekly_for(2026, 14, None, None)
+    assert fp is None and note == 'FantasyPros weekly pull skipped (failed: rate limited (429)); no FantasyPros numbers on this board'
+
+    monkeypatch.setattr(ds, 'get_fantasypros_api_key', lambda: (None, None))
+    assert r.fp_weekly_for(2026, 14, None, None)[1].startswith('FantasyPros weekly pull skipped (no key)')
+
+
 def test_pickem_break_evens_from_config():
     from data import pickem
     be = pickem.break_evens({'PrizePicks': {'power': {'2': 3.0, '6': 37.5}}})

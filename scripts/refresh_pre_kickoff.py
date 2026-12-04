@@ -8,8 +8,8 @@ to be whatever was built by hand, sometimes days before the game. This writes a 
   2. the FantasyPros injury pull for the week, when a key is saved (1 call of the 500/day cap);
   3. a forced pull of the free weekly books (data.odds_weekly.weekly_props, archived to external_data/props_archive);
   4. the board, built exactly as the app's Build board does (build_weekly_projections with board_inputs' fingerprint,
-     Full PPR), the market frame and prop history as the app builds them, the FantasyPros weekly columns carried over from the
-     week's previous ledger board (a new FP weekly pull costs 4 calls and is left to the app);
+     Full PPR), the market frame and prop history as the app builds them, and FantasyPros' weekly projections pulled fresh
+     (4 calls; fp_weekly_for);
   5. one ledger board (record_board; its one-per-hour throttle still holds) and .sweeps/scheduled/what_moved_wkNN.md: players
      whose points moved 1+ or a main stat 10%+ since the week's previous board.
 
@@ -45,6 +45,7 @@ MIN_FREE_GB = 4.0
 SCORING = 'Full PPR'
 MOVE_PTS, MOVE_STAT = 1.0, 0.10
 MOVE_STATS = ('passing_yards', 'rushing_yards', 'receptions', 'receiving_yards', 'targets', 'rushing_attempts')
+FP_WEEKLY_CALLS = 4     # one per position (QB/RB/WR/TE): data.draft_sources.fetch_fantasypros_weekly_projections
 
 
 def log(msg):
@@ -103,6 +104,31 @@ def fp_weekly_from(board):
     fp = board[['Player'] + pts + stats].rename(columns={c: c[3:] for c in stats})
     keep = fp[pts + [c[3:] for c in stats]].notna().any(axis=1)
     return fp[keep].reset_index(drop=True) if keep.any() else None
+
+
+def fp_weekly_for(year, week, prev_path, prev):
+    """(frame or None, log line): FantasyPros' weekly projections for this board, pulled fresh on every refresh (user,
+    2026-12-04), so the record compares FantasyPros as of the same time as the model and the market. Their numbers move
+    during the week: 2026 week 10, 323 of 413 players between Tuesday's and Friday's pulls, by up to 13 points. Weeks 11-12
+    had no FantasyPros numbers at all, because only an app pull put them on a board. Without a key, with fewer than 4
+    calls left today, or when the pull fails, the log says so and the board keeps the week's previous board's numbers."""
+    from data.draft_sources import (fantasypros_effective_limit, fetch_fantasypros_weekly_projections,
+                                    get_fantasypros_api_key)
+    key, _src = get_fantasypros_api_key()
+    limit, used, window = fantasypros_effective_limit()
+    if not key:
+        why = 'no key'
+    elif used + FP_WEEKLY_CALLS > limit:
+        why = f'{used} of {limit} calls used this {window}'
+    else:
+        df, meta = fetch_fantasypros_weekly_projections(key, year, week)
+        if not df.empty:
+            failed = f" ({', '.join(sorted(meta['errors']))} failed)" if meta.get('errors') else ''
+            return df, f'FantasyPros weekly pull: {len(df)} players{failed}'
+        why = f"failed: {meta.get('error')}"
+    kept = fp_weekly_from(prev)
+    tail = f'kept the numbers of {os.path.basename(prev_path)}' if kept is not None else 'no FantasyPros numbers on this board'
+    return kept, f'FantasyPros weekly pull skipped ({why}); {tail}'
 
 
 def what_moved(before, after):
@@ -174,6 +200,9 @@ def refresh(year, week):
     log(injury_pull(year, week))
     props, meta = weekly_props(force=True)
     log(f"props pull: {len(props)} rows{' (stale)' if meta.get('stale') else ''}")
+    prev_path, prev = previous_board(year, week)
+    fp_weekly, fp_note = fp_weekly_for(year, week, prev_path, prev)
+    log(fp_note)
     board, _meta = build_weekly_projections(year, week, SCORING, availability_fingerprint=board_inputs(year, week)[0])
     if board is None or board.empty:
         log(f'{year} week {week}: the board came back empty; nothing recorded')
@@ -186,8 +215,7 @@ def refresh(year, week):
     except Exception:
         prior, prior_name_col = None, None
     history = player_history(stats_df, name_col, int(week), prior, prior_name_col) if len(market) else None
-    prev_path, prev = previous_board(year, week)
-    path = record_board(year, week, board, market_df=market if len(market) else None, fp_weekly=fp_weekly_from(prev),
+    path = record_board(year, week, board, market_df=market if len(market) else None, fp_weekly=fp_weekly,
                         feats=DEFAULT_FEATURES, scoring=SCORING, history=history)
     if path and path == prev_path:
         log(f'{year} week {week}: a board from under an hour ago already stands ({os.path.basename(path)}); not rewritten')

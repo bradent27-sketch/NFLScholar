@@ -325,6 +325,15 @@ the snapshot it was built from, and the market rebuilt with and without the stal
 - **Page.** "How this is scored" says weeks 11 and 12 are left out of every market comparison.
 - **New Track Record** (`fix3_track_record.txt`): model 7.42 vs market 7.17 (n 1159, weeks 3-10 and 13), 0 of 9 weeks closer,
   ranking 67.1% vs 68.8%. This matches the page, checked on a test port.
-- **Found on the way (not fixed).** Weeks 11-12 have no FantasyPros side either: those five boards carry no `FP ` columns.
+- **Found on the way.** Weeks 11-12 have no FantasyPros side either: those five boards carry no `FP ` columns.
   The scheduled refresh copies FantasyPros numbers from an earlier board of the same week, and no board in those weeks had a
   FantasyPros pull. Weeks 10 and 13 have about 430 rows each.
+  **FIXED 2026-12-04** (user: "Yes, add the pull", then "Every refresh"):
+  - `scripts/refresh_pre_kickoff.fp_weekly_for` pulls FantasyPros' weekly projections on every refresh, at 4 calls each
+    (about 24 a week against the 500/day cap).
+  - Their numbers move during the week. In week 10, 323 of 413 players moved between Tuesday's and Friday's pulls. In week
+    13, 288 of 440 players moved between Wednesday's pull and Friday's live check.
+  - With no key, under 4 calls left, or a failed pull, the log says why and the board keeps the previous board's numbers.
+- **Found on the way (not fixed).** The ledger joins FantasyPros on the exact name. FantasyPros writes "Patrick Mahomes II",
+  "James Cook III" and "Michael Pittman Jr.", so 12 board players (7 of 139 startable in week 13) never get a FantasyPros
+  number. They are missing from every FantasyPros comparison this season.

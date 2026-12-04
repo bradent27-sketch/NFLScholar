@@ -43,7 +43,8 @@ from data.odds_sources import (
 )
 
 # Where a saved payload for each weekly book comes from, when there is one.
-# A saved file WINS over the live fetch, for the same reason it does on the
+# A saved file from this slate (fetch_weekly_props / slate_start; an older one
+# is skipped) WINS over the live fetch, for the same reason it does on the
 # season side: it is a deliberate act by someone who has just looked at that
 # board, and it is the path that keeps working when a book refuses us.
 #
@@ -134,6 +135,31 @@ def snapshot_is_for_week(fetched_at, year, week):
     except Exception:
         return True
     return fetched_at >= posting_anchor(first_game)
+
+
+def slate_start(now=None):
+    """When the slate on the books at ``now`` began: the kickoff of the last game of the latest regular-season week whose
+    games have all kicked off by ``now`` (usually that week's Monday night game). A saved book file written before it
+    holds a week that is over. None when no schedule answers.
+
+    Not posting_anchor (Tuesday 15:00 UTC): that is when to refetch, and a pick'em board saved Tuesday morning after
+    Monday night already holds the new slate (2026-11-10 14:20 UTC)."""
+    from data.ledger_scorecard import kickoffs_utc
+    from data.loaders import load_schedule
+    now = pd.Timestamp(now or datetime.datetime.now(datetime.timezone.utc))
+    latest = None
+    for season in (now.year, now.year - 1):
+        sched = load_schedule(season)
+        if sched is None or not {'week', 'gameday', 'gametime', 'home_team', 'away_team'}.issubset(sched.columns):
+            continue
+        kickoffs = pd.Series(kickoffs_utc(sched))
+        if kickoffs.empty:
+            continue
+        week_last = kickoffs.groupby(level=0).max()     # keys are (week, team): each week's final kickoff
+        done = week_last[week_last <= now]
+        if len(done) and (latest is None or done.max() > latest):
+            latest = done.max()
+    return latest
 
 
 def _parse_time(value):
@@ -308,24 +334,42 @@ def saved_payload_time(saved_key):
         return None
 
 
-def fetch_weekly_props(books=WEEKLY_BOOKS):
+def fetch_weekly_props(books=WEEKLY_BOOKS, now=None):
     """
     One pull of every free book's weekly board. Returns (props, status).
 
     A book that fails is reported and skipped rather than failing the pull.
     They are independent sources and two of three is a working slate.
+
+    A saved file written before this slate began (slate_start) is not read: it holds a week that is over. Until
+    2026-12-04 it always won, and the 11-13 PrizePicks/Underdog files (week 10) fed the week-11 and week-12 market
+    numbers (whole-model audit finding 3). The book then goes live like a book with no file; its status says why
+    (``stale_saved_at``, and in ``error`` when live has nothing either).
     """
     status, frames = {}, []
+    boundary, boundary_read = None, False
     for name in books:
         props, err, source = _empty_props(), None, ''
 
         saved_key, parser = WEEKLY_SAVED_SOURCES.get(name, (None, None))
         payload = load_saved_book_payload(saved_key) if saved_key else None
-        saved_at = None
+        saved_at, stale_note, stale_saved_at = None, None, None
+        if payload is not None:
+            saved_at = saved_payload_time(saved_key)
+            if not boundary_read:
+                boundary, boundary_read = slate_start(now), True
+            written = _parse_time(saved_at)
+            if boundary is None or written is None:
+                stale_note = ("can't tell whether your saved file is from this slate (no schedule or no file date), "
+                              "so it was not used")
+            elif written < boundary:
+                stale_note = (f"your saved file ({written:%b %d}) is from an earlier slate (last week's final game kicked "
+                              f"off {boundary:%b %d}); save this week's board")
+            if stale_note:
+                payload, stale_saved_at, saved_at = None, saved_at, None
         if payload is not None:
             props, err = parser(payload)
             source = 'your saved payload'
-            saved_at = saved_payload_time(saved_key)
 
         # Only go to the network when there is no file to read. A saved
         # payload is there precisely because the live path did not work.
@@ -352,8 +396,12 @@ def fetch_weekly_props(books=WEEKLY_BOOKS):
 
         if not props.empty:
             props = props[props['period'] == 'game']
+        if stale_note and props.empty:
+            err = stale_note + (f'. Live: {err}' if err else '')
         status[name] = {'rows': int(len(props)), 'error': err, 'source': source,
                         'players': int(props['player'].nunique()) if not props.empty else 0}
+        if stale_saved_at is not None:
+            status[name]['stale_saved_at'] = stale_saved_at
         if saved_at is not None:
             # 2026-11-11 (audit B6): when the saved payload was written. A scheduled pull re-reads the same file until a new one
             # is saved, so its lines are as old as the file, not the pull; data.prop_record dates them by this.
@@ -390,7 +438,7 @@ def weekly_props(force=False, books=WEEKLY_BOOKS, path=WEEKLY_SNAPSHOT_PATH, now
             if hasattr(_fetcher, 'clear'):
                 _fetcher.clear()
 
-    props, status = fetch_weekly_props(books)
+    props, status = fetch_weekly_props(books, now)
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     if props.empty:
         # Nothing came back. A stale snapshot beats a blank tab, as long as

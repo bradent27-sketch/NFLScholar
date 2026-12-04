@@ -79,6 +79,16 @@ row when an ID row exists for the same team and name.
 
 ### 3. Old PrizePicks/Underdog files feed the current week's market numbers (data entry, HIGH for the market benchmark)
 
+**FIXED 2026-12-04.** `fetch_weekly_props` no longer reads a saved file (PrizePicks, Underdog or DraftKings) written before
+the current slate began. The new `odds_weekly.slate_start` dates the slate from the kickoff of the previous week's final
+game. It replaces the Tuesday 15:00 UTC anchor I first planned, which would have thrown out the good 11-10 files saved
+Tuesday at 14:20 UTC.
+- A skipped book goes live. When live has nothing, its error says the file is from an earlier slate. This is what
+  PrizePicks will show, because Cloudflare blocks the live fetch.
+- The status carries `stale_saved_at`, and the scheduled pull's log names the skipped file.
+- If the schedule can't date the file, it is not used.
+- 5 tests, each failing on the old code. Re-score: see the fixes note at the end.
+
 **What happens.** In `data/odds_weekly.fetch_weekly_props`, a saved PrizePicks or Underdog payload always wins over a live fetch,
 and nothing checks its age or which week's slate it holds.
 - The files saved 2026-11-13 (the week-10 slate) were reused for both the week-11 and week-12 snapshots and stamped as those
@@ -280,3 +290,28 @@ PIT Brandon Smith (one silent 2025 game, no catch) drops 2.1 -> 1.0.
   The new numbers are closer on 45 and the old on 40.
 - The biggest moves all go the right way: Ryan Miller 4.8 -> 1.3 (scored 2.4), Jared Wayne 2.6 -> 0.9 (scored 0).
 - Harness deltas from before 2026-12-03 now compare only with their own base, as after the 11-01 roster fix.
+
+**Finding 3, which past snapshots were stale** (`fix3_stale_payloads.txt`, the new rule applied to every archived pull):
+- 21 snapshots, all between 11-17 and 12-02 and all from the 11-13 files.
+- No other week of 2026 was affected.
+
+**Finding 3, re-score** (`fix3_rescore.txt`; read-only, the ledger is untouched). Each weeks 11-13 ledger file was matched to
+the snapshot it was built from, and the market rebuilt with and without the stale books:
+- **Matching.** Rebuilding with every book reproduces the ledger's `Mkt Market Pts` on 100% of rows, for all 8 files, so the
+  matching is right.
+- **Affected files.** All five week-11 and week-12 files used stale PrizePicks and Underdog lines. The three week-13 files did
+  not.
+- **Weeks 11-12 market was mostly those stale lines.** Without them, players with a full market line (coverage >= 0.9) fall
+  from 109 to 19 (week-11 board) and from 100 to 17 (week-12 board). DraftKings, Pinnacle and FanDuel alone price few
+  players fully.
+- **On the rows still priced,** the market number moves 0.4 to 0.8 points on average.
+- **Track Record** (pre-kickoff, startable, paired):
+
+| | paired rows | model RMSE | market RMSE | gap |
+|---|---|---|---|---|
+| ledger as saved | 1388 | 7.31 | 7.00 | 0.31 |
+| without the stale books | 1201 | 7.47 | 7.12 | 0.35 |
+
+  The gap barely moves; mainly, weeks 11-12 stop counting (114 and 115 paired rows -> 21 each).
+- **Caveat.** This is a counterfactual. With the guard, Underdog would have gone live for that week's lines, and nobody
+  archived those.

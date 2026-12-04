@@ -50,6 +50,8 @@ def describe_status(status, now=None):
                 src = f'saved file {age.total_seconds() / 3600:.0f}h old'
             except ValueError:
                 src = 'saved file'
+        if s.get('stale_saved_at'):
+            src += f", saved file from {str(s['stale_saved_at'])[:10]} skipped (earlier slate)"
         parts.append(f"{book} {s.get('rows', 0)} ({src}{'; ' + str(s['error'])[:60] if s.get('error') else ''})")
     return '; '.join(parts)
 

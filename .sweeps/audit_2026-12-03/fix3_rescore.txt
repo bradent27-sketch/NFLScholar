@@ -1,0 +1,28 @@
+== ledger files, their snapshot and the stale books in it
+  2026_wk11_20261120T000132825816Z.parquet (week 11, built 11-20 00:01Z) <- 2026_wk11_20261120T000030Z.json; stale: PrizePicks, Underdog; rebuild reproduces the ledger on 100% of 277 rows
+      scored rows from this file 263: market priced 109 -> 19; on rows priced both ways mean |change| 0.76, > 1 pt 4
+  2026_wk11_20261124T000201020325Z.parquet (week 11, built 11-24 00:02Z) <- 2026_wk12_20261124T000047Z.json; stale: PrizePicks, Underdog; rebuild reproduces the ledger on 100% of 273 rows
+      scored rows from this file 23: market priced 9 -> 2; on rows priced both ways mean |change| 0.40, > 1 pt 0
+  2026_wk12_20261129T164647343795Z.parquet (week 12, built 11-29 16:46Z) <- 2026_wk12_20261129T164526Z.json; stale: PrizePicks, Underdog; rebuild reproduces the ledger on 100% of 343 rows
+      scored rows from this file 192: market priced 100 -> 17; on rows priced both ways mean |change| 0.40, > 1 pt 2
+  2026_wk12_20261130T000621616657Z.parquet (week 12, built 11-30 00:06Z) <- 2026_wk12_20261130T000526Z.json; stale: PrizePicks, Underdog; rebuild reproduces the ledger on 100% of 327 rows
+      scored rows from this file 22: market priced 9 -> 2; on rows priced both ways mean |change| 0.70, > 1 pt 0
+  2026_wk12_20261201T000154897580Z.parquet (week 12, built 12-01 00:01Z) <- 2026_wk13_20261201T000037Z.json; stale: PrizePicks, Underdog; rebuild reproduces the ledger on 100% of 315 rows
+      scored rows from this file 133: market priced 30 -> 4; on rows priced both ways mean |change| 0.38, > 1 pt 0
+  2026_wk13_20261202T030412514590Z.parquet (week 13, built 12-02 03:04Z) <- 2026_wk13_20261202T030318Z.json; stale: none; rebuild reproduces the ledger on 100% of 289 rows
+  2026_wk13_20261202T125949681494Z.parquet (week 13, built 12-02 12:59Z) <- 2026_wk13_20261202T125842Z.json; stale: none; rebuild reproduces the ledger on 100% of 295 rows
+  2026_wk13_20261204T000151207427Z.parquet (week 13, built 12-04 00:01Z) <- 2026_wk13_20261204T000036Z.json; stale: none; rebuild reproduces the ledger on 100% of 299 rows
+
+== Track Record, model vs market (pre-kickoff, startable, paired)
+  ledger as saved:
+week    n  model_rmse  bench_rmse  model_bias  bench_bias
+  11  114       6.468       5.923      -0.371      -0.127
+  12  115       6.909       6.221      -0.868      -0.576
+  13   19       4.851       4.095       1.687       0.719
+ All 1388       7.309       7.001      -0.212      -0.131
+  without the stale books:
+week    n  model_rmse  bench_rmse  model_bias  bench_bias
+  11   21       8.135       5.372      -0.777      -0.334
+  12   21       8.911       5.510      -2.659      -0.083
+  13   19       4.851       4.095       1.687       0.719
+ All 1201       7.466       7.117      -0.187      -0.091

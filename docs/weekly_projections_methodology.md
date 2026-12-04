@@ -8561,3 +8561,19 @@ User: "Yes, fix 1-2" (`docs/whole_model_audit_2026-12-03.md`). Both are join bug
   mean abs error 3.47 -> 3.38 against actual points (new closer on 45, old on 40). Harness deltas from before 2026-12-03
   compare only with their own base. Not harnessed: a join fix, not a model change.
 - Tests: 3 new (team codes, an unresolvable code, silent-row identity); each fails on the old code. Suite 1117 passed.
+
+### 2026-12-04 - FIXED: a saved book file from an earlier slate no longer feeds the market (audit finding 3; no projection moves)
+User: "Yes, do 3". A saved PrizePicks/Underdog/DraftKings file always won over the live fetch, whatever its age. The 11-13
+files (the week-10 slate) fed every weekly pull from 11-17 to 12-02. The market columns, Market Proj Pts, the ledger's
+`Mkt Market Pts` and the pick'em PROPS rows all read them. The model's own numbers never did (no blend).
+- **Rule.** `fetch_weekly_props` skips a saved file written before `odds_weekly.slate_start`: the kickoff of the last game
+  of the latest week that has fully kicked off. Not `posting_anchor` (Tuesday 15:00 UTC), which answers "when to refetch",
+  and would have thrown out the good 11-10 files saved Tuesday at 14:20 UTC, after Monday night.
+- **What happens next.** The book goes live. When live has nothing (PrizePicks: Cloudflare), its error says the file is from
+  an earlier slate. A file the schedule can't date is not used. The status carries `stale_saved_at`, and the pull log names
+  the skipped file.
+- **Re-score** (`.sweeps/audit_2026-12-03/fix3_rescore.txt`, ledger untouched). Weeks 11-12's market was mostly those stale
+  lines: without them, players with a full market line fall from about 100 to under 20 per board. Track Record pooled:
+  7.31 vs 7.00 (n 1388) as saved; 7.47 vs 7.12 (n 1201) without them. Whether the Track Record should drop those rows is
+  the user's call.
+- Tests: 5 new, each failing on the old code. Suite 1122 passed.

@@ -8629,3 +8629,22 @@ and results: `docs/rain_adjustment_2026-12-05.md`.
   fantasy points, so the harness was not run. Wet forecasts are rare (about 8 a season), and a game-day forecast catches
   about half of the rain that falls. A day-ahead wet call held in 5 of 16 games.
 - Tests: 5 new (game window across midnight, missing hour, archive keys and refusal, live feed outage, wet-team cut).
+
+### 2026-12-06 - SHIPPED: v2_rain_adjustment, team passing yards and RB carries in wet games (DEFAULT_FEATURES = 89)
+User: "for the wet weather i want to add in passing yards and rb carries in, while the passing yards includes zero, i
+think that is a relatively clear movement, especially in a small sample". Details: `docs/rain_adjustment_2026-12-05.md`.
+- **What moves.** A game forecast at >= 1 mm over the 3 hours after kickoff. Team passing yards x0.941 (the QB's
+  passing yards and every RB/WR/TE's receiving yards, so coherence sees them cut alike) and RB carries x1.064, on the
+  finished stat line, scored by points-from-stat-line. Pass attempts and TDs are untouched.
+- **Evidence.** The pass-yards CI [0.852, 1.041] includes 1.0. It failed the rule set beforehand and ships on the
+  user's call.
+  - Out of sample, each 2022-2025 season left out: points RMSE 5.876 -> 5.862, QB passing yards 82.1 -> 80.9.
+  - 2026 weeks 3-10: points 5.49 -> 5.46, QB passing yards 86.9 -> 79.4.
+- **Feeds.**
+  - A live board reads the Open-Meteo forecast, cached 6 h. A game whose forecast cannot be read is left dry, with a
+    warning in the log.
+  - A finished week reads the archive of past forecasts. The newest finished week is fetched on first use.
+  - A schedule without game dates raises an error. The board unit tests stub the live forecast.
+- **Note.** The board's Precip column still reads only the hour ending at kickoff. WAS@TEN week 13 shows heavy_rain
+  there, but its game window is 0.7 mm (the rain ends around kickoff), so it gets no rain cut.
+- Tests: suite 1132 passed (the archive test now covers fetch-on-first-use and an unplayed week).

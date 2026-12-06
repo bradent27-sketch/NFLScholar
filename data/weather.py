@@ -521,18 +521,49 @@ def open_meteo_game_precip(lat: float, lon: float, kickoff_utc: _dt.datetime,
 
 
 GAME_PRECIP_ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache", "game_precip_archive.parquet")
+ARCHIVE_COLUMNS = ["game_id", "season", "week", "home_team", "away_team", "kickoff_utc", "precip_mm", "snow_cm"]
+
+
+def archive_rows(games: pd.DataFrame) -> pd.DataFrame:
+    """One archive row per outdoor game in ``games`` (schedule rows of played games): Open-Meteo's archived forecast over
+    the game window. Any failed request raises."""
+    rows = []
+    for _, g in games.iterrows():
+        if not game_is_outdoor(g):
+            continue
+        venue = game_venue(g)
+        if venue is None:
+            raise ValueError(f"{g['game_id']}: no venue coordinates - add the stadium to data/weather.py")
+        kickoff = _kickoff_utc(g)
+        precip_mm, snow_cm = open_meteo_game_precip(venue[1], venue[2], kickoff, OPEN_METEO_ARCHIVED_FORECAST)
+        rows.append({"game_id": g["game_id"], "season": int(g["season"]), "week": int(g["week"]),
+                     "home_team": g["home_team"], "away_team": g["away_team"], "kickoff_utc": kickoff,
+                     "precip_mm": precip_mm, "snow_cm": snow_cm})
+    return pd.DataFrame(rows, columns=ARCHIVE_COLUMNS)
+
+
+def save_archive(arch: pd.DataFrame) -> None:
+    """Write the whole archive through a temp file, so a board build reading it never sees half a file."""
+    tmp = GAME_PRECIP_ARCHIVE + ".tmp"
+    arch.sort_values(["season", "week", "game_id"]).to_parquet(tmp, index=False)
+    os.replace(tmp, GAME_PRECIP_ARCHIVE)
 
 
 def archived_game_precip(season: int, week: int) -> dict[str, float]:
-    """{team: archived forecast precipitation mm over the game window} for one played week's outdoor games. Indoor games
-    are not in the archive (there is no rain to read). Raises when the week was never archived."""
-    if not os.path.exists(GAME_PRECIP_ARCHIVE):
-        raise FileNotFoundError(f"{GAME_PRECIP_ARCHIVE} is missing - run: python scripts/build_precip_archive.py {season}")
-    arch = pd.read_parquet(GAME_PRECIP_ARCHIVE)
+    """{team: archived forecast precipitation mm over the game window} for one finished week's outdoor games. Indoor games
+    are not in the archive (there is no rain to read). A finished week not archived yet (the latest one) is fetched from
+    Open-Meteo's archive once and appended; a week with no played games raises."""
+    arch = (pd.read_parquet(GAME_PRECIP_ARCHIVE) if os.path.exists(GAME_PRECIP_ARCHIVE)
+            else pd.DataFrame(columns=ARCHIVE_COLUMNS))
     wk = arch[(arch["season"] == season) & (arch["week"] == week)]
     if wk.empty:
-        raise ValueError(f"{GAME_PRECIP_ARCHIVE} has no {season} week {week} games - run: "
-                         f"python scripts/build_precip_archive.py {season}")
+        from data.loaders import load_schedule
+        sched = load_schedule(season)
+        games = sched[(pd.to_numeric(sched["week"]) == week) & (sched["game_type"] == "REG") & sched["result"].notna()]
+        if games.empty:
+            raise ValueError(f"{season} week {week} has no played games to read archived rain for")
+        wk = archive_rows(games)
+        save_archive(pd.concat([arch, wk], ignore_index=True) if not arch.empty else wk)
     out = dict(zip(wk["home_team"], wk["precip_mm"].astype(float)))
     out.update(zip(wk["away_team"], wk["precip_mm"].astype(float)))
     return out
@@ -542,6 +573,10 @@ def forecast_game_precip(schedule_df: pd.DataFrame, week: int, use_cache: bool =
     """{team: forecast precipitation mm over the game window} for a live week's outdoor games (Open-Meteo, cached 6 h like
     the wind). A game whose forecast cannot be fetched is left out with a warning: no rain read, no rain adjustment."""
     import logging
+    missing = {"season", "week", "home_team", "away_team", "gameday", "gametime"} - set(schedule_df.columns)
+    if missing:
+        raise KeyError(f"forecast_game_precip: the schedule has no {sorted(missing)} - a rain forecast needs each game's date "
+                       "and kickoff (data.loaders.load_schedule)")
     wk = schedule_df[pd.to_numeric(schedule_df["week"], errors="coerce") == week]
     season = int(pd.to_numeric(wk["season"], errors="coerce").dropna().iloc[0])
     path = _cache_path(f"precip_window_{season}_wk{week}")

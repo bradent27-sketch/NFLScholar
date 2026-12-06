@@ -15,7 +15,8 @@ from data.weekly_projections import (DEFAULT_FEATURES, RAIN_STAT_FACTORS, build_
 year, week = int(sys.argv[1]), int(sys.argv[2])
 extra = {'v2_historical_injury_replay', 'v2_historical_reserve_replay'}
 kw = dict(as_of_week=week, apply_injury=False)     # as scripts/backtest_component.py builds a backtest week
-base = build_weekly_projections(year, week, 'Full PPR', features=frozenset(DEFAULT_FEATURES | extra), **kw)[0]
+base = build_weekly_projections(year, week, 'Full PPR', features=frozenset((DEFAULT_FEATURES | extra) - {'v2_rain_adjustment'}),
+                                **kw)[0]
 var = build_weekly_projections(year, week, 'Full PPR', features=frozenset(DEFAULT_FEATURES | extra | {'v2_rain_adjustment'}),
                                **kw)[0]
 wet = wet_forecast_teams(None, year, week, historical=True)
@@ -34,3 +35,7 @@ for s in stats:
               f'ratio {r.min():.4f}-{r.max():.4f}, positions {sorted(m.loc[moved, "Pos"].unique())}')
     else:
         print(f'  {s:17s} unchanged')
+pts = m[['Player', 'Pos', 'Team', 'Model Proj Pts_b', 'Model Proj Pts_v']]
+low = pts[(pts['Model Proj Pts_v'] / pts['Model Proj Pts_b'] < 0.9) & (pts['Model Proj Pts_b'] > 0)]
+print(f'  points ratio under 0.9 on {len(low)} rows (rounding of near-zero totals if all tiny):')
+print(low.to_string(index=False))

@@ -30,6 +30,14 @@ import data.weekly_projections as wp  # noqa: E402
 import data.ourlads_depth_charts as odc  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _no_live_rain_forecast(monkeypatch):
+    """The hand-built schedules here have no game dates, and a live rain forecast needs a real slate and the network
+    (v2_rain_adjustment, in DEFAULT_FEATURES since 2026-12-06): no game reads as wet."""
+    import data.weather
+    monkeypatch.setattr(data.weather, "forecast_game_precip", lambda schedule_df, week: {})
+
+
 def weekly(rows):
     """A minimal weekly-stats frame in the shape load_and_merge_data emits."""
     frame = pd.DataFrame(rows)

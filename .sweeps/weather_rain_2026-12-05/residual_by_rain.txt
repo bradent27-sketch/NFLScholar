@@ -33,3 +33,19 @@ questionable_wr_removal_2026_wk3-10.parquet: 3843 board rows, 2575 played; games
   WR/TE receiving_yards: 27.230 -> 27.230 (+0.000)
   RB rushing_attempts (info): 5.229 -> 5.105 (-0.123)
   rows: 131
+
+== 5. shipped form ('pass_yards', 'rush_volume'), no CI rule: leave one season out, then the 2026 holdout
+  2022: {'pass_yards': np.float64(0.978), 'rush_volume': np.float64(1.076)}
+  2023: {'pass_yards': np.float64(0.913), 'rush_volume': np.float64(1.037)}
+  2024: {'pass_yards': np.float64(0.94), 'rush_volume': np.float64(1.066)}
+  2025: {'pass_yards': np.float64(0.931), 'rush_volume': np.float64(1.071)}
+  pooled points: 5.876 -> 5.862 (-0.014)
+  pooled QB passing_yards: 82.085 -> 80.876 (-1.210)
+  pooled WR/TE receiving_yards: 24.974 -> 24.847 (-0.127)
+  pooled RB rushing_attempts (info): 4.883 -> 4.849 (-0.034)
+  pooled rows: 621
+  2026 points: 5.492 -> 5.458 (-0.034)
+  2026 QB passing_yards: 86.850 -> 79.430 (-7.420)
+  2026 WR/TE receiving_yards: 27.230 -> 26.685 (-0.546)
+  2026 RB rushing_attempts (info): 5.229 -> 5.105 (-0.123)
+  2026 rows: 131

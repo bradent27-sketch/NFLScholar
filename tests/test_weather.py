@@ -302,14 +302,30 @@ def test_game_precip_raises_when_an_hour_is_missing(monkeypatch):
         wx.open_meteo_game_precip(36.17, -86.77, dt.datetime(2026, 12, 6, 22, 20))
 
 
-def test_archived_precip_keys_both_teams_and_refuses_an_unarchived_week(monkeypatch, tmp_path):
+def test_archived_precip_keys_both_teams_fills_a_finished_week_once_and_refuses_an_unplayed_one(monkeypatch, tmp_path):
     path = tmp_path / "game_precip_archive.parquet"
-    pd.DataFrame([{"season": 2025, "week": 13, "home_team": "TEN", "away_team": "WAS", "precip_mm": 4.2},
-                  {"season": 2025, "week": 13, "home_team": "CHI", "away_team": "JAX", "precip_mm": 0.0}]).to_parquet(path)
+    pd.DataFrame([{"game_id": "g1", "season": 2025, "week": 13, "home_team": "TEN", "away_team": "WAS", "precip_mm": 4.2},
+                  {"game_id": "g2", "season": 2025, "week": 13, "home_team": "CHI", "away_team": "JAX",
+                   "precip_mm": 0.0}]).to_parquet(path)
     monkeypatch.setattr(wx, "GAME_PRECIP_ARCHIVE", str(path))
     assert wx.archived_game_precip(2025, 13) == {"TEN": 4.2, "WAS": 4.2, "CHI": 0.0, "JAX": 0.0}
-    with pytest.raises(ValueError, match="build_precip_archive"):
-        wx.archived_game_precip(2025, 14)
+
+    import data.loaders
+    sched = _schedule([
+        {"game_id": "g3", "season": 2025, "week": 14, "game_type": "REG", "home_team": "BUF", "away_team": "NYJ",
+         "roof": "outdoors", "gameday": "2025-12-07", "gametime": "13:00", "result": 3.0},
+        {"game_id": "g4", "season": 2025, "week": 15, "game_type": "REG", "home_team": "BUF", "away_team": "MIA",
+         "roof": "outdoors", "gameday": "2025-12-14", "gametime": "13:00", "result": None},
+    ])
+    monkeypatch.setattr(data.loaders, "load_schedule", lambda season: sched)
+    calls = []
+    monkeypatch.setattr(wx, "open_meteo_game_precip", lambda lat, lon, when, endpoint=None: calls.append(endpoint) or (2.0, 0.0))
+    assert wx.archived_game_precip(2025, 14) == {"BUF": 2.0, "NYJ": 2.0}          # fetched from the ARCHIVED forecasts
+    assert calls == [wx.OPEN_METEO_ARCHIVED_FORECAST]
+    assert wx.archived_game_precip(2025, 14) == {"BUF": 2.0, "NYJ": 2.0} and len(calls) == 1   # saved: read once
+    assert set(pd.read_parquet(path)["week"]) == {13, 14}
+    with pytest.raises(ValueError, match="no played games"):
+        wx.archived_game_precip(2025, 15)
 
 
 def test_forecast_precip_skips_domes_and_leaves_out_a_game_it_cannot_read(monkeypatch, caplog):

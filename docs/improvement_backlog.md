@@ -87,6 +87,7 @@ Model flags, by ship date. Before 2026-10-19 they shipped as one set; from then 
 | 11-23 | `v2_recal_pass_snap_trend` (ideas 1+2) | recal moves receiving lines with the latest pass-snap share, both directions |
 | 11-24 | `v2_receiving_yards_coherence` (idea 4) | RB/WR/TE receiving yards 25% of the way toward the QB1's passing line |
 | 12-01 | `v2_qb1_override_yields_to_newer_start` (idea 10) | a stale QB1 override yields to a newer starter |
+| 12-06 | `v2_rain_adjustment` | wet forecast (>= 1 mm over the game): team passing yards x0.941, RB carries x1.064 (user's call; pass yards failed the CI rule) |
 
 Data and process (not model flags):
 - **Feeds and caches:** the injury cache refreshes (D1); a freshness note on the injury file (D2); retractable roofs with no

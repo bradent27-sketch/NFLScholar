@@ -95,7 +95,24 @@ has to be updated too.
 - The full harness was not run. It scores fantasy points, and the shipped factors cannot move a point, so bar 2 passes
   by construction. Two hours of compute would have shown nothing.
 
-**Verdict:** the flag is kept off, pending the user's decision. A forecast-based rain cut on passing or receiving is
+**SHIPPED 2026-12-06, the user's call** (DEFAULT_FEATURES = 89): "for the wet weather i want to add in passing yards and
+rb carries in, while the passing yards includes zero, i think that is a relatively clear movement, especially in a small
+sample".
+- `RAIN_STAT_FACTORS`: team pass yards ×0.941 (QB passing_yards; RB/WR/TE receiving_yards) and RB carries ×1.064.
+- The pass-yards factor did **not** pass the CI rule set beforehand. It ships on the user's judgment, with the recorded-
+  weather study and the market pointing the same way.
+- Out of sample for this form (`residual_by_rain.txt` section 5):
+  - Each 2022-2025 season left out (pass-yards fits 0.913-0.978): points RMSE 5.876 → 5.862, QB passing yards
+    82.09 → 80.88, WR/TE receiving yards 24.97 → 24.85, RB carries 4.883 → 4.849.
+  - 2026 weeks 3-10: points 5.492 → 5.458, QB passing yards 86.85 → 79.43, receiving yards 27.23 → 26.69.
+- One-week build, 2022 week 12: only the four wet teams moved. QB passing yards and every receiver's receiving yards
+  were exactly ×0.941 (coherence did not pull them apart), RB carries ×1.064, and 35 point totals dropped.
+- A finished week missing from the archive is now fetched on first use (`archived_game_precip`), so the app and the
+  ledger never stop on the newest week.
+- Harness regression check (bar 2, no START scope a significant regression): queued detached after the ship. Result
+  below when it lands.
+
+**Earlier verdict (2026-12-05), superseded:** the flag was kept off, pending the user's decision. A forecast-based rain cut on passing or receiving is
 not supported at the pre-set bar with 30 wet games. What survives is a small RB-carries bump that moves no points. At
 about 8 wet-forecast games a season, the pass-yards CI needs several more seasons before −6% could be told apart from
 zero. Re-fit with `python scripts/build_precip_archive.py <season>` and `residual_by_rain.py`.

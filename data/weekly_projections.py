@@ -1899,7 +1899,7 @@ MODEL_FEATURES = (
                              # Live 2026: stale overrides held BAL on Fagnano (wks 10-12, Brissett started) and LV on
                              # Cousins after his move to MIN; 10 QB starts at 0 = 28% of the market's START edge.
                              # Live-only (no historical overrides), so the evidence is the 2026 ledger weeks.
-    'v2_rain_adjustment',  # CANDIDATE 2026-12-05 (docs/rain_adjustment_2026-12-05.md). A game whose forecast has >= RAIN_WET_MM
+    'v2_rain_adjustment',  # SHIPPED 2026-12-06 (docs/rain_adjustment_2026-12-05.md). A game whose forecast has >= RAIN_WET_MM
                              # over the 3 hours after kickoff: its players' finished stat lines take RAIN_STAT_FACTORS
                              # (after the stat recal, scored by v2_points_from_stat_line). Live reads the Open-Meteo
                              # forecast, a backtest its archive of past forecasts (scripts/build_precip_archive.py).
@@ -2786,6 +2786,14 @@ DEFAULT_FEATURES = frozenset({
     # again; in clean games the cut was no better than none. Harness v2 removal (.sweeps/questionable_wr_removal_bar.md):
     # 2022-2025 weeks 3-17 START-ALL +0.009, START-WR +0.022 (over the cap set beforehand; the user removed it anyway);
     # 2026 weeks 3-10 START-ALL +0.000. v2_questionable_rb (an RB's lost carries, not injury risk) stays. Undo: add both back.
+    # SHIPPED 2026-12-06 (user: "for the wet weather i want to add in passing yards and rb carries in, while the passing yards
+    # includes zero, i think that is a relatively clear movement, especially in a small sample"): DEFAULT_FEATURES = 89.
+    # v2_rain_adjustment (docs/rain_adjustment_2026-12-05.md): a game forecast at >= 1 mm over the 3 hours after kickoff has
+    # its team passing yards (QB passing, RB/WR/TE receiving) x0.941 and RB carries x1.064 on the finished stat line. The
+    # pass-yards CI [0.852, 1.041] includes 1.0, so it failed the CI rule set beforehand; the user shipped it anyway. Out of
+    # sample (each 2022-2025 season left out, 30 wet games): points RMSE 5.876 -> 5.862, QB passing yards 82.1 -> 80.9,
+    # WR/TE receiving yards 24.97 -> 24.85; 2026 weeks 3-10 points 5.49 -> 5.46. Undo: remove the flag.
+    'v2_rain_adjustment',
 })
 
 
@@ -2822,7 +2830,7 @@ POST_CALIBRATION_FEATURES = frozenset({'v2_opening_week_stat_calibration',
                                        'v2_stat_recal_game_script', 'v2_stat_recal_gate_ramp', 'v2_points_from_stat_line',
                                        'v2_points_from_stat_line_edges',
                                        'v2_questionable_rb', 'v2_recal_pass_snap_trend',
-                                       'v2_receiving_yards_coherence'})
+                                       'v2_receiving_yards_coherence', 'v2_rain_adjustment'})
 CALIBRATION_INPUT_FEATURES = frozenset(DEFAULT_FEATURES - {'calibration'} - POST_CALIBRATION_FEATURES)
 
 
@@ -8817,9 +8825,14 @@ def weather_stat_multipliers_for_week(schedule_df, week, teams, pos, allow_forec
 # are the shipped board's own miss in wet-forecast games: sum(actual) / sum(projected) there over the same ratio in dry
 # outdoor games, 2022-2025 weeks 3-17, archived forecasts, kept only where the 95% game-bootstrap CI excludes 1.0.
 RAIN_WET_MM = 1.0
-# Fit 2026-12-05 (.sweeps/weather_rain_2026-12-05/residual_by_rain.txt, 30 wet-forecast games): pass yards 0.941 [0.852, 1.041]
-# and pass volume 0.995 [0.920, 1.079] did not clear the CI rule and stay 1.0; RB carries 1.064 [1.000, 1.120] did.
-RAIN_STAT_FACTORS = {'RB': {'rushing_attempts': 1.064}}
+# Fit 2026-12-05 (.sweeps/weather_rain_2026-12-05/residual_by_rain.txt, 30 wet-forecast games): team pass yards 0.941
+# [0.852, 1.041], RB carries 1.064 [1.000, 1.120], pass volume 0.995 (left at 1.0). Pass yards failed the CI rule; the user
+# shipped it with carries on 2026-12-06 (DEFAULT_FEATURES comment). One pass-yards factor for the QB and his receivers, so
+# receiving-yards coherence sees them cut alike.
+RAIN_STAT_FACTORS = {'QB': {'passing_yards': 0.941},
+                     'WR': {'receiving_yards': 0.941},
+                     'TE': {'receiving_yards': 0.941},
+                     'RB': {'receiving_yards': 0.941, 'rushing_attempts': 1.064}}
 
 
 def wet_forecast_teams(schedule_df, year, week, historical):

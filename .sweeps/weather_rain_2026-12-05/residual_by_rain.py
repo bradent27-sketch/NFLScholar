@@ -151,3 +151,19 @@ print('\n== 4. 2026 weeks 3-10 holdout (factors from all of 2022-2025; reported,
 res = score(hold_df, apply(hold_df, kept(full)))
 for k, v in res.items():
     print(f'  {k}: {v if k == "rows" else f"{v[0]:.3f} -> {v[1]:.3f} ({v[1] - v[0]:+.3f})"}')
+
+# 2026-12-06, the user's call: ship pass yards and rush volume without the CI rule ("a relatively clear movement,
+# especially in a small sample"). The same out-of-sample checks for that form.
+SHIP = ('pass_yards', 'rush_volume')
+print(f'\n== 5. shipped form {SHIP}, no CI rule: leave one season out, then the 2026 holdout')
+folds = []
+for season in range(2022, 2026):
+    f = {k: v[0] for k, v in fit(fit_df[fit_df['year'] != season], boot=50).items() if k in SHIP}
+    folds.append(apply(fit_df[fit_df['year'] == season], f))
+    print(f'  {season}: {({k: round(v, 3) for k, v in f.items()})}')
+res = score(pd.concat([fit_df[fit_df['year'] == s] for s in range(2022, 2026)]), pd.concat(folds))
+for k, v in res.items():
+    print(f'  pooled {k}: {v if k == "rows" else f"{v[0]:.3f} -> {v[1]:.3f} ({v[1] - v[0]:+.3f})"}')
+res = score(hold_df, apply(hold_df, {k: full[k][0] for k in SHIP}))
+for k, v in res.items():
+    print(f'  2026 {k}: {v if k == "rows" else f"{v[0]:.3f} -> {v[1]:.3f} ({v[1] - v[0]:+.3f})"}')

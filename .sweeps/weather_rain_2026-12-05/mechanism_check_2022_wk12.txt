@@ -1,9 +1,13 @@
-2022 week 12: wet-forecast teams ['CHI', 'CLE', 'NYJ', 'TB']; factors {'RB': {'rushing_attempts': 1.064}}
+2022 week 12: wet-forecast teams ['CHI', 'CLE', 'NYJ', 'TB']; factors {'QB': {'passing_yards': 0.941}, 'WR': {'receiving_yards': 0.941}, 'TE': {'receiving_yards': 0.941}, 'RB': {'receiving_yards': 0.941, 'rushing_attempts': 1.064}}
   passing_attempts  unchanged
-  passing_yards     unchanged
+  passing_yards     moved 4 rows, teams ['CHI', 'CLE', 'NYJ', 'TB'], ratio 0.9410-0.9410, positions ['QB']
   rushing_attempts  moved 12 rows, teams ['CHI', 'CLE', 'NYJ', 'TB'], ratio 1.0640-1.0640, positions ['RB']
   rushing_yards     unchanged
   targets           unchanged
   receptions        unchanged
-  receiving_yards   unchanged
-  Model Proj Pts    unchanged
+  receiving_yards   moved 54 rows, teams ['CHI', 'CLE', 'NYJ', 'TB'], ratio 0.9410-0.9410, positions ['RB', 'TE', 'WR']
+  Model Proj Pts    moved 35 rows, teams ['CHI', 'CLE', 'NYJ', 'TB'], ratio 0.0000-0.9941, positions ['QB', 'RB', 'TE', 'WR']
+  points ratio under 0.9 on 2 rows (rounding of near-zero totals if all tiny):
+     Player Pos Team  Model Proj Pts_b  Model Proj Pts_v
+ Jeff Smith  WR  NYJ               0.6               0.5
+Jake Tonges  TE  CHI               0.1               0.0

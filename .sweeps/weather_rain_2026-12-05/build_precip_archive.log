@@ -1,0 +1,8 @@
+2020: 165 outdoor games of 256; precip >0 in 18, >=2.5 mm in 4, snow in 2
+2021: 183 outdoor games of 256; precip >0 in 15, >=2.5 mm in 5, snow in 3
+2022: 175 outdoor games of 255; precip >0 in 14, >=2.5 mm in 5, snow in 1
+2023: 181 outdoor games of 256; precip >0 in 20, >=2.5 mm in 7, snow in 0
+2024: 169 outdoor games of 256; precip >0 in 11, >=2.5 mm in 5, snow in 1
+2025: 169 outdoor games of 256; precip >0 in 9, >=2.5 mm in 3, snow in 1
+2026: 123 outdoor games of 180; precip >0 in 22, >=2.5 mm in 6, snow in 0
+wrote E:\NFLScholar\data\cache\game_precip_archive.parquet (1165 games, seasons [2020, 2021, 2022, 2023, 2024, 2025, 2026])

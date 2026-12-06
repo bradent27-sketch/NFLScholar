@@ -8611,3 +8611,21 @@ all season.
 - **Not recoverable.** Boards already saved never stored those numbers, and the ledger is append-only. The FantasyPros
   record gains these players from the next board on. The market join was already right.
 - Tests: 1 new (suffixes both ways, namesakes, exact first). Suite 1125 passed.
+
+### 2026-12-05 - CANDIDATE, kept off: v2_rain_adjustment (rain on the stat line; no projection moves)
+User: "Yes, build it", after finding that weather was wind only and rain never reached a projection. Full write-up, bar
+and results: `docs/rain_adjustment_2026-12-05.md`.
+- **Rain input.** Open-Meteo's forecast precipitation over the 3 hours after kickoff
+  (`data/weather.open_meteo_game_precip`). Backtests read Open-Meteo's archive of past forecasts
+  (`scripts/build_precip_archive.py` writes `data/cache/game_precip_archive.parquet`, 2020-2026), never the rain that fell.
+  A game is wet at 1 mm or more.
+- **Step.** On the finished stat line, after the stat recal (an earlier cut would be re-predicted away) and before
+  receiving coherence, scored by points-from-stat-line.
+- **Fit**, 2022-2025, 30 wet-forecast games, on the shipped board:
+  - Pass yards 0.941 [0.852, 1.041] and pass volume 0.995: neither clears the CI rule, so both stay 1.0.
+  - RB carries 1.064 [1.000, 1.120]: kept, so `RAIN_STAT_FACTORS = {'RB': {'rushing_attempts': 1.064}}`.
+  - One-week build (2022 week 12): only the wet teams' RB carries moved, and no points.
+- **Why off.** The cut the user was after (passing and receiving) does not clear the pre-set bar. What survives moves no
+  fantasy points, so the harness was not run. Wet forecasts are rare (about 8 a season), and a game-day forecast catches
+  about half of the rain that falls. A day-ahead wet call held in 5 of 16 games.
+- Tests: 5 new (game window across midnight, missing hour, archive keys and refusal, live feed outage, wet-team cut).

@@ -490,6 +490,85 @@ def resolve_game_precip(schedule_df: pd.DataFrame, week: int, use_cache: bool = 
     return out
 
 
+# --- precipitation over the game window (v2_rain_adjustment) ----------------
+# The model's rain input. One function for both sides, so a backtest reads rain the way a live board does: the live
+# forecast endpoint for an upcoming game, Open-Meteo's archive of past forecasts for a played one (built into
+# data/cache/game_precip_archive.parquet by scripts/build_precip_archive.py). Not the recorded weather: a rain fit on
+# what fell would credit the model with hindsight a pre-kickoff board does not have.
+OPEN_METEO_ARCHIVED_FORECAST = "https://historical-forecast-api.open-meteo.com/v1/forecast"
+GAME_WINDOW_HOURS = 3
+
+
+def open_meteo_game_precip(lat: float, lon: float, kickoff_utc: _dt.datetime,
+                           endpoint: str = OpenMeteoProvider.ENDPOINT) -> tuple[float, float]:
+    """(precipitation mm, snowfall cm) over the GAME_WINDOW_HOURS after kickoff at one venue. Open-Meteo's hourly
+    value at hour H is the total for the hour ending at H, so the window is the hours ending kickoff+1 ..
+    kickoff+GAME_WINDOW_HOURS. Raises on a failed request or a missing hour: the caller decides what no feed means."""
+    import requests
+    start = kickoff_utc.replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    hours = [(start + _dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M") for h in range(1, GAME_WINDOW_HOURS + 1)]
+    params = {"latitude": round(lat, 3), "longitude": round(lon, 3), "hourly": "precipitation,snowfall",
+              "precipitation_unit": "mm", "timezone": "UTC", "start_date": hours[0][:10], "end_date": hours[-1][:10]}
+    r = requests.get(endpoint, params=params, timeout=20)
+    r.raise_for_status()
+    h = r.json()["hourly"]
+    row = {t: i for i, t in enumerate(h["time"])}
+    missing = [t for t in hours if t not in row or h["precipitation"][row[t]] is None]
+    if missing:
+        raise ValueError(f"Open-Meteo ({endpoint}) has no precipitation for {missing} at {lat},{lon}")
+    return (float(sum(h["precipitation"][row[t]] for t in hours)),
+            float(sum(h["snowfall"][row[t]] or 0.0 for t in hours)))
+
+
+GAME_PRECIP_ARCHIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache", "game_precip_archive.parquet")
+
+
+def archived_game_precip(season: int, week: int) -> dict[str, float]:
+    """{team: archived forecast precipitation mm over the game window} for one played week's outdoor games. Indoor games
+    are not in the archive (there is no rain to read). Raises when the week was never archived."""
+    if not os.path.exists(GAME_PRECIP_ARCHIVE):
+        raise FileNotFoundError(f"{GAME_PRECIP_ARCHIVE} is missing - run: python scripts/build_precip_archive.py {season}")
+    arch = pd.read_parquet(GAME_PRECIP_ARCHIVE)
+    wk = arch[(arch["season"] == season) & (arch["week"] == week)]
+    if wk.empty:
+        raise ValueError(f"{GAME_PRECIP_ARCHIVE} has no {season} week {week} games - run: "
+                         f"python scripts/build_precip_archive.py {season}")
+    out = dict(zip(wk["home_team"], wk["precip_mm"].astype(float)))
+    out.update(zip(wk["away_team"], wk["precip_mm"].astype(float)))
+    return out
+
+
+def forecast_game_precip(schedule_df: pd.DataFrame, week: int, use_cache: bool = True) -> dict[str, float]:
+    """{team: forecast precipitation mm over the game window} for a live week's outdoor games (Open-Meteo, cached 6 h like
+    the wind). A game whose forecast cannot be fetched is left out with a warning: no rain read, no rain adjustment."""
+    import logging
+    wk = schedule_df[pd.to_numeric(schedule_df["week"], errors="coerce") == week]
+    season = int(pd.to_numeric(wk["season"], errors="coerce").dropna().iloc[0])
+    path = _cache_path(f"precip_window_{season}_wk{week}")
+    cache = {}
+    if use_cache and os.path.exists(path) and (time.time() - os.path.getmtime(path)) < _FORECAST_TTL:
+        with open(path) as fh:
+            cache = json.load(fh)
+    out: dict[str, float] = {}
+    for _, g in wk.iterrows():
+        venue = game_venue(g)
+        if venue is None or not game_is_outdoor(g):
+            continue
+        vkey, lat, lon = venue
+        if vkey not in cache:
+            try:
+                cache[vkey] = open_meteo_game_precip(lat, lon, _kickoff_utc(g))[0]
+            except Exception as exc:  # a feed outage must not stop a board build; the log says which game went unread
+                logging.getLogger(__name__).warning("rain forecast unavailable for %s: %s", g.get("game_id"), exc)
+                continue
+        for team in (g["home_team"], g["away_team"]):
+            out[team] = float(cache[vkey])
+    if use_cache:
+        with open(path, "w") as fh:
+            json.dump(cache, fh)
+    return out
+
+
 if __name__ == "__main__":
     import sys
     import nflreadpy as nfl

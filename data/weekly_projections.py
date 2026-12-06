@@ -1899,6 +1899,10 @@ MODEL_FEATURES = (
                              # Live 2026: stale overrides held BAL on Fagnano (wks 10-12, Brissett started) and LV on
                              # Cousins after his move to MIN; 10 QB starts at 0 = 28% of the market's START edge.
                              # Live-only (no historical overrides), so the evidence is the 2026 ledger weeks.
+    'v2_rain_adjustment',  # CANDIDATE 2026-12-05 (docs/rain_adjustment_2026-12-05.md). A game whose forecast has >= RAIN_WET_MM
+                             # over the 3 hours after kickoff: its players' finished stat lines take RAIN_STAT_FACTORS
+                             # (after the stat recal, scored by v2_points_from_stat_line). Live reads the Open-Meteo
+                             # forecast, a backtest its archive of past forecasts (scripts/build_precip_archive.py).
     'v2_role_confidence_reversed_wrte',  # SHIPPED 2026-10-20 (calibration audit C10). For WR/TE targets,
                              # receptions and receiving yards, role confidence moves the
                              # current-vs-prior blend the other way: an established role
@@ -8808,6 +8812,31 @@ def weather_stat_multipliers_for_week(schedule_df, week, teams, pos, allow_forec
     return out
 
 
+# --- v2_rain_adjustment (docs/rain_adjustment_2026-12-05.md) ----------------
+# Wet = at least RAIN_WET_MM of forecast precipitation over the 3 hours after kickoff (snow counts by its water). The factors
+# are the shipped board's own miss in wet-forecast games: sum(actual) / sum(projected) there over the same ratio in dry
+# outdoor games, 2022-2025 weeks 3-17, archived forecasts, kept only where the 95% game-bootstrap CI excludes 1.0.
+RAIN_WET_MM = 1.0
+# Fit 2026-12-05 (.sweeps/weather_rain_2026-12-05/residual_by_rain.txt, 30 wet-forecast games): pass yards 0.941 [0.852, 1.041]
+# and pass volume 0.995 [0.920, 1.079] did not clear the CI rule and stay 1.0; RB carries 1.064 [1.000, 1.120] did.
+RAIN_STAT_FACTORS = {'RB': {'rushing_attempts': 1.064}}
+
+
+def wet_forecast_teams(schedule_df, year, week, historical):
+    """Teams whose game this week has a wet forecast: the archive of past forecasts for a played week, the live forecast
+    otherwise (data/weather.py)."""
+    from data.weather import archived_game_precip, forecast_game_precip
+    precip = archived_game_precip(year, week) if historical else forecast_game_precip(schedule_df, week)
+    return {team for team, mm in precip.items() if mm >= RAIN_WET_MM}
+
+
+def apply_rain_adjustment(result, wet_teams, factors):
+    """(result, info): the stat columns of every row on a ``wet_teams`` team x ``factors[pos][stat]`` (the Questionable cut's
+    per-row scaler). info = {(Player, Pos, Team): {stat: (before, after)}}."""
+    rows = {k: {} for k in zip(result['Player'], result['Pos'], result['Team']) if str(k[2]) in wet_teams}
+    return apply_questionable_stat_cut(result, rows, factors=factors)
+
+
 def game_environment(schedule_df, week):
     """
     {team: {'implied': market-implied points, 'indoor': bool}} for one week,
@@ -13371,6 +13400,15 @@ def build_weekly_projections(year, week, scoring_mode='Full PPR', as_of_week=Non
             result, latest_game_moves(weekly_route_rows(year, as_of_week)),
             team_latest_game_weeks(hist, team_col, as_of_week), _rr_params, TE_ROUTE_RISE_MAX_FACTOR)
         result, te_route_rise_info = apply_te_route_rise(result, _rr_factors)
+    rain_info = {}
+    if 'v2_rain_adjustment' in feats and _pfs_runs:
+        # a wet-forecast game's finished stat line takes RAIN_STAT_FACTORS, scored just below: after the recal, which would
+        # re-predict most of an earlier cut away, and before coherence, which sees QB and receivers cut alike. Weeks 1-2: only
+        # the positions points-from-stat-line rescores.
+        _rain_factors = RAIN_STAT_FACTORS if _recal_form == 'linear' else {
+            p: f for p, f in RAIN_STAT_FACTORS.items() if p in POINTS_FROM_STAT_LINE_EDGE_POSITIONS}
+        result, rain_info = apply_rain_adjustment(
+            result, wet_forecast_teams(schedule_df, year, week, historical_target), _rain_factors)
     if 'v2_receiving_yards_coherence' in feats and 'v2_points_from_stat_line' in feats and _recal_form == 'linear':
         # the receivers' yards follow the QB's line part of the way; the last stat-line step, so the points just below
         # score it. Measured on the finished board's lines (Questionable cuts included).
@@ -13570,6 +13608,9 @@ def build_weekly_projections(year, week, scoring_mode='Full PPR', as_of_week=Non
         if key in questionable_stat_info:
             # v2_questionable_stat_cut: the same cut, on the stat columns (stat -> (before, after)); the total scores that line
             detail['questionable_stat_cut'] = questionable_stat_info[key]
+        if key in rain_info:
+            # v2_rain_adjustment: the wet-forecast cut on the stat columns (stat -> (before, after)); the total scores that line
+            detail['rain_adjustment'] = rain_info[key]
         calibration['raw_points'] = detail['raw_points']
         calibration['displayed_points'] = line_points
         calibration['delta'] = line_points - detail['raw_points']

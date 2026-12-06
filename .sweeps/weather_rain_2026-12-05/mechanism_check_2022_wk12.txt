@@ -1,0 +1,9 @@
+2022 week 12: wet-forecast teams ['CHI', 'CLE', 'NYJ', 'TB']; factors {'RB': {'rushing_attempts': 1.064}}
+  passing_attempts  unchanged
+  passing_yards     unchanged
+  rushing_attempts  moved 12 rows, teams ['CHI', 'CLE', 'NYJ', 'TB'], ratio 1.0640-1.0640, positions ['RB']
+  rushing_yards     unchanged
+  targets           unchanged
+  receptions        unchanged
+  receiving_yards   unchanged
+  Model Proj Pts    unchanged

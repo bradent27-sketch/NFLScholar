@@ -258,3 +258,92 @@ def test_the_forecast_path_skips_an_unposted_retractable_game(monkeypatch):
     assert not out["DAL"].is_outdoor and not out["ARI"].is_outdoor
     assert out["GB"].is_outdoor and out["GB"].wind_mph == 10.0
     assert calls == [44]                                  # only Green Bay was fetched
+
+
+# --- game-window precipitation and v2_rain_adjustment (docs/rain_adjustment_2026-12-05.md) -----------------------
+
+class _Resp:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self.payload
+
+
+def _two_days(precip_by_index):
+    times = [f"2026-12-06T{h:02d}:00" for h in range(24)] + [f"2026-12-07T{h:02d}:00" for h in range(24)]
+    precip = [0.0] * 48
+    for i, v in precip_by_index.items():
+        precip[i] = v
+    return {"hourly": {"time": times, "precipitation": precip, "snowfall": [0.0] * 48}}
+
+
+def test_game_precip_sums_the_three_hours_after_kickoff_across_midnight(monkeypatch):
+    """Open-Meteo's value at hour H is the hour ENDING at H: a 22:20 UTC kickoff reads the hours ending 23:00, 00:00, 01:00."""
+    seen = {}
+
+    def fake_get(url, params, timeout):
+        seen.update(params)
+        return _Resp(_two_days({22: 9.0, 23: 1.0, 24: 2.0, 25: 0.5, 26: 7.0}))   # 22:00 is before, 02:00 after
+    monkeypatch.setattr("requests.get", fake_get)
+    mm, snow = wx.open_meteo_game_precip(36.17, -86.77, dt.datetime(2026, 12, 6, 22, 20))
+    assert mm == pytest.approx(3.5) and snow == 0.0
+    assert (seen["start_date"], seen["end_date"]) == ("2026-12-06", "2026-12-07")
+
+
+def test_game_precip_raises_when_an_hour_is_missing(monkeypatch):
+    payload = _two_days({})
+    payload["hourly"]["precipitation"][24] = None
+    monkeypatch.setattr("requests.get", lambda url, params, timeout: _Resp(payload))
+    with pytest.raises(ValueError, match="no precipitation"):
+        wx.open_meteo_game_precip(36.17, -86.77, dt.datetime(2026, 12, 6, 22, 20))
+
+
+def test_archived_precip_keys_both_teams_and_refuses_an_unarchived_week(monkeypatch, tmp_path):
+    path = tmp_path / "game_precip_archive.parquet"
+    pd.DataFrame([{"season": 2025, "week": 13, "home_team": "TEN", "away_team": "WAS", "precip_mm": 4.2},
+                  {"season": 2025, "week": 13, "home_team": "CHI", "away_team": "JAX", "precip_mm": 0.0}]).to_parquet(path)
+    monkeypatch.setattr(wx, "GAME_PRECIP_ARCHIVE", str(path))
+    assert wx.archived_game_precip(2025, 13) == {"TEN": 4.2, "WAS": 4.2, "CHI": 0.0, "JAX": 0.0}
+    with pytest.raises(ValueError, match="build_precip_archive"):
+        wx.archived_game_precip(2025, 14)
+
+
+def test_forecast_precip_skips_domes_and_leaves_out_a_game_it_cannot_read(monkeypatch, caplog):
+    sch = _schedule([
+        {"season": 2026, "week": 1, "home_team": "BUF", "away_team": "NYJ", "roof": "outdoors",
+         "gameday": "2026-09-13", "gametime": "13:00"},
+        {"season": 2026, "week": 1, "home_team": "DET", "away_team": "MIN", "roof": "dome",
+         "gameday": "2026-09-13", "gametime": "13:00"},
+        {"season": 2026, "week": 1, "home_team": "GB", "away_team": "CHI", "roof": "outdoors",
+         "gameday": "2026-09-13", "gametime": "16:25"},
+    ])
+
+    def fake(lat, lon, when, endpoint=None):
+        if lat > 43:                       # Green Bay: the feed is down
+            raise RuntimeError("feed down")
+        return 4.0, 0.0
+    monkeypatch.setattr(wx, "open_meteo_game_precip", fake)
+    import logging
+    monkeypatch.setattr(logging.root.manager, "disable", logging.NOTSET)   # another module's logging.disable() mutes caplog
+    out = wx.forecast_game_precip(sch, 1, use_cache=False)
+    assert out == {"BUF": 4.0, "NYJ": 4.0}
+    assert "rain forecast unavailable" in caplog.text
+
+
+def test_rain_cuts_only_the_wet_teams_listed_stats(monkeypatch):
+    monkeypatch.setattr(wx, "archived_game_precip", lambda season, week: {"TEN": 3.0, "WAS": 3.0, "CHI": 0.4, "JAX": 0.4})
+    wet = wp.wet_forecast_teams(None, 2026, 13, historical=True)
+    assert wet == {"TEN", "WAS"}
+    board = pd.DataFrame({"Player": ["Q1", "W1", "R1", "Q2"], "Pos": ["QB", "WR", "RB", "QB"],
+                          "Team": ["TEN", "WAS", "TEN", "CHI"], "passing_yards": [220.0, np.nan, np.nan, 250.0],
+                          "receiving_yards": [0.0, 60.0, 10.0, 0.0], "rushing_attempts": [3.0, 0.0, 15.0, 2.0]})
+    factors = {"QB": {"passing_yards": 0.9}, "WR": {"receiving_yards": 0.85}, "RB": {"rushing_attempts": 1.08}}
+    out, info = wp.apply_rain_adjustment(board, wet, factors)
+    assert out["passing_yards"].tolist()[0] == pytest.approx(198.0) and out["passing_yards"].tolist()[3] == 250.0
+    assert out["receiving_yards"].tolist() == pytest.approx([0.0, 51.0, 10.0, 0.0])     # the RB's receiving: not listed
+    assert out["rushing_attempts"].tolist() == pytest.approx([3.0, 0.0, 16.2, 2.0])
+    assert set(info) == {("Q1", "QB", "TEN"), ("W1", "WR", "WAS"), ("R1", "RB", "TEN")}

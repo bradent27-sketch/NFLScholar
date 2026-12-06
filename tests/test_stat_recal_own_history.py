@@ -370,6 +370,8 @@ def test_the_main_stat_table_shows_the_own_history_step(monkeypatch):
     fake = FakeSt()
     monkeypatch.setattr(rk, 'st', fake)
     monkeypatch.setattr(__import__('ui.components', fromlist=['st']), 'st', fake)
+    # the stage table is HTML now (ui.charts.render_stage_table); record the frame it was handed
+    monkeypatch.setattr(rk, 'render_stage_table', lambda display, *a, **k: fake.calls.append(('dataframe', display)))
     stats = {'targets': stat(7.0, own=-1.0), 'receptions': stat(4.5, own=-0.5), 'receiving_yards': stat(60.0),
              'receiving_tds': stat(0.4)}
     rk._render_decomposition_primary_table({'stats': stats, 'season_year': 2026, 'scoring_mode': 'Full PPR'}, None)

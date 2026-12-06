@@ -187,6 +187,8 @@ def _render_primary_table(monkeypatch, stats):
     fake = _FakeSt()
     monkeypatch.setattr(rk, 'st', fake)
     monkeypatch.setattr(__import__('ui.components', fromlist=['st']), 'st', fake)
+    # the stage table is HTML now (ui.charts.render_stage_table); record the frame it was handed
+    monkeypatch.setattr(rk, 'render_stage_table', lambda display, *a, **k: fake.calls.append(('dataframe', display)))
     rk._render_decomposition_primary_table(
         {'stats': stats, 'season_year': 2027, 'scoring_mode': 'Full PPR'}, None)
     styled = next(c[1] for c in fake.calls if c[0] == 'dataframe')

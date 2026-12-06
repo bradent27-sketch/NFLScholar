@@ -24,7 +24,7 @@ import html
 import streamlit as st
 
 from config import THEME
-from ui.styling import get_pff_color
+from ui.styling import _blend_hex, get_pff_color
 
 C = THEME['colors']
 F = THEME['fonts']
@@ -713,46 +713,6 @@ def snap_bar_data_uri(pct, width=118, height=26, decimals=1, sortable=False, col
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode('utf-8')).decode('ascii')
 
 
-# Slot / wide / inline, in that order everywhere the mix is drawn.
-_SHARE_COLORS = (C['primary_container'], C['secondary'], C['tertiary'], C['outline'])
-
-
-def render_share_bar(segments):
-    """One stacked bar out of 100% with a legend under it - the alignment mix (slot / wide / inline) as a picture
-    instead of shares written into the row labels (requested 2026-11-16). `segments` = [(label, share 0-1), ...];
-    a zero or missing share is left out of the bar but kept in the legend."""
-    import math
-    cleaned = []
-    for label, share in segments:
-        try:
-            value = float(share)
-        except (TypeError, ValueError):
-            value = 0.0
-        cleaned.append((label, value if math.isfinite(value) and value > 0 else 0.0))
-    total = sum(v for _, v in cleaned)
-    if total <= 0:
-        return
-    pieces, legend = [], []
-    for i, (label, value) in enumerate(cleaned):
-        color = _SHARE_COLORS[i % len(_SHARE_COLORS)]
-        share = value / total
-        if share > 0:
-            pieces.append(f"<div title='{_esc(label)} {share:.1%}' "
-                          f"style='width:{share * 100:.2f}%; background:{color};'></div>")
-        legend.append(f"<span style='white-space:nowrap; margin-right:14px;'>"
-                      f"<span style='display:inline-block; width:9px; height:9px; border-radius:2px; "
-                      f"background:{color}; margin-right:5px;'></span>{_esc(label)} "
-                      f"<b style='font-family:{_MONO_FONT}; color:{C['on_surface']};'>{share:.1%}</b></span>")
-    st.markdown(
-        f"<div style='max-width:520px; margin:2px 0 10px 0;'>"
-        f"<div style='display:flex; height:10px; border-radius:5px; overflow:hidden; gap:2px; "
-        f"background:{C['surface_container_high']};'>{''.join(pieces)}</div>"
-        f"<div style='font-size:12.5px; color:{C['on_surface_variant']}; margin-top:6px;'>{''.join(legend)}</div>"
-        f"</div>",
-        unsafe_allow_html=True,
-    )
-
-
 def render_meter_row(meters, notes=None):
     """Small labelled bars out of 100% side by side - the 'Expected role' line (expected snaps, role confidence,
     target / carry share) as meters instead of one run-on caption (requested 2026-11-16). `meters` = [(label, share
@@ -784,63 +744,90 @@ def render_meter_row(meters, notes=None):
                 f"{''.join(cells)}{tail}</div>", unsafe_allow_html=True)
 
 
-def render_points_waterfall(stages, min_step=0.05):
-    """The 'Fantasy points at this stage' row as a small waterfall (requested 2026-11-16): the first and last stages
-    are full bars from zero, each stage between floats from the running total, green up and red down, so the step
-    that moved the projection most stands out. `stages` = [(label, points), ...] in build order; a middle stage that
-    moves the total by less than `min_step` points is left out (its column in the table above still shows it).
-    The axis starts at zero, so a step is drawn at its true size against the total."""
-    import math
-    pts = []
-    for label, value in stages:
-        try:
-            v = float(value)
-        except (TypeError, ValueError):
-            continue
-        if math.isfinite(v):
-            pts.append((label, v))
-    if len(pts) < 2:
-        return
-    first, last = pts[0], pts[-1]
-    bars = [('total', first[0], 0.0, first[1])]
-    level = first[1]
-    for label, v in pts[1:-1]:
-        if abs(v - level) >= min_step:
-            bars.append(('step', label, level, v))
-            level = v
-    bars.append(('total', last[0], 0.0, last[1]))
-    W, H, MT, MB = 640, 168, 22, 34
-    plot_h = H - MT - MB
-    top = max(max(max(a, b) for _, _, a, b in bars), 1.0) * 1.08
-    slot = W / len(bars)
-    bar_w = min(56.0, slot * 0.6)
+def bridge_strip(columns, points, min_step=0.05):
+    """The bridge strip's cell under each stage-table column (2026-12-05 request): {column: (kind, value)}.
 
-    def y_at(v):
-        return MT + plot_h - plot_h * max(0.0, v) / top
-
-    parts = [f"<svg viewBox='0 0 {W} {H}' xmlns='http://www.w3.org/2000/svg' "
-             f"style='width:100%; max-width:{W}px; height:auto; font-family:{_BODY_FONT};'>"]
-    parts.append(f"<line x1='0' y1='{y_at(0):.1f}' x2='{W}' y2='{y_at(0):.1f}' "
-                 f"stroke='{C['outline_variant']}' stroke-width='1'/>")
-    for i, (kind, label, start, end) in enumerate(bars):
-        x = slot * i + (slot - bar_w) / 2
-        y_top, y_bot = y_at(max(start, end)), y_at(min(start, end))
-        if kind == 'total':
-            fill, text = C['secondary'], f"{end:.1f}"
+    `columns` = the table's columns in order; `points` = {column: fantasy points at that stage} for the columns that
+    are a level on the way to the final number (Previous Avg, each step, Projected value). The first of those with
+    points is the start, the last is the end ('end' carries the net change); each one between is a 'step' carrying
+    its change from the running level, as the old waterfall did, or a 'track' when it moves the points less than
+    `min_step` (its column still shows the number). Columns between start and end that are not levels (Previous Adj
+    Avg, Current Season Avg) are 'track'; columns outside that span get no cell. Fewer than two levels: no strip."""
+    chain = [c for c in columns if points.get(c) is not None]
+    if len(chain) < 2:
+        return {}
+    first, last = chain[0], chain[-1]
+    strip, level = {}, points[first]
+    for col in columns[columns.index(first):columns.index(last) + 1]:
+        if col == first:
+            strip[col] = ('start', None)
+        elif col == last:
+            strip[col] = ('end', points[last] - points[first])
+        elif col in points and abs(points[col] - level) >= min_step:
+            strip[col] = ('step', points[col] - level)
+            level = points[col]
         else:
-            fill = C['positive'] if end > start else C['negative']
-            text = f"{end - start:+.1f}"
-        tip = _esc(f"{label}: {end:.1f} pts" + ('' if kind == 'total' else f" ({end - start:+.1f})"))
-        parts.append(f"<rect x='{x:.1f}' y='{y_top:.1f}' width='{bar_w:.1f}' height='{max(1.5, y_bot - y_top):.1f}' "
-                     f"rx='2' fill='{fill}' opacity='{0.95 if kind == 'total' else 0.85}'><title>{tip}</title></rect>")
-        parts.append(f"<text x='{x + bar_w / 2:.1f}' y='{y_top - 5:.1f}' text-anchor='middle' font-size='11' "
-                     f"font-weight='600' font-family='{_MONO_FONT}' fill='{C['on_surface']}'>{text}</text>")
-        parts.append(f"<text x='{x + bar_w / 2:.1f}' y='{H - 18}' text-anchor='middle' font-size='10' "
-                     f"fill='{C['on_surface_variant']}'>{_esc(label)}<title>{tip}</title></text>")
-        if i + 1 < len(bars):           # connector at the running total into the next bar
-            ny = y_at(end)
-            parts.append(f"<line x1='{x + bar_w:.1f}' y1='{ny:.1f}' x2='{slot * (i + 1) + (slot - bar_w) / 2:.1f}' "
-                         f"y2='{ny:.1f}' stroke='{C['on_surface_variant']}' stroke-width='1' "
-                         f"stroke-dasharray='2,2' opacity='0.7'/>")
-    parts.append("</svg>")
-    st.markdown("".join(parts), unsafe_allow_html=True)
+            strip[col] = ('track', None)
+    return strip
+
+
+# Muted up / down for the strip: the theme's teal and coral pulled 20% toward the table surface.
+_STEP_UP = _blend_hex(C['surface_container_high'], C['primary_container'], 0.8)
+_STEP_DOWN = _blend_hex(C['surface_container_high'], C['error'], 0.8)
+_STRIP_TRACK_Y = 23     # px from the strip cell's top: the middle of the 8px bar under its 13px label
+
+
+def _strip_cell(column, kind, value, biggest):
+    """One bridge-strip cell: a 2px track through the cell (from its centre at the start / end), and on a step its
+    change over a rounded bar whose length (pixels, so bars compare across columns) scales with the change."""
+    left = '50%' if kind == 'start' else '0'
+    right = '50%' if kind == 'end' else '0'
+    track = (f"<div style='position:absolute; left:{left}; right:{right}; top:{_STRIP_TRACK_Y}px; height:2px; "
+             f"background:{C['outline']}; opacity:0.55;'></div>")
+    label, label_color, mark, tip = '', C['on_surface_variant'], '', ''
+    if kind == 'step':
+        label_color = _STEP_UP if value > 0 else _STEP_DOWN
+        label = f"{value:+.1f}"
+        width = 6.0 + 50.0 * abs(value) / biggest if biggest else 6.0
+        mark = f"width:{width:.0f}px; border-radius:4px; background:{label_color};"
+        tip = f"{column}: {value:+.1f} pts"
+    elif kind in ('start', 'end'):
+        mark = f"width:8px; border-radius:50%; background:{C['on_surface_variant']};"
+        if kind == 'end':
+            label, tip = f"{value:+.1f} net", f"Net change: {value:+.1f} pts"
+    bar = f"<div style='position:relative; margin:3px auto 0; height:8px; {mark}'></div>" if mark else ''
+    return (f"<td title='{_esc(tip)}' style='position:relative; padding:4px 10px 6px; border:none; vertical-align:top;'>"
+            f"{track}<div style='position:relative; height:13px; line-height:13px; font:600 11px {_MONO_FONT}; "
+            f"color:{label_color}; white-space:nowrap; text-align:center;'>{_esc(label)}</div>{bar}</td>")
+
+
+def render_stage_table(display, cell_styles, strip, strip_label='Step change'):
+    """The decomposition's stage table as one HTML table (2026-12-05 request), so the bridge strip under it lines up
+    with its columns and scrolls sideways with them - a st.dataframe sizes its own canvas columns, which a chart drawn
+    beside it cannot follow. `display` = the table's text (first column = row label); `cell_styles` = a same-shaped
+    frame of CSS for each cell (the multiplier / delta colours, the points row's rule); `strip` = bridge_strip()."""
+    cols = list(display.columns)
+    # Headers wrap (the long stage names would otherwise push the table past the dialog's width); cells do not.
+    th = (f"padding:7px 8px; white-space:normal; vertical-align:bottom; text-align:center; font:600 12.5px {_BODY_FONT}; "
+          f"color:{C['on_surface']}; background:{C['surface_container_high']}; "
+          f"border-bottom:1px solid {C['outline_variant']};")
+    td = (f"padding:5px 10px; white-space:nowrap; text-align:center; font-size:13px; font-family:{_MONO_FONT}; "
+          f"color:{C['on_surface']}; border-bottom:1px solid {C['outline_variant']};")
+    head = ''.join(f"<th style='{th}'>{_esc(c)}</th>" for c in cols)
+    label_font = f"font-family:{_BODY_FONT};"           # the row-label column reads as text, the rest as numbers
+    rows = []
+    for i in range(len(display)):
+        cells = [f"<td style='{td}{label_font if j == 0 else ''}{cell_styles.iat[i, j]}'>"
+                 f"{_esc(display.iat[i, j])}</td>" for j in range(len(cols))]
+        rows.append(f"<tr>{''.join(cells)}</tr>")
+    if strip:
+        biggest = max([abs(v) for kind, v in strip.values() if kind == 'step'], default=0.0)
+        cells = [f"<td style='padding:4px 10px; border:none; white-space:nowrap; text-align:center; "
+                 f"font:500 11.5px {_BODY_FONT}; color:{C['on_surface_variant']};'>{_esc(strip_label)}</td>"]
+        cells += [_strip_cell(c, *strip[c], biggest) if c in strip else "<td style='border:none;'></td>"
+                  for c in cols[1:]]
+        rows.append(f"<tr>{''.join(cells)}</tr>")
+    st.markdown(f"<div style='overflow-x:auto; margin:2px 0 12px 0; border:1px solid {C['outline_variant']}; "
+                f"border-radius:{THEME['radius']['sm']}; background:{C['surface_container']};'>"
+                f"<table style='width:100%; border-collapse:collapse;'><thead><tr>{head}</tr></thead>"
+                f"<tbody>{''.join(rows)}</tbody></table></div>", unsafe_allow_html=True)

@@ -167,6 +167,8 @@ def test_the_main_stat_table_renders_a_top_end_stage(monkeypatch):
     fake = _FakeSt()
     monkeypatch.setattr(rk, 'st', fake)
     monkeypatch.setattr(__import__('ui.components', fromlist=['st']), 'st', fake)
+    # the stage table is HTML now (ui.charts.render_stage_table); record the frame it was handed
+    monkeypatch.setattr(rk, 'render_stage_table', lambda display, *a, **k: fake.calls.append(('dataframe', display)))
     stats = {'receiving_yards': _stat(88.0, top_end=-20.0), 'receptions': _stat(7.0), 'targets': _stat(10.0),
              'receiving_tds': _stat(0.6)}
     rk._render_decomposition_primary_table({'stats': stats, 'season_year': 2026, 'scoring_mode': 'Full PPR'}, None)

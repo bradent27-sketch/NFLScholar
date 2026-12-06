@@ -331,28 +331,100 @@ class _MarkdownSt:
         self.calls.append(text)
 
 
-def test_points_waterfall_drops_flat_steps_and_keeps_both_totals(monkeypatch):
+_STAGE_COLS = ['Stat', 'Previous Avg', 'Previous Adj Avg', 'Player Projection', 'Defense multiplier', 'Vacancy Δ',
+               'Projected value', 'Market avg']
+
+
+def test_bridge_strip_shows_each_step_hides_a_flat_one_and_nets_the_ends():
+    from ui.charts import bridge_strip
+    strip = bridge_strip(_STAGE_COLS, {'Previous Avg': 21.7, 'Player Projection': 26.0, 'Defense multiplier': 24.9,
+                                       'Vacancy Δ': 24.9, 'Projected value': 24.9})
+    assert strip['Previous Avg'] == ('start', None)
+    assert strip['Previous Adj Avg'] == ('track', None)        # not a level column: the track runs through it
+    assert strip['Player Projection'][0] == 'step' and abs(strip['Player Projection'][1] - 4.3) < 1e-9
+    assert strip['Defense multiplier'][0] == 'step' and abs(strip['Defense multiplier'][1] + 1.1) < 1e-9
+    assert strip['Vacancy Δ'] == ('track', None)               # a flat step is not drawn
+    assert strip['Projected value'][0] == 'end' and abs(strip['Projected value'][1] - 3.2) < 1e-9
+    assert 'Stat' not in strip and 'Market avg' not in strip    # outside the chain: blank cells
+    assert bridge_strip(_STAGE_COLS, {'Previous Avg': 10.0}) == {}
+
+
+def test_stage_table_is_one_html_table_with_the_strip_as_its_last_row(monkeypatch):
     import ui.charts as charts
     fake = _MarkdownSt()
     monkeypatch.setattr(charts, 'st', fake)
-    charts.render_points_waterfall([('Previous avg', 21.7), ('Projection', 26.0), ('Defense', 24.9),
-                                    ('Vacancy', 24.9), ('Projected', 20.5)])
-    svg = fake.calls[0]
-    assert '>Vacancy<' not in svg and '>Defense<' in svg
-    assert '>21.7<' in svg and '>+4.3<' in svg and '>-1.1<' in svg and '>20.5<' in svg
-    fake.calls.clear()
-    charts.render_points_waterfall([('Previous avg', 10.0)])
-    assert fake.calls == []
-
-
-def test_share_bar_normalizes_the_mix_and_keeps_a_zero_share_in_the_legend(monkeypatch):
-    import ui.charts as charts
-    fake = _MarkdownSt()
-    monkeypatch.setattr(charts, 'st', fake)
-    charts.render_share_bar([('Slot', 0.293), ('Wide', 0.701), ('Inline', 0.0)])
+    display = pd.DataFrame([['Targets', '7.0', '7.0', '7.5', '1.04×', '+0.0', '7.8', '7.2'],
+                            ['Fantasy points at this stage', '21.7 pts', '20.0 pts', '26.0 pts', '24.9 pts',
+                             '24.9 pts', '24.9 pts', '—']], columns=_STAGE_COLS)
+    styles = pd.DataFrame('', index=display.index, columns=_STAGE_COLS)
+    strip = charts.bridge_strip(_STAGE_COLS, {'Previous Avg': 21.7, 'Player Projection': 26.0,
+                                              'Defense multiplier': 24.9, 'Projected value': 24.9})
+    charts.render_stage_table(display, styles, strip)
     html_text = fake.calls[0]
-    assert 'Slot 29.5%' in html_text and 'Inline 0.0%' not in html_text   # bar tooltips: zero shares left out
-    assert '>Inline <b' in html_text and '0.0%</b>' in html_text
+    assert '\n' not in html_text                    # an indented line would turn into a markdown code block
+    assert html_text.count('<tr>') == 4             # header, 2 rows, the strip
+    strip_row = html_text.rsplit('<tr>', 1)[1]
+    assert strip_row.count('<td') == len(_STAGE_COLS)                          # one cell under every column
+    assert '>+4.3<' in strip_row and '>-1.1<' in strip_row and '>+3.2 net<' in strip_row
+    fake.calls.clear()
+    charts.render_stage_table(display, styles, {})
+    assert fake.calls[0].count('<tr>') == 3         # no chain, no strip row
+
+
+def _alignment_detail(candidate_available):
+    return {
+        'position': 'WR', 'player': 'Sample WR',
+        'role': {'alignment_available': True, 'alignment_defense_candidate_available': candidate_available,
+                 'alignment_defense_reason': 'thin evidence', 'alignment_defense_blend_mode': 'slot_wide_inline',
+                 'slot_alignment_rate': 0.3, 'wide_alignment_rate': 0.6, 'inline_alignment_rate': 0.1,
+                 'source_week_count': 4, 'source_weeks': '1-4', 'alignment_confidence': 0.5,
+                 'alignment_defense_targets_candidate_multiplier': 1.1,
+                 'alignment_defense_receptions_candidate_multiplier': 1.1,
+                 'alignment_defense_yards_candidate_multiplier': 1.1},
+        'stats': {'targets': {'blended_rate': 6.0}, 'receptions': {'blended_rate': 4.0},
+                  'receiving_yards': {'blended_rate': 45.0}},
+    }
+
+
+def test_alignment_rows_carry_their_snap_share_as_a_bar(monkeypatch):
+    captured = []
+    monkeypatch.setattr(rk.st, 'markdown', lambda *a, **k: None)
+    monkeypatch.setattr(rk.st, 'caption', lambda *a, **k: None)
+    monkeypatch.setattr(rk.st, 'dataframe', lambda frame, *a, **k: captured.append((frame, k)))
+    monkeypatch.setattr(rk, 'style_plain_dataframe', lambda frame, *a, **k: frame)
+    for available, n_rows in ((True, 4), (False, 3)):
+        captured.clear()
+        rk._render_alignment_mix(_alignment_detail(available))
+        frame, kwargs = captured[0]
+        assert list(frame.columns[:2]) == ["Sample WR's Splits", 'Snap %'] and len(frame) == n_rows
+        assert [_snap_text(v) for v in frame['Snap %'][:3]] == ['30.0%', '60.0%', '10.0%']
+        assert kwargs['column_config']['Snap %']['type_config']['type'] == 'image'
+    assert frame.columns.tolist() == ["Sample WR's Splits", 'Snap %']       # neutral case: just the mix
+    rk._render_alignment_mix(_alignment_detail(True))
+    assert captured[-1][0]['Snap %'].iloc[-1] == ''                        # the Blend row has no bar (not "None")
+
+
+def test_deep_dive_raw_stat_is_shaded_against_his_own_average(monkeypatch):
+    tones = []
+    original = rk._style_log_table
+    monkeypatch.setattr(rk, '_style_log_table',
+                        lambda df, *a, **k: tones.append(k.get('tone_cols')) or original(df, *a, **k))
+    monkeypatch.setattr(rk, 'render_game_table', lambda *a, **k: None)
+    monkeypatch.setattr(rk, 'score_entries', lambda *a, **k: [None] * 4)
+    monkeypatch.setattr(rk, 'score_texts', lambda entries: ['—'] * len(entries))
+    monkeypatch.setattr(rk.st, 'markdown', lambda *a, **k: None)
+    monkeypatch.setattr(rk.st, 'caption', lambda *a, **k: None)
+    games = [{'week': w, 'opponent_team': 'HOU', '_team_score': 20, '_opp_score': 17, 'passing_yards': y,
+              '_defadj_passing_yards': y,
+              '_player_history_eligible': w != 4, '_player_history_reason': 'relief' if w == 4 else ''}
+             for w, y in ((1, 250.0), (2, 300.0), (3, 200.0), (4, 50.0))]
+    detail = {'player': 'P', 'team': 'AAA', 'opponent': 'BBB', 'target_week': 5, 'as_of_week': 5, 'season_year': 2026,
+              'stats': {'passing_yards': {}}}
+    rk._render_stat_deep_dive(detail, 'passing_yards', {2026: games}, {}, 2026)
+    shade = tones[0]['Raw Passing Yards']
+    # the average is 250 over the three included games; the excluded relief game does not pull it down
+    assert shade[0] == 1.0 and abs(shade[1] - 1.05) < 1e-9 and abs(shade[2] - 0.95) < 1e-9
+    assert abs(shade[3] - 0.85) < 1e-9 and shade[4] is None              # 50 yards: full red; the AVG row plain
 
 
 def test_role_meters_keep_the_shares_decimal_and_skip_missing_values(monkeypatch):

@@ -48,8 +48,8 @@ from data.weather import resolve_game_weather, resolve_game_precip
 from ui import board_session, freshness
 from ui.tabs import rankings_games
 from data.weekly_median import MEDIAN_STATS, attach_medians
-from ui.charts import (sparkline_data_uri, snap_bar_data_uri, render_share_bar, render_meter_row,
-                       render_points_waterfall, C as _CHART_COLORS)
+from ui.charts import (sparkline_data_uri, snap_bar_data_uri, render_meter_row, bridge_strip, render_stage_table,
+                       C as _CHART_COLORS)
 from ui.styling import (style_plain_dataframe, df_auto_height, build_column_help_config,
                         get_diverging_color, get_multiplier_color, get_team_style, COLUMN_HELP)
 from ui.components import (position_group_buttons, apply_position_group, skeleton_loader,
@@ -708,21 +708,24 @@ def _render_alignment_mix(detail, reference_only=False):
     rate_total = sum(rates.values())
     shares = ({key: (rates[key] / rate_total if rate_total > 0 else 0.0) for key, _, _ in aligns}
               if rate_total > 0 else {key: 0.0 for key, _, _ in aligns})
-    # The mix as one stacked bar (2026-11-16 request); the table rows below keep just the alignment name.
-    render_share_bar([(row_label, rates[key]) for key, row_label, _ in aligns])
+    player_label = detail.get('player', 'Player')
+    splits_col = f"{player_label}'s Splits"
+    # The mix sits in the table itself: each alignment row carries its share as a bar out of 100 (2026-12-05
+    # request; it replaced the stacked bar that sat above the table).
+    table_rows = [{splits_col: row_label, 'Snap %': snap_bar_data_uri(shares[key] * 100.0)}
+                  for key, row_label, _ in aligns]
+    snap_config = {'Snap %': st.column_config.ImageColumn(
+        'Snap %', width=130, help="Share of his snaps lined up here (the bar is out of 100).")}
     if not role.get('alignment_defense_candidate_available'):
         st.caption(f"Alignment adjustment is neutral (1.0×) here: "
                    f"{role.get('alignment_defense_reason') or 'not enough comparison evidence'}")
+        mix = pd.DataFrame(table_rows)
+        st.dataframe(style_plain_dataframe(mix), hide_index=True, width="stretch", height=df_auto_height(len(mix)),
+                     column_config=snap_config)
         _what_these_mean(source_note, "Source")
         return
 
-    player_label = detail.get('player', 'Player')
-    splits_col = f"{player_label}'s Splits"
-    table_rows = []
-    for key, row_label, rate in aligns:
-        row = {splits_col: row_label}
-        table_rows.append(row)
-    totals_row = {splits_col: "Blend (all)"}
+    totals_row = {splits_col: "Blend (all)", 'Snap %': ''}     # blank: the Styler would print a None as "None"
     # Row-position-matched raw ratios for style_plain_dataframe's
     # multiplier_cols - the "Allowed×" columns are formatted display
     # strings ("1.148×"), so they can't drive numeric coloring off their
@@ -779,7 +782,7 @@ def _render_alignment_mix(detail, reference_only=False):
 
     table = pd.DataFrame(table_rows + [totals_row])
     st.dataframe(style_plain_dataframe(table, multiplier_cols=multiplier_arrays), hide_index=True, width="stretch",
-                height=df_auto_height(len(table)))
+                height=df_auto_height(len(table)), column_config=snap_config)
     reconcile_clause = (
         "For a TIGHT END these numbers are CONTEXT ONLY - the primary table's 'Defense multiplier' "
         "uses the scheme (man/zone) blend shown above this, not this alignment blend, wherever scheme "
@@ -1143,6 +1146,7 @@ def _render_decomposition_primary_table(detail, market_detail=None):
         'Projected value': 'final',
     }
     points_row = {'Stat': 'Fantasy points at this stage'}
+    stage_points = {}
     for col in display_cols[1:]:
         if col == 'Market avg':
             # The REAL market total - only the stats books actually priced,
@@ -1156,8 +1160,9 @@ def _render_decomposition_primary_table(detail, market_detail=None):
             continue
         stage_key = stage_by_col.get(col)
         stat_dict = stage_totals.get(stage_key, {}) if stage_key else {}
-        points_row[col] = (f"{max(0.0, score_projected_stats(stat_dict, scoring_mode)):.1f} pts"
-                           if stat_dict else '—')
+        if stat_dict:
+            stage_points[col] = max(0.0, score_projected_stats(stat_dict, scoring_mode))
+        points_row[col] = f"{stage_points[col]:.1f} pts" if stat_dict else '—'
     display_table = pd.concat([table[display_cols], pd.DataFrame([points_row])], ignore_index=True)
     points_row_idx = len(display_table) - 1
 
@@ -1211,17 +1216,10 @@ def _render_decomposition_primary_table(detail, market_detail=None):
         return out
 
     style_grid = pd.DataFrame({col: _style_column(col) for col in display_cols})
-    styler = display_table.style.apply(lambda _: style_grid, axis=None)
-    st.dataframe(styler, hide_index=True, width="stretch", height=df_auto_height(len(display_table)))
-    # The points row above as a small waterfall (2026-11-16 request). Previous Adj Avg is left out: it is context
-    # only and never feeds Player Projection, so it is not a step on the way to the final number.
-    waterfall = []
-    for col in display_cols[1:]:
-        label = _WATERFALL_LABELS.get(col)
-        stat_dict = stage_totals.get(stage_by_col.get(col), {}) if label else {}
-        if stat_dict:
-            waterfall.append((label, max(0.0, score_projected_stats(stat_dict, scoring_mode))))
-    render_points_waterfall(waterfall)
+    # The points row as a bridge strip under the same columns (2026-12-05 request). Previous Adj Avg is left out:
+    # it is context only and never feeds Player Projection, so it is not a step on the way to the final number.
+    chain = {col: pts for col, pts in stage_points.items() if col != 'Previous Adj Avg'}
+    render_stage_table(display_table, style_grid, bridge_strip(display_cols, chain))
 
     note_text = " / ".join(sorted(raw_average_notes)) if raw_average_notes else "prior-season history"
     bullets = [
@@ -1397,15 +1395,6 @@ def _allowed_tone(allowed, baseline):
     b = pd.to_numeric(pd.Series(list(baseline)), errors='coerce')
     ratio = (a / b.where(b > 0)).clip(0.4, 1.6)
     return [None if pd.isna(r) else 1.0 + 0.25 * (float(r) - 1.0) for r in ratio]
-
-
-# Stage-table columns that are steps toward the final stat line, with the waterfall's short label for each.
-_WATERFALL_LABELS = {
-    'Previous Avg': 'Previous avg', 'Player Projection': 'Projection', 'Defense multiplier': 'Defense',
-    'Context multiplier': 'Context', 'Team capacity Δ': 'Capacity', 'Carry budget Δ': 'Carry budget',
-    'Vacancy Δ': 'Vacancy', 'Top-end yardage Δ': 'Top-end yds', 'Opening-week calibration Δ': 'Opening wk',
-    'Own-history Δ': 'Own history', 'Projected value': 'Projected',
-}
 
 
 def _context_cell(name, value):
@@ -1624,10 +1613,16 @@ def _render_stat_deep_dive(detail, stat, game_log_by_season, defense_log_by_seas
             pgl_with_avg.loc[pgl_with_avg.index[-1], name] = _context_cell(name, averages[name])
         pct_cols = ({'Matchup %': [None if pd.isna(v) else float(v) for v in matchup_pct] + [averages['Matchup %']]}
                     if 'Matchup %' in context_columns else None)
+        # Each game's raw stat against his own average (the AVG row's number): green above it, red below, faint
+        # near it (2026-12-05 request). The AVG row itself stays plain.
+        raw_values = pd.to_numeric(pgl[stat], errors='coerce')
+        raw_avg = raw_values[eligible_mask].mean()
+        raw_tones = {f'Raw {label}': _allowed_tone(raw_values, [raw_avg] * len(raw_values)) + [None]}
         if any(player_games):
             st.caption("Click a game's Score to open its full box score.")
         render_game_table(
-            _style_log_table(pgl_with_avg, 'Opponent', pct_cols=pct_cols), player_games, score_col='Score',
+            _style_log_table(pgl_with_avg, 'Opponent', pct_cols=pct_cols, tone_cols=raw_tones), player_games,
+            score_col='Score',
             key=f"wr_box_player_{box_key}", owner=box_owner, season=season_year,
             height=df_auto_height(len(pgl_with_avg)),
             column_config={

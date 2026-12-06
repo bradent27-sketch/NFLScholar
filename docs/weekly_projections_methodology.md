@@ -8648,3 +8648,6 @@ think that is a relatively clear movement, especially in a small sample". Detail
 - **Note.** The board's Precip column still reads only the hour ending at kickoff. WAS@TEN week 13 shows heavy_rain
   there, but its game window is 0.7 mm (the rain ends around kickoff), so it gets no rain cut.
 - Tests: suite 1132 passed (the archive test now covers fetch-on-first-use and an unplayed week).
+- **Harness regression check** (ablation, DEFAULT vs DEFAULT minus the flag): INCONCLUSIVE in both windows, and no
+  START scope gets better when the flag is removed. Taking it out raises START-ALL RMSE by 0.001 (2022-2025 weeks 3-17)
+  and 0.003 (2026 weeks 3-10). Bar 2 passes.

@@ -109,8 +109,21 @@ sample".
   were exactly ×0.941 (coherence did not pull them apart), RB carries ×1.064, and 35 point totals dropped.
 - A finished week missing from the archive is now fetched on first use (`archived_game_precip`), so the app and the
   ledger never stop on the newest week.
-- Harness regression check (bar 2, no START scope a significant regression): queued detached after the ship. Result
-  below when it lands.
+- **Harness regression check, bar 2 passes** (`.sweeps/run_rain_adjustment.bat`; logs
+  `.sweeps/harness_rain_adjustment_2022-2025_wk3-17.log` and `_2026_wk3-10.log`). It's an ablation: base = DEFAULT, and
+  the variant removes the flag, so a positive Δ means removing the flag hurts.
+
+  | window | START-ALL RMSE (with → without) | worst START scope for the flag | verdict |
+  |---|---|---|---|
+  | 2022-2025 wk 3-17 (n=8142) | 7.438 → 7.439, Δ+0.001 CI[−0.001, +0.003] | none: all four positions Δ ≥ 0 | INCONCLUSIVE, Holm p 0.38-0.41 |
+  | 2026 wk 3-10 (n=1081) | 7.482 → 7.486, Δ+0.003 CI[−0.002, +0.011] | none: QB Δ+0.005 and TE Δ+0.009 (both CIs above 0) | INCONCLUSIVE, Holm p ≥ 0.25 |
+
+  - No START scope gets better when the flag is removed, in either window.
+  - In 2026, removing the flag makes START-QB and START-TE worse, and both CIs are above 0. They do not survive the Holm
+    correction, because only 6 games were wet.
+  - Removing the flag raises START-ALL bias by about 0.01 points (+0.040 → +0.049 in 2022-2025). So the rain cut trims
+    a slight over-projection; it doesn't create an under-projection.
+  - The overall effect is small, as expected: the flag touches about 5% of games.
 
 **Earlier verdict (2026-12-05), superseded:** the flag was kept off, pending the user's decision. A forecast-based rain cut on passing or receiving is
 not supported at the pre-set bar with 30 wet games. What survives is a small RB-carries bump that moves no points. At

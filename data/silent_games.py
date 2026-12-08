@@ -142,7 +142,9 @@ _MEMO_MAX = 8
 
 def _memo_key(stats_df, year, name_col, team_col):
     weeks = pd.to_numeric(stats_df.get('week'), errors='coerce')
-    return (int(year), len(stats_df), float(weeks.max()) if weeks.notna().any() else -1.0, name_col, team_col)
+    # the stats' load version: snap counts can post after the week's stats, so a reload of the same rows looks again
+    return (int(year), len(stats_df), float(weeks.max()) if weeks.notna().any() else -1.0, name_col, team_col,
+            stats_df.attrs.get('stats_version'))
 
 
 def _silent_rows_cached(stats_df, year, name_col, team_col):

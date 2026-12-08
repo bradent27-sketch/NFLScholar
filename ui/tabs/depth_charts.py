@@ -4,7 +4,7 @@ import streamlit as st
 
 from config import (MASTER_TEAMS_LIST, TEAM_CONFIG, TAB_PLAYER_SEARCH,
                     AVAILABLE_SEASONS, AVAILABLE_SEASONS_WITH_UPCOMING)
-from data.transforms import load_and_merge_data, fetch_intelligent_depth_chart
+from data.transforms import cache_by_stats, load_and_merge_data, fetch_intelligent_depth_chart
 from data.loaders import build_veteran_database, load_pff_data_with_fallback
 from data.utils import clean_name_exact, clean_name_for_merge
 from data.weekly_projections import (DEFAULT_FEATURES, resolve_preseason_qb1s, resolve_inseason_qb1s,
@@ -21,12 +21,12 @@ from ui.components import default_season_index
 from ui.components import quiet_note  # noqa: E402
 
 
-@st.cache_data
-def _build_snap_totals(_df, year, team):
+@cache_by_stats
+def _build_snap_totals(stats_df, year, team):
     """
     Per-player snap lookup (exact_name -> snap_pct_avg / games_played /
-    has_snap_match) for the depth-chart cell text. Cached on `year`+`team`
-    (`_df` unhashed, same convention as every other cached transform here).
+    has_snap_match) for the depth-chart cell text. Cached per team and load of
+    the stats (data.transforms.stats_key).
 
     FILTERED TO ONE TEAM on purpose, not league-wide: the lookup key is
     the abbreviated "F.Last" cell name, which nflverse only guarantees
@@ -52,7 +52,7 @@ def _build_snap_totals(_df, year, team):
     ordering (still median-based) stays explainable.
 
     Computed as snap_pct_avg * snap_games_played / team_weeks - NOT by
-    summing weekly_snap_pct rows in `_df` (an earlier version of this
+    summing weekly_snap_pct rows in `stats_df` (an earlier version of this
     function did exactly that, and it looked right for skill positions but
     silently undercounted every offensive lineman to roughly a third of
     their real share). weekly_snap_pct only exists on a ROW where
@@ -79,10 +79,10 @@ def _build_snap_totals(_df, year, team):
     0.0 (not NaN), so the fallback branch below uses the prior-season
     snap_pct_avg instead, same as before.
     """
-    t_col = 'recent_team' if 'recent_team' in _df.columns else ('team' if 'team' in _df.columns else None)
+    t_col = 'recent_team' if 'recent_team' in stats_df.columns else ('team' if 'team' in stats_df.columns else None)
     if t_col is None:
         return pd.DataFrame()
-    df = _df[_df[t_col].astype(str).str.upper() == str(team).upper()]
+    df = stats_df[stats_df[t_col].astype(str).str.upper() == str(team).upper()]
     if df.empty:
         return pd.DataFrame()
     dc_name_col = 'player_name' if 'player_name' in df.columns else 'exact_name'

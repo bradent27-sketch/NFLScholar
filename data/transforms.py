@@ -10,7 +10,23 @@ import numpy as np
 import streamlit as st
 
 from data.utils import calculate_percentile, calculate_percentile_qualified, clean_name_exact, clean_name_for_merge
-from data.loaders import load_pfr_pass_block, load_pfr_def_pressure, load_team_pass_attempts_faced, load_schedule, load_pbp
+from data.loaders import (load_pfr_pass_block, load_pfr_def_pressure, load_team_pass_attempts_faced, load_schedule, load_pbp,
+                          CACHE_TTL_SECONDS)
+
+
+def stats_key(df):
+    """What the caches below know a frame by: the version load_year_data stamped on it, so a reload recomputes everything
+    built on it. Hashing a ~14k-row, 240-column frame on every Streamlit rerun is too slow, and leaving it out of the key
+    froze the app on the stats it first loaded (2026-12-08: a week 14 board built on Sunday morning's stats). A frame with
+    no version (a PFF table, a test's hand-made frame) is known by its contents."""
+    version = df.attrs.get('stats_version')
+    if version is not None:
+        return version, len(df)
+    return tuple(map(str, df.columns)), pd.util.hash_pandas_object(df).to_numpy().tobytes()
+
+
+# The ttl only frees memory: a new version gets its own entry at once, and the old one is dropped within the hour.
+cache_by_stats = st.cache_data(ttl=CACHE_TTL_SECONDS, hash_funcs={pd.DataFrame: stats_key})
 
 
 # v2_xtd (docs/model_improvement_plan_2026-09-23.md item 6). Zone edges in
@@ -361,8 +377,8 @@ def _merge_redzone_share(df, _stats_df, stats_name_col, year, out_name_col='Play
     return df
 
 
-@st.cache_data
-def build_points_allowed_matrix(_stats_df, year):
+@cache_by_stats
+def build_points_allowed_matrix(stats_df, year):
     """
     Fantasy points allowed per game by opponent team and position - the
     source matrix for the Defensive Yield heatmap AND the rest-of-season
@@ -370,17 +386,12 @@ def build_points_allowed_matrix(_stats_df, year):
     per-defense rows onto each team's set of upcoming opponents). Per-game
     average (not season sum) so bye weeks don't distort a team's rate.
 
-    `_stats_df` underscore-prefixed (not hashed, same convention as
-    apply_scoring_and_percentiles) - `year` is a cheap, real cache key.
-    IMPORTANT: without a real (non-underscore) argument here, every call
-    would share one cache entry regardless of which year's frame was
-    actually passed in, since st.cache_data has nothing left to hash -
-    caught by testing a year switch in the running app returning stale data.
+    Cached per load of the stats and scoring format (stats_key).
     """
-    if _stats_df.empty or 'opponent_team' not in _stats_df.columns:
+    if stats_df.empty or 'opponent_team' not in stats_df.columns:
         return pd.DataFrame()
-    gp = _stats_df.groupby('opponent_team', observed=True)['week'].nunique().to_dict()
-    def_pts = _stats_df.groupby(['opponent_team', 'position'], observed=True)['fantasy_points'].sum().reset_index()
+    gp = stats_df.groupby('opponent_team', observed=True)['week'].nunique().to_dict()
+    def_pts = stats_df.groupby(['opponent_team', 'position'], observed=True)['fantasy_points'].sum().reset_index()
     def_pts['games'] = def_pts['opponent_team'].map(gp).replace(0, 1)
     def_pts['pts_per_game'] = def_pts['fantasy_points'] / def_pts['games']
     matrix = def_pts.pivot(index='opponent_team', columns='position', values='pts_per_game').fillna(0)
@@ -624,7 +635,7 @@ def build_market_projection(props_data, player_name):
 
 
 @st.cache_data
-def build_strength_of_schedule(_schedule_df, _def_matrix, year, remaining_only=True):
+def build_strength_of_schedule(schedule_df, def_matrix, year, remaining_only=True):
     """
     Rest-of-season strength of schedule: for each team, averages the
     fantasy-points-allowed-per-game (by position) of every opponent left on
@@ -635,17 +646,16 @@ def build_strength_of_schedule(_schedule_df, _def_matrix, year, remaining_only=T
     this reads the same direction as the heatmap it's built from.
 
     Falls back to the full season's games if remaining_only is requested but
-    every game in _schedule_df is already played (e.g. viewing a completed
+    every game in schedule_df is already played (e.g. viewing a completed
     prior season) - a 0-game remaining table would just be empty and useless.
 
-    Both `_schedule_df`/`_def_matrix` are underscore-prefixed (not hashed,
-    same convention as apply_scoring_and_percentiles) since `year` plus the
-    small `remaining_only` bool are already a sufficient, cheap cache key.
+    Both frames are small and hashed by content, so a newly played week
+    drops out of "remaining" as soon as the schedule has its scores.
     """
-    if _schedule_df.empty or _def_matrix.empty:
+    if schedule_df.empty or def_matrix.empty:
         return pd.DataFrame()
 
-    sched = _schedule_df.copy()
+    sched = schedule_df.copy()
     if remaining_only:
         remaining = sched[sched['home_score'].isna()]
         if not remaining.empty:
@@ -655,8 +665,8 @@ def build_strength_of_schedule(_schedule_df, _def_matrix, year, remaining_only=T
     away_side = sched[['week', 'home_team', 'away_team']].rename(columns={'away_team': 'Team', 'home_team': 'Opponent'})
     flat = pd.concat([home_side, away_side], ignore_index=True)
 
-    pos_cols = [c for c in ['QB', 'RB', 'WR', 'TE'] if c in _def_matrix.columns]
-    matrix = _def_matrix.set_index('Team')[pos_cols] if 'Team' in _def_matrix.columns else _def_matrix[pos_cols]
+    pos_cols = [c for c in ['QB', 'RB', 'WR', 'TE'] if c in def_matrix.columns]
+    matrix = def_matrix.set_index('Team')[pos_cols] if 'Team' in def_matrix.columns else def_matrix[pos_cols]
 
     flat = flat[flat['Opponent'].isin(matrix.index)]
     if flat.empty:
@@ -671,21 +681,17 @@ def build_strength_of_schedule(_schedule_df, _def_matrix, year, remaining_only=T
 
 
 @st.cache_data
-def build_oline_protection_metrics(_pfr_pass_df, year):
+def build_oline_protection_metrics(pfr_pass_df, year):
     """
     Team pass-protection quality proxy: the team's primary starter (most
     pass attempts) PFR pressure_pct - there's no free per-lineman
     pressure-allowed export, but pressure allowed is overwhelmingly a
     function of the five guys in front of him, so this is a reasonable
     team-level stand-in. Lower pressure_pct = better protection.
-
-    `year` is a real (non-underscore) cache key alongside the unhashed
-    `_pfr_pass_df` - see build_points_allowed_matrix's docstring for why
-    this matters (without it, every year would share one stale cache entry).
     """
-    if _pfr_pass_df.empty or 'team' not in _pfr_pass_df.columns:
+    if pfr_pass_df.empty or 'team' not in pfr_pass_df.columns:
         return pd.DataFrame()
-    df = _pfr_pass_df.sort_values('pass_attempts', ascending=False).drop_duplicates(subset=['team'])
+    df = pfr_pass_df.sort_values('pass_attempts', ascending=False).drop_duplicates(subset=['team'])
     out = df[['team', 'player', 'pass_attempts', 'pressure_pct', 'times_pressured']].rename(columns={
         'team': 'Team', 'player': 'Starting QB', 'pass_attempts': 'Dropbacks', 'pressure_pct': 'Pressure Allowed %', 'times_pressured': 'Times Pressured',
     })
@@ -693,32 +699,27 @@ def build_oline_protection_metrics(_pfr_pass_df, year):
 
 
 @st.cache_data
-def build_def_pressure_metrics(_pfr_def_df, _pass_attempts_faced, year):
+def build_def_pressure_metrics(pfr_def_df, pass_attempts_faced, year):
     """
     Defensive pressure rate generated: total pressures (PFR's `prss`, which
     already combines sacks/hurries/knockdowns into one count) summed by
     team, divided by that defense's total pass attempts faced (from
     nflverse team stats) - turns a raw counting stat into a rate so teams
     that played more snaps/games aren't overstated.
-
-    `year` is a real (non-underscore) cache key - see
-    build_points_allowed_matrix's docstring for why (both other args here
-    are underscore-prefixed and would otherwise share one stale cache entry
-    across every year).
     """
-    if _pfr_def_df.empty or 'tm' not in _pfr_def_df.columns or _pass_attempts_faced.empty:
+    if pfr_def_df.empty or 'tm' not in pfr_def_df.columns or pass_attempts_faced.empty:
         return pd.DataFrame()
-    agg = _pfr_def_df.groupby('tm', observed=True).agg(
+    agg = pfr_def_df.groupby('tm', observed=True).agg(
         Pressures=('prss', 'sum'), Sacks=('sk', 'sum'), Hurries=('hrry', 'sum'), Knockdowns=('qbkd', 'sum'),
     ).reset_index().rename(columns={'tm': 'Team'})
-    agg['Dropbacks Faced'] = agg['Team'].map(_pass_attempts_faced)
+    agg['Dropbacks Faced'] = agg['Team'].map(pass_attempts_faced)
     agg = agg[agg['Dropbacks Faced'].notna() & (agg['Dropbacks Faced'] > 0)]
     agg['Pressure Rate %'] = (agg['Pressures'] / agg['Dropbacks Faced'] * 100).round(1)
     return agg[['Team', 'Pressures', 'Dropbacks Faced', 'Pressure Rate %', 'Sacks', 'Hurries', 'Knockdowns']].sort_values('Pressure Rate %', ascending=False)
 
 
-@st.cache_data
-def apply_scoring_and_percentiles(_stats, year, scoring_mode="Full PPR"):
+@cache_by_stats
+def apply_scoring_and_percentiles(loaded, year, scoring_mode="Full PPR"):
     """
     Cheap, scoring-format-dependent step, split out of what used to be one
     fused load_and_merge_data(year, scoring_mode) function. Toggling the PPR
@@ -728,18 +729,15 @@ def apply_scoring_and_percentiles(_stats, year, scoring_mode="Full PPR"):
     Canonical column names (receiving_yards, receptions, etc.) already exist
     at this point courtesy of load_year_data(), so no alias fallback needed.
 
-    IMPORTANT: the stats param is underscore-prefixed (`_stats`) so
-    st.cache_data does NOT hash it - every tab calls this at least once per
-    Streamlit rerun (Streamlit re-executes every tab's body on every widget
-    interaction anywhere in the app, not just the visible tab), and hashing
-    a ~20k-row / 190-col DataFrame on every single one of those calls was
-    the dominant source of felt "choppiness" clicking around the app,
-    independent of how fast the actual transform logic itself runs. `year` +
-    `scoring_mode` (cheap primitives) are the real cache key instead -
-    correct because this function's output is fully determined by which
-    year's data was loaded and the scoring mode, never by object identity.
+    Cached on the loaded frame's version (stats_key), not its contents:
+    every tab calls this at least once per Streamlit rerun, and hashing a
+    ~20k-row / 190-col DataFrame on each of those calls was the dominant
+    source of felt "choppiness" clicking around the app. The result carries
+    its own version (load + scoring format) for the caches built on it.
     """
-    stats = _stats.copy()
+    stats = loaded.copy()
+    if 'stats_version' in stats.attrs:
+        stats.attrs['stats_version'] += f'|{scoring_mode}'
     rec_mult = 1.0 if "Full" in scoring_mode else (0.5 if "Half" in scoring_mode else 0.0)
 
     # IDP (defensive) scoring - this was a pre-existing gap (confirmed in
@@ -804,7 +802,7 @@ def load_and_merge_data(year, scoring_mode="Full PPR"):
     """
     Thin wrapper kept so every existing call site is unchanged. Splits the
     expensive year-load (cached on year) from the cheap scoring-format math
-    (cached on year+scoring_mode, but far cheaper to recompute on a miss) --
+    (cached on that load + scoring_mode, far cheaper to recompute on a miss) --
     see data/loaders.load_year_data() and apply_scoring_and_percentiles()
     above for the reasoning and numbers.
     """
@@ -814,13 +812,10 @@ def load_and_merge_data(year, scoring_mode="Full PPR"):
     return stats, team_col, name_col, global_rookie_names
 
 
-@st.cache_data
-def precompute_league_percentiles(_df, name_field, year):
-    """
-    `_df` is underscore-prefixed (not hashed) - see apply_scoring_and_percentiles
-    above for why; `year` (cheap) is the real cache key alongside name_field.
-    """
-    df_calc = _df.copy()
+@cache_by_stats
+def precompute_league_percentiles(stats_df, name_field, year):
+    """Each player's season totals, rates and league percentiles. Cached per load of the stats and scoring format (stats_key)."""
+    df_calc = stats_df.copy()
     if df_calc.empty or name_field not in df_calc.columns: return pd.DataFrame()
 
     # A year with no weekly stats file yet (e.g. an upcoming season before
@@ -1018,8 +1013,8 @@ def build_recent_form_rank(_stats_df, name_col, team_col, n_weeks=4):
     return summary.sort_values('Recent Avg FPTS', ascending=False).reset_index(drop=True)
 
 
-@st.cache_data
-def build_risers_report(_stats_df, name_col, team_col, year, min_weeks=2, top_n=25):
+@cache_by_stats
+def build_risers_report(stats_df, name_col, team_col, year, min_weeks=2, top_n=25):
     """
     Waiver-wire "risers" - players whose most recent game was a big
     percentile jump over their season-to-date average. Built almost
@@ -1027,13 +1022,12 @@ def build_risers_report(_stats_df, name_col, team_col, year, min_weeks=2, top_n=
     columns from apply_scoring_and_percentiles), so this is a thin layer
     on top rather than a new stats pipeline.
 
-    `_stats_df` underscore-prefixed (not hashed) - see
-    apply_scoring_and_percentiles for why; `year` is the real cache key.
+    Cached per load of the stats (stats_key).
     """
-    if _stats_df.empty or 'week' not in _stats_df.columns or 'fantasy_points_wk_pct' not in _stats_df.columns:
+    if stats_df.empty or 'week' not in stats_df.columns or 'fantasy_points_wk_pct' not in stats_df.columns:
         return pd.DataFrame()
 
-    df = _stats_df[pd.to_numeric(_stats_df['week'], errors='coerce').fillna(0) > 0].copy()
+    df = stats_df[pd.to_numeric(stats_df['week'], errors='coerce').fillna(0) > 0].copy()
     # Offense + kickers only - a standard non-IDP waiver wire doesn't
     # include defensive players or O-linemen.
     from config import OFFENSE_SKILL_POSITIONS
@@ -1098,21 +1092,20 @@ def build_risers_report(_stats_df, name_col, team_col, year, min_weeks=2, top_n=
     return out
 
 
-@st.cache_data
-def build_rookie_watch(_stats_df, name_col, team_col, global_rookie_names, year):
+@cache_by_stats
+def build_rookie_watch(stats_df, name_col, team_col, global_rookie_names, year):
     """
     Rookie leaderboard using global_rookie_names (now that its underlying
     rookie_year comparison bug is fixed) plus draft capital already pulled
     into bio_cols (draft_number/draft_club/entry_year), ranked by average
     fantasy output. One row per rookie for the season, not per week.
 
-    `_stats_df` underscore-prefixed (not hashed) - see
-    apply_scoring_and_percentiles for why; `year` is the real cache key.
+    Cached per load of the stats (stats_key).
     """
-    if _stats_df.empty or not global_rookie_names:
+    if stats_df.empty or not global_rookie_names:
         return pd.DataFrame()
 
-    df = _stats_df.copy()
+    df = stats_df.copy()
     # Offense + kickers only - a standard non-IDP league doesn't roster
     # rookie defenders or O-linemen off a rookie-watch board.
     from config import OFFENSE_SKILL_POSITIONS
@@ -1177,13 +1170,13 @@ def build_rookie_watch(_stats_df, name_col, team_col, global_rookie_names, year)
         # and a rookie board is dominated by WRs, so it read as an
         # always-blank column for most rows. Red-zone share is meaningful
         # for both: target share for WR/TE, carry share for RB.
-        summary = _merge_redzone_share(summary, _stats_df, name_col, year, out_name_col='Player', pos_col='Pos')
+        summary = _merge_redzone_share(summary, stats_df, name_col, year, out_name_col='Player', pos_col='Pos')
         # Explicit column order (there wasn't one before - display order
         # just fell out of agg_spec's dict-insertion order) - Player, Pos,
         # Team, Draft Pick lead, then Avg FPTS, then everything else
         # (Snap %, Targets, Rec/Rush Yds, Games, RZ share) keeps its
         # existing relative order. Filtered against summary.columns since
-        # several of these are conditional on what _stats_df happens to
+        # several of these are conditional on what stats_df happens to
         # carry (see the opt_col loop above).
         lead_cols = [c for c in ['Player', 'Pos', 'Team', 'Draft Pick', 'Avg FPTS'] if c in summary.columns]
         summary = summary[lead_cols + [c for c in summary.columns if c not in lead_cols]]
@@ -1542,12 +1535,11 @@ def build_player_historical_summary(selected_player, scoring_rule, years=(2023, 
     return hist_grouped
 
 
-@st.cache_data
-def fetch_intelligent_depth_chart(team, _stats_df, _df_pff_rec, year,
+@cache_by_stats
+def fetch_intelligent_depth_chart(team, stats_df, df_pff_rec, year,
                                   _ourlads_rank_map=None, ourlads_sig=""):
     """
-    `_stats_df`/`_df_pff_rec` underscore-prefixed (not hashed) - see
-    apply_scoring_and_percentiles for why; `team`+`year` are the real cache key.
+    Cached per team, load of the stats and PFF receiving table (stats_key).
 
     `_ourlads_rank_map` ({clean_name_exact(name) -> listed slot, 1 = starter})
     is the Depth Charts tab's imported Ourlads chart for THIS team. It is
@@ -1557,7 +1549,7 @@ def fetch_intelligent_depth_chart(team, _stats_df, _df_pff_rec, year,
     weekly snap data yet (an upcoming/just-started season) - a past season
     keeps its authoritative full-season snap ordering and ignores the map.
     """
-    t_col = 'recent_team' if 'recent_team' in _stats_df.columns else ('team' if 'team' in _stats_df.columns else None)
+    t_col = 'recent_team' if 'recent_team' in stats_df.columns else ('team' if 'team' in stats_df.columns else None)
     if not t_col: return pd.DataFrame()
 
     # Captured BEFORE any per-player collapsing below: for a year with no
@@ -1569,9 +1561,9 @@ def fetch_intelligent_depth_chart(team, _stats_df, _df_pff_rec, year,
     # ever existed lets the snap_score block below skip that placeholder
     # entirely instead of letting it silently outrank the real
     # snap_pct_avg fallback data.
-    had_real_weekly_data = 'week' in _stats_df.columns
+    had_real_weekly_data = 'week' in stats_df.columns
 
-    team_df = _stats_df[_stats_df[t_col].astype(str).str.upper() == team.upper()].copy()
+    team_df = stats_df[stats_df[t_col].astype(str).str.upper() == team.upper()].copy()
     if team_df.empty: return pd.DataFrame()
 
     n_col = 'player_name' if 'player_name' in team_df.columns else ('full_name' if 'full_name' in team_df.columns else 'player_display_name')
@@ -1624,8 +1616,8 @@ def fetch_intelligent_depth_chart(team, _stats_df, _df_pff_rec, year,
             else: agg_spec[c] = 'first'
         team_df = team_df[keep_cols].groupby(dedup_key, as_index=False, observed=True).agg(agg_spec)
 
-    if not _df_pff_rec.empty and 'slot_rate' in _df_pff_rec.columns:
-        slot_map = dict(zip(_df_pff_rec['player'].str.lower(), _df_pff_rec['slot_rate']))
+    if not df_pff_rec.empty and 'slot_rate' in df_pff_rec.columns:
+        slot_map = dict(zip(df_pff_rec['player'].str.lower(), df_pff_rec['slot_rate']))
         team_df['slot_rate'] = team_df[n_col].astype(str).str.lower().map(slot_map).fillna(0)
     else:
         team_df['slot_rate'] = 0

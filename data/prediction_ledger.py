@@ -24,6 +24,7 @@ import glob
 import hashlib
 import os
 import subprocess
+import time
 
 import numpy as np
 import pandas as pd
@@ -75,8 +76,9 @@ def _recent_ledger_path(year, week, feat_hash, within_seconds=3600):
     pattern = os.path.join(LEDGER_DIR, f'{year}_wk{week:02d}_*.parquet')
     for path in sorted(glob.glob(pattern), reverse=True):
         try:
-            mtime_age = pd.Timestamp.now().timestamp() - os.path.getmtime(path)
-            if mtime_age >= within_seconds:
+            # time.time(), not pd.Timestamp.now().timestamp(): that reads local time as UTC, which made this hour 7 hours
+            # in Kansas and dropped Sunday's later pre-kickoff boards (2026-12-06)
+            if time.time() - os.path.getmtime(path) >= within_seconds:
                 continue
             existing_hash = pd.read_parquet(path, columns=['feature_hash'])['feature_hash'].iloc[0]
         except Exception:

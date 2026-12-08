@@ -8651,3 +8651,25 @@ think that is a relatively clear movement, especially in a small sample". Detail
 - **Harness regression check** (ablation, DEFAULT vs DEFAULT minus the flag): INCONCLUSIVE in both windows, and no
   START scope gets better when the flag is removed. Taking it out raises START-ALL RMSE by 0.001 (2022-2025 weeks 3-17)
   and 0.003 (2026 weeks 3-10). Bar 2 passes.
+
+### 2026-12-08 - FIX: a running app built boards on the stats it first loaded (no projection math changes)
+The user's week 14 board (built Tuesday 7:08 AM) had no week 13 games except Thursday's KC@LA. The stats on disk were current.
+The app had been running since Sunday 8:46 AM.
+- **Cause.** `apply_scoring_and_percentiles` was cached on (year, scoring format) with no expiry, and the stats themselves were
+  not part of the key. The first stats a process loaded were served until it restarted. Scheduled refreshes run in new
+  processes, so they were not affected.
+- **Fix.** `load_year_data` stamps each load with a version, and every cache built on the season stats keys on it
+  (`data.transforms.stats_key`, `cache_by_stats`): scoring, points allowed, league percentiles, risers, rookie watch, and the two
+  depth chart tables. The scored stats' version includes the scoring format, so points allowed and the percentiles now also
+  follow the PPR setting (they kept whichever format was opened first).
+- **Same flaw, also fixed.** The backup-TE snap shares were kept for the life of the process, and the silent-games memo did not
+  look again when snap counts posted after the stats. The strength-of-schedule and pressure tables now hash their small inputs.
+- **Downloads.** nflreadpy's own file cache expired after 24 h, under our 6 h refresh, so a refresh could be handed a day-old
+  file. It now expires after 6 h. The game slate (final scores) is read again hourly instead of daily.
+- **Ledger.** The one-board-per-hour throttle read local time as UTC, so it lasted 7 h in CST. The Sunday 12-06 10:45 AM and 1:50 PM
+  refresh boards were not saved and cannot be recovered; the 8:47 AM board stands for the games before 6 PM.
+- **Checks.** The 2026 week 14, 2024 week 12 and 2025 week 15 boards are identical on the old and new code in fresh processes.
+  Seven of the eight new tests fail on the old code. Of 59 saved 2026 boards (weeks 3-14), the 12-08 7:08 AM one is the only one
+  built on stale stats. Suite 1140 passed.
+- **What remains.** Inside a running app, stats can still be an hour or two behind a new download, and a download is at most
+  6 h old.

@@ -50,6 +50,17 @@ def test_with_silent_games_appends_and_keeps_categories(monkeypatch):
     assert te['targets'].mean() == 0.5                                                   # one target over two games played
 
 
+def test_snap_counts_posted_after_the_stats_are_read_on_the_next_load(monkeypatch):
+    sg._MEMO.clear()
+    stats = _stats()
+    stats.attrs['stats_version'] = 'load 1'
+    monkeypatch.setattr(sg, '_snap_games', lambda year: pd.DataFrame())
+    assert int(sg.with_silent_games(stats, 2024, 'player_display_name', 'team')[sg.SILENT_FLAG].sum()) == 0
+    monkeypatch.setattr(sg, '_snap_games', lambda year: _snaps())
+    stats.attrs['stats_version'] = 'load 2'                                              # the same rows, loaded again
+    assert int(sg.with_silent_games(stats, 2024, 'player_display_name', 'team')[sg.SILENT_FLAG].sum()) == 2
+
+
 def test_played_players_counts_a_silent_game(monkeypatch):
     monkeypatch.setattr(sg, '_snap_games', lambda year: _snaps())
     sg._MEMO.clear()

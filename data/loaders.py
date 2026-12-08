@@ -8,20 +8,26 @@ chains) - preserved unchanged from the pre-modularization version.
 import os
 import re
 import glob
+import time
 import pandas as pd
 import numpy as np
 import requests
 import streamlit as st
 import nflreadpy
 
+from data.historical_availability import CACHE_MAX_AGE_HOURS
+
 # nflreadpy defaults to MEMORY caching, which means every single app restart
 # re-downloads everything it pulls from nflverse - including play-by-play
 # (~50k rows x 372 cols per season) - and a network outage kills those
 # features entirely. FILESYSTEM mode writes downloads to the OS user cache
-# dir with nflreadpy's default 24h expiry: restarts are near-instant, the
-# app keeps working offline on yesterday's data, and in-season data still
-# refreshes daily. This module is the app's only nflreadpy import, so
-# setting it here covers every call site.
+# dir, so restarts are near-instant. This module is the app's only nflreadpy
+# import, so setting it here covers every call site.
+#
+# The expiry must not be longer than CACHE_MAX_AGE_HOURS, the age at which
+# our own data/cache copies refresh: at nflreadpy's default 24h, a refresh
+# could be handed a day-old file and save it with a new timestamp, and the
+# schedule went a day without the last games' scores (2026-12-08).
 try:
     # update_config lives in the config submodule, NOT the top-level
     # package (confirmed: nflreadpy.update_config raises AttributeError) -
@@ -29,7 +35,7 @@ try:
     # that mistake, so if touching this, re-verify get_config().cache_mode
     # actually reports FILESYSTEM afterward.
     from nflreadpy.config import update_config as _nfl_update_config
-    _nfl_update_config(cache_mode="filesystem")
+    _nfl_update_config(cache_mode="filesystem", cache_duration=int(CACHE_MAX_AGE_HOURS * 3600))
 except Exception:
     pass  # worst case is the old behavior (memory cache), never a crash
 
@@ -899,6 +905,8 @@ def load_year_data(year):
     # above to batch its one-or-two-column assignment.
     stats = stats.copy()
 
+    # Names this load for every cache built on it (data.transforms.stats_key): a reload gets a new name.
+    stats.attrs['stats_version'] = f'{year}@{time.time_ns()}'
     return stats, team_col, name_col, global_rookie_names
 
 

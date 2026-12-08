@@ -2,6 +2,7 @@
 import os
 import sys
 import tempfile
+import time
 
 import numpy as np
 import pandas as pd
@@ -133,6 +134,16 @@ def test_record_board_writes_a_file_and_throttles_reruns():
             assert len(os.listdir(pl.LEDGER_DIR)) == 2
         finally:
             pl.LEDGER_DIR = original_dir
+
+
+def test_a_board_is_saved_again_after_an_hour(tmp_path, monkeypatch):
+    """The throttle is one hour on the real clock (it lasted 7 in Kansas: local time was read as UTC)."""
+    monkeypatch.setattr(pl, 'LEDGER_DIR', str(tmp_path))
+    first = pl.record_board(2026, 3, _model_df(), feats={'v2_foo'})
+    for minutes, saved_again in ((50, False), (70, True)):
+        stamp = time.time() - minutes * 60
+        os.utime(first, (stamp, stamp))
+        assert (pl.record_board(2026, 3, _model_df(), feats={'v2_foo'}) != first) is saved_again
 
 
 def test_record_board_never_raises_on_bad_input():

@@ -386,8 +386,8 @@ must not lose that evidence. Popup traces expose excluded sample counts and reas
 
 ### nflreadpy (live pulls, all cached)
 nflreadpy is set to FILESYSTEM cache mode at import time in data/loaders.py
-(24h expiry, OS user-cache dir) — restarts reuse yesterday's downloads and the app
-tolerates being offline. NOTE: `update_config` lives in `nflreadpy.config`, NOT the
+(6h expiry, OS user-cache dir) — restarts reuse recent downloads. The expiry must not be
+longer than `CACHE_MAX_AGE_HOURS`, or a refresh of data/cache is handed an old file. NOTE: `update_config` lives in `nflreadpy.config`, NOT the
 top-level package — a top-level call raises AttributeError, and the defensive
 try/except around the config call would swallow exactly that mistake silently, so
 re-verify `get_config().cache_mode` actually reports FILESYSTEM if touching this.
@@ -900,9 +900,10 @@ depth-chart over-spreading bug, both fixed), and the remaining book-confirmed ga
 
 2. **`@st.cache_data` cache keys.** Underscore-prefixed params are NOT hashed. A cached
    function whose only real inputs are underscore-prefixed shares ONE stale entry across
-   all calls (year switches returned wrong-year data until `year` was added as a real
-   param). Every cached transform here takes `year`; keep that pattern. Cheap groupbys
-   over already-cached frames are deliberately left uncached instead.
+   all calls, and adding `year` is not enough: until 2026-12-08 a running app kept the
+   stats it first loaded. A cached transform that takes the season stats uses
+   `@cache_by_stats` (data/transforms.py), which keys on the load's version. Small frames
+   are hashed whole. Cheap groupbys over already-cached frames are left uncached.
 
 3. **Name formats differ per source, in ~4 distinct ways:**
    - nflverse `player_display_name`: "Patrick Mahomes" (full)

@@ -926,7 +926,7 @@ BACKUP_TE_ACTIVITY_BANDS = (       # (upper edge of the last snap share, factor)
 )
 
 
-@lru_cache(maxsize=16)
+@st.cache_data(show_spinner=False, ttl=CACHE_TTL_SECONDS)
 def _te_last_snap_shares(year, as_of_week):
     """{clean name: offensive snap share in his latest snap-count row before ``as_of_week`` this season} for TEs, from the
     cached nflverse snap counts (every snap-taker, stat line or not)."""

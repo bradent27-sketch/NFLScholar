@@ -42,6 +42,7 @@ import pandas as pd
 import streamlit as st
 
 from config import TEAM_CONFIG
+from data.loaders import CACHE_TTL_SECONDS
 
 # Eastern, because the source is Eastern and the NFL schedules in it. The
 # porting notes moved CBB to Central and made the timezone a knob; here the
@@ -264,16 +265,16 @@ def week_kickoffs(season, week):
     return out
 
 
-@st.cache_data(ttl=86400, show_spinner=False)
+@st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner=False)
 def _raw_slate():
-    """The whole published file. Daily - a schedule must not be a week stale."""
+    """The whole published file. Hourly: it carries the final scores the box-score links show."""
     try:
         return pd.read_csv(SLATE_CSV, low_memory=False), None
     except Exception as exc:
         return pd.DataFrame(), f"Couldn't download the schedule: {exc}"
 
 
-@st.cache_data(ttl=86400, show_spinner=False)
+@st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner=False)
 def season_slate(season):
     """
     One season, normalized once and sliced per view.

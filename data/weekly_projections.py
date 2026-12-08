@@ -7394,14 +7394,16 @@ def resolve_inseason_qb1s(current_qbs, current_name_col, current_team_col,
                 warnings.append(f"{team}: QB1 override '{_m_player}' is listed out/doubtful this week; "
                                 'using the automatic starter for this week instead.')
                 manual = manual.iloc[0:0]
-            elif (ret is not None and ret['key'] != _m_key and np.isfinite(_m_from)
+            elif (ret is not None and ret['key'] != _m_key and np.isfinite(_m_from) and _m_from < as_of_week
                   and ret['first_injured_week'] <= _m_from <= ret['last_injured_week'] + 1):
                 # A fill-in chosen while the regular starter was injured, and
                 # that starter is now healthy again: the fill-in choice is stale.
+                # A choice saved for this very week is not: it was made for this
+                # game (2026 MIN week 14, Kirk Cousins over Carson Wentz).
                 warnings.append(
                     f"{team}: QB1 override '{_m_player}' was set in week {int(_m_from)} while "
                     f"{ret['player']} was injured; {ret['player']} is no longer listed out, so he is "
-                    'projected as the starter. Re-save the override to keep the fill-in.')
+                    f'projected as the starter. Re-save the override for week {int(as_of_week)} to keep the fill-in.')
                 manual = manual.iloc[0:0]
         if override_expiry_out_by_week is not None and len(manual) == 1:
             _m_player = str(manual.iloc[0]['player']).strip()

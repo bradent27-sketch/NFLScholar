@@ -236,10 +236,13 @@ Weekly raw PFF reports are Git-ignored; do not stage them with a public push.
 
 ### Expected QB1 selection for weekly projections
 `data/qb1_overrides.csv` is the explicit, user-maintained expected-QB1 input for the
-weekly model. It uses `year,team,player` rows and is managed from the Depth Charts tab's
+weekly model. It uses `year,team,player,from_week,through_week` rows and is managed from the Depth Charts tab's
 **Weekly projection QB1 selection** panel. It is deliberately separate from the generated
 Depth Charts display: that display is a useful roster heuristic, but does not choose the
 model's QB1.
+A choice whose `from_week` is the week being projected always wins, unless that QB is listed
+out or doubtful. An older choice can give way to a starter back from injury or to a QB who
+has started since (`resolve_inseason_qb1s`); the board warns when it does.
 
 #### Local Ourlads preseason import
 `data.ourlads_depth_charts` can normalize printer-friendly Ourlads pages that the user has

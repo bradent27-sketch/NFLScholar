@@ -141,6 +141,10 @@ columns are post-recal. The difference leaks into the market number, even for a 
 
 ### 6. A QB1 fill-in saved for this week is dropped until the starter is listed out (logic + message, MEDIUM, your call)
 
+**FIXED 2026-12-08** (user: "Yes, fix it"), choice (a): an override saved for the week being projected wins unless its QB is listed
+out or doubtful. One saved for an earlier week still gives way to the returning starter, and the warning now names the week to
+re-save it for. Details: the 2026-12-08 entry in `docs/weekly_projections_methodology.md`.
+
 **What happens.** On the week-13 board, MIN projects Carson Wentz and NE projects Drake Maye ("Starter back from injury"). Yet
 Kirk Cousins and Tommy DeVito started week 12, and their overrides were saved for week 13.
 

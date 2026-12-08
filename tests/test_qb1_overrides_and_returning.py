@@ -161,6 +161,30 @@ def test_fill_in_override_set_during_the_injury_gives_way_when_the_starter_retur
     assert flag['by_team']['CHI']['status'] == 'manual_override'
 
 
+def test_a_fill_in_saved_for_the_week_being_projected_wins_over_the_returning_starter():
+    # 2026 MIN week 14: Wentz listed out weeks 12-13 and off the week-14 report, Cousins saved for week 14
+    hist = _history([['Starter', 'MIN', 11, 100], ['Fill In', 'MIN', 12, 100], ['Fill In', 'MIN', 13, 100]])
+    out = {12: {key('Starter')}, 13: {key('Starter')}}
+    roles = dict(prior_share={('MIN', key('Starter')): 0.9}, overrides=_override('MIN', 'Fill In', 14.0))
+    _, flag = _resolve(hist, 14, out, **roles)
+    assert flag['by_team']['MIN']['status'] == 'manual_override'
+    assert flag['by_team']['MIN']['player'] == 'Fill In'
+    assert not flag['warnings']
+    # Listed out himself: the choice is still skipped for the week.
+    _, flag = _resolve(hist, 14, out, unavailable={'Fill In'}, **roles)
+    assert flag['by_team']['MIN']['player'] == 'Starter'
+
+
+def test_the_re_save_the_warning_asks_for_keeps_the_fill_in():
+    hist = _history([['Starter', 'NO', 11, 100], ['Starter', 'NO', 12, 100], ['Fill In', 'NO', 13, 100]])
+    roles = dict(prior_share={('NO', key('Starter')): 0.9})
+    _, flag = _resolve(hist, 14, {13: {key('Starter')}}, overrides=_override('NO', 'Fill In', 13.0), **roles)
+    assert flag['by_team']['NO']['player'] == 'Starter'
+    assert any('Re-save the override for week 14 to keep the fill-in' in w for w in flag['warnings'])
+    _, flag = _resolve(hist, 14, {13: {key('Starter')}}, overrides=_override('NO', 'Fill In', 14.0), **roles)
+    assert flag['by_team']['NO']['player'] == 'Fill In'
+
+
 # --- the rule only runs once this week's availability report is loaded ------------
 
 def test_returning_rule_is_gated_on_a_loaded_availability_report():

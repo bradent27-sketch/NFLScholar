@@ -8673,3 +8673,17 @@ The app had been running since Sunday 8:46 AM.
   built on stale stats. Suite 1140 passed.
 - **What remains.** Inside a running app, stats can still be an hour or two behind a new download, and a download is at most
   6 h old.
+
+### 2026-12-08 - FIX: a QB1 saved for the week being projected wins over a returning starter (audit finding 6; no flag)
+User: "Yes, fix it". Kirk Cousins was saved as MIN's QB1 for week 14, and the board still projected Carson Wentz.
+- **Cause.** `resolve_inseason_qb1s` sets aside a fill-in choice when the regular starter is back, if the choice was saved between
+  his first injured week and his last injured week + 1. A choice saved for the upcoming week is exactly last + 1, so the
+  warning's advice to re-save it could not work.
+- **Fix.** The rule only applies to a choice saved for an earlier week. A QB listed out or doubtful is still skipped. The warning
+  now names the week to re-save for.
+- **Bar, set before the run.** In week 14 only MIN's QB1 changes; seasons with no saved choices do not move. Met:
+  - Week 14, old and new rule in one process: 13 rows move, all MIN. Cousins 0.0 -> 14.7, Wentz 12.3 -> 0.0, Jefferson 16.5 -> 17.6.
+  - QB1 choices for 2026 weeks 3-13, 2024 week 12 and 2025 week 15: no change.
+- **Not changed.** NO still projects Tyler Shough over the week 13 Spencer Rattler choice, because that one was saved for an
+  earlier week. Saving Rattler for week 14 keeps him.
+- Tests: 2 new, both failing on the old rule. Suite 1142 passed.

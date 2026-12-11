@@ -8687,3 +8687,12 @@ User: "Yes, fix it". Kirk Cousins was saved as MIN's QB1 for week 14, and the bo
 - **Not changed.** NO still projects Tyler Shough over the week 13 Spencer Rattler choice, because that one was saved for an
   earlier week. Saving Rattler for week 14 keeps him.
 - Tests: 2 new, both failing on the old rule. Suite 1142 passed.
+
+### 2026-12-11 - FIX: a QB1 pick saved after Thursday's game applied from next week (UI; no projection moves)
+- **Cause.** The QB1 panel saved a choice from the league's latest week with any stats + 1. Once Thursday's game loaded,
+  that was next week for every team, so a Friday pick for a Sunday team never reached this week's board.
+- **Fix.** `ui/tabs/depth_charts.next_game_weeks`: each team saves from its next game without a final score in the schedule
+  (`season_slate`). Byes are skipped. If the schedule can't be read, or a team has no game left, the save button shows an
+  error instead of guessing.
+- **Live check (12-11).** NO, ATL and TB save for week 14; MIN and NE (Thursday) for week 15.
+- Tests: 4 new, all failing on the old code. Suite 1146 passed.

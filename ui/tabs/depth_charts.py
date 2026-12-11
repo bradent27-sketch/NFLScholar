@@ -6,6 +6,7 @@ from config import (MASTER_TEAMS_LIST, TEAM_CONFIG, TAB_PLAYER_SEARCH,
                     AVAILABLE_SEASONS, AVAILABLE_SEASONS_WITH_UPCOMING)
 from data.transforms import cache_by_stats, load_and_merge_data, fetch_intelligent_depth_chart
 from data.loaders import build_veteran_database, load_pff_data_with_fallback
+from data.game_slate import season_slate
 from data.utils import clean_name_exact, clean_name_for_merge
 from data.weekly_projections import (DEFAULT_FEATURES, resolve_preseason_qb1s, resolve_inseason_qb1s,
                                      save_qb1_override, clear_qb1_override,
@@ -161,11 +162,24 @@ def _make_cell_click_callback(source_df, table_key, year, team):
 OURLADS_ORDER_MAX_PLAYED_WEEKS = 3
 
 
+def next_game_weeks(slate):
+    """{team: week of its next game with no final score} from season_slate's frame; a team with no game left is absent.
+
+    A QB1 choice saved now applies from this week. It is per team: once Thursday's game is final, its two teams' next game
+    is next week while everyone else's is still this week (2026 week 14: with the league's latest week + 1, a pick saved on
+    Friday for a Sunday team was written from week 15 and never reached the week 14 board). A bye week is skipped."""
+    pending = slate[~slate['Played'].astype(bool)]
+    teams = pd.concat([pending[['Away', 'Week']].rename(columns={'Away': 'team'}),
+                       pending[['Home', 'Week']].rename(columns={'Home': 'team'})])
+    return {str(team): int(week) for team, week in teams.groupby('team')['Week'].min().items()}
+
+
 def projection_qb1_resolution(year, current_stats, team_col, name_col):
-    """The league-wide QB1 resolution the per-team control reads, and the week a saved choice starts applying from.
+    """The league-wide QB1 resolution the per-team control reads, and each team's week a saved choice starts applying from.
 
     Split out 2026-10-21 so the Weekly Rankings QB1 hub resolves the league ONCE for its 32 team controls instead of once
-    per team (32 full resolutions on every full page rerun). Returns (resolution, upcoming_week)."""
+    per team (32 full resolutions on every full page rerun). Returns (resolution, save_weeks): save_weeks is
+    next_game_weeks of the season's schedule, empty when the schedule can't be read."""
     observed_weeks = pd.to_numeric(current_stats.get('week', pd.Series(dtype=float)), errors='coerce')
     latest_observed = observed_weeks[observed_weeks > 0].max() if (observed_weeks > 0).any() else None
     current_qbs = current_stats[current_stats['position'].astype(str).str.upper().eq('QB')]
@@ -192,12 +206,12 @@ def projection_qb1_resolution(year, current_stats, team_col, name_col):
             current_qbs, name_col, team_col, _all_played_weeks(prior_stats), prior_name_col, prior_team_col, year,
             ourlads_qb1s=ourlads_qb1s,
         )
-    # The week a saved choice starts applying from: the next unplayed week.
+    # The week a saved choice starts applying from: the team's next game.
     # Earlier weeks keep whatever was chosen for them (data/qb1_overrides.csv
     # from_week/through_week), so a fill-in picked for an injury does not get
     # written back over the weeks the regular starter actually played.
-    upcoming_week = int(latest_observed) + 1 if latest_observed is not None else 1
-    return resolution, upcoming_week
+    slate, slate_problem = season_slate(year)
+    return resolution, (next_game_weeks(slate) if slate_problem is None else {})
 
 
 def _render_projection_qb1_control(year, team, current_stats, team_col, name_col, resolved=None):
@@ -208,7 +222,7 @@ def _render_projection_qb1_control(year, team, current_stats, team_col, name_col
     from historical snaps.  This control instead records a named selection
     whenever current evidence cannot identify one clear starter.
 
-    ``resolved`` is projection_qb1_resolution's (resolution, upcoming_week), passed by a caller that renders many teams.
+    ``resolved`` is projection_qb1_resolution's (resolution, save_weeks), passed by a caller that renders many teams.
     """
     required = {name_col, team_col, 'position'}
     if current_stats.empty or not required.issubset(current_stats.columns):
@@ -219,7 +233,9 @@ def _render_projection_qb1_control(year, team, current_stats, team_col, name_col
     ][[name_col, team_col]].dropna(subset=[name_col]).drop_duplicates(subset=[name_col])
     if qbs.empty:
         return
-    resolution, upcoming_week = resolved or projection_qb1_resolution(year, current_stats, team_col, name_col)
+    resolution, save_weeks = resolved or projection_qb1_resolution(year, current_stats, team_col, name_col)
+    upcoming_week = save_weeks.get(str(team).upper())
+    no_week = f'No upcoming {year} game for {team} in the schedule, so there is no week to save this for.'
     status = resolution['by_team'].get(str(team).upper(), {})
     player_options = qbs[name_col].astype(str).sort_values().tolist()
     selected = status.get('player')
@@ -269,6 +285,9 @@ def _render_projection_qb1_control(year, team, current_stats, team_col, name_col
         save_col, clear_col = st.columns(2)
         with save_col:
             if st.button('Save QB1 selection', key=f'projection_qb1_save_{year}_{team}'):
+                if upcoming_week is None:
+                    st.error(no_week)
+                    return
                 try:
                     save_qb1_override(year, team, choice, week=upcoming_week)
                     st.success(f'Saved {choice} as {team} QB1 from week {upcoming_week} of {year} until changed. '
@@ -279,6 +298,9 @@ def _render_projection_qb1_control(year, team, current_stats, team_col, name_col
         with clear_col:
             if status.get('status') == 'manual_override' and st.button(
                     'Clear manual selection', key=f'projection_qb1_clear_{year}_{team}'):
+                if upcoming_week is None:
+                    st.error(no_week)
+                    return
                 try:
                     clear_qb1_override(year, team, week=upcoming_week)
                     st.success(f'Cleared the manual selection from week {upcoming_week} on. '

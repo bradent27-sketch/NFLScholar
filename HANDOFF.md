@@ -242,7 +242,9 @@ Depth Charts display: that display is a useful roster heuristic, but does not ch
 model's QB1.
 A choice whose `from_week` is the week being projected always wins, unless that QB is listed
 out or doubtful. An older choice can give way to a starter back from injury or to a QB who
-has started since (`resolve_inseason_qb1s`); the board warns when it does.
+has started since (`resolve_inseason_qb1s`); the board warns when it does. The panel saves a
+choice from that team's next game in the schedule (`next_game_weeks`), so a Friday pick for a
+Sunday team counts this week while the Thursday teams' picks start next week.
 
 #### Local Ourlads preseason import
 `data.ourlads_depth_charts` can normalize printer-friendly Ourlads pages that the user has
